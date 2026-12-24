@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
+  <link rel="preload" as="image" href="./assets/home_bg.jpg?v=2" />
+  <link rel="preload" as="image" href="./assets/bg.jpg?v=2" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -2212,9 +2214,15 @@
 
     /**
      * =====================================================================
-     * ASSETS 美术素材配置表（填入相对路径即自动生效，加载失败自动回退占位）
+     * ASSETS 美术素材配置表（全小写相对路径 + 自动附带版本号防微信缓存）
      * =====================================================================
      */
+    const ASSET_VER = 'v2';
+    function resolveAssetUrl(url) {
+      if (!url) return '';
+      return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
+    }
+
     const ASSETS = {
       // 【新增】静态动漫开场剧情背景图（留空使用暖光剪影+漫画框占位）
       openingComic: './assets/opening_comic.jpg', // 建议尺寸: 750x1334px (9:16 竖屏)
@@ -2910,29 +2918,38 @@
       return (saveData.helpers.wife > 0 ? 1 : 0) + (saveData.helpers.apprentice > 0 ? 1 : 0);
     }
 
-    function applyBgWithFallback(el, url, hostEl, loadedClass) {
+    function applyBgWithFallback(el, url, hostEl, loadedClass, retryLeft = 2) {
       if (!url) {
         el.style.backgroundImage = '';
         if (hostEl && loadedClass) hostEl.classList.remove(loadedClass);
         return;
       }
+      const verUrl = resolveAssetUrl(url);
+      // 立即设置背景图与已加载样式，避免微信弱网下先闪出深棕底色和备用圆形卡片
+      el.style.backgroundImage = `url('${verUrl}')`;
+      if (hostEl && loadedClass) hostEl.classList.add(loadedClass);
+
       const probe = new Image();
-      probe.onload = () => {
-        el.style.backgroundImage = `url('${url}')`;
-        if (hostEl && loadedClass) hostEl.classList.add(loadedClass);
-      };
       probe.onerror = () => {
-        el.style.backgroundImage = '';
-        if (hostEl && loadedClass) hostEl.classList.remove(loadedClass);
+        if (retryLeft > 0) {
+          setTimeout(() => {
+            const retryUrl = `${verUrl}&r=${3 - retryLeft}`;
+            applyBgWithFallback(el, retryUrl, hostEl, loadedClass, retryLeft - 1);
+          }, 800);
+        } else {
+          el.style.backgroundImage = '';
+          if (hostEl && loadedClass) hostEl.classList.remove(loadedClass);
+        }
       };
-      probe.src = url;
+      probe.src = verUrl;
     }
 
-    // <img> 加载失败自动安全回退为占位 emoji
+    // <img> 自动加版本号并支持弱网自动重试一次，最终失败才安全回退占位 emoji
     function renderAssetOrEmoji(imgUrl, emoji, alt) {
       if (imgUrl) {
+        const verUrl = resolveAssetUrl(imgUrl);
         const safeEmoji = String(emoji).replace(/'/g, '&#39;');
-        return `<img src="${imgUrl}" alt="${alt}" draggable="false" onerror="this.parentNode.textContent='${safeEmoji}'" />`;
+        return `<img src="${verUrl}" alt="${alt}" draggable="false" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.src+'&r=1';}else{this.parentNode.textContent='${safeEmoji}';}" />`;
       }
       return emoji;
     }
@@ -3298,17 +3315,17 @@
       applyBgWithFallback(els.bgLayer, ASSETS.background, els.shell, 'has-bg-art');
       const baffle = document.getElementById('counter-baffle-layer');
       if (baffle && ASSETS.background) {
-        baffle.style.backgroundImage = `url('${ASSETS.background}')`;
+        baffle.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.background)}')`;
       }
     }
 
     function renderIngredientsBar() {
       const propsHtml = `
         <div class="table-prop prop-scallions" aria-hidden="true">
-          <img src="${ASSETS.props.scallions}" alt="" draggable="false" onerror="this.parentNode.style.display='none'" />
+          <img src="${resolveAssetUrl(ASSETS.props.scallions)}" alt="" draggable="false" onerror="this.parentNode.style.display='none'" />
         </div>
         <div class="table-prop prop-spices" aria-hidden="true">
-          <img src="${ASSETS.props.spices}" alt="" draggable="false" onerror="this.parentNode.style.display='none'" />
+          <img src="${resolveAssetUrl(ASSETS.props.spices)}" alt="" draggable="false" onerror="this.parentNode.style.display='none'" />
         </div>
       `;
       els.ingredientsZone.innerHTML = propsHtml + INGREDIENTS.map(ing => {
@@ -3365,7 +3382,7 @@
       const assetUrl = ASSETS.ingredients[ingId]?.layerImg;
       if (assetUrl) {
         const extraCls = ingId === 'batter' ? 'is-batter' : '';
-        return `<div class="p-layer ${extraCls}"><img src="${assetUrl}" alt="${ingId}" draggable="false" /></div>`;
+        return `<div class="p-layer ${extraCls}"><img src="${resolveAssetUrl(assetUrl)}" alt="${ingId}" draggable="false" /></div>`;
       }
       switch (ingId) {
         case 'batter': return `<div class="p-layer layer-batter"></div>`;
