@@ -832,41 +832,51 @@
       pointer-events: none;
     }
 
-    /* ===== 前景下半部：绝对定位深暖木质桌面 6 食材区（稳稳落在 67.5%~89.5% 浅棕木板台面） ===== */
+    /* ===== 前景下半部：绝对定位逐个摆放 + 物理比例独立缩放（68%~93% 浅暖棕木板） ===== */
     .ingredients-zone {
       position: absolute;
-      top: 67.5%;
-      left: 2%;
-      right: 2%;
-      bottom: 10.5%;
+      top: 68%;
+      bottom: 7%;
+      left: 1%;
+      right: 1%;
       z-index: 9;
-      padding: 0 2px;
+      display: block;
       background: transparent;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: 1fr 1fr;
-      gap: 0 6px;
-      align-items: center;
     }
 
     .ing-btn {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border: none;
-      border-radius: 14px;
-      background: transparent;
-      box-shadow: none;
+      --ing-scale: 1;
+      position: absolute;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      justify-content: flex-end;
+      transform: translate(-50%, -50%);
+      width: 28%;
+      height: 46%;
+      background: transparent;
+      border: none;
       padding: 0;
+      cursor: pointer;
       overflow: visible;
     }
 
-    /* 完整收在浅棕木板范围内，给木牌标签留出完整空间 */
+    /* ===== 第一排（靠炉台，略小，透视更自然） ===== */
+    /* 1. 面糊盆（最大主容器） */
+    .ing-btn:nth-child(1) { left: 19%; top: 27%; --ing-scale: 1.22; }
+    /* 2. 鸡蛋筐（中偏大） */
+    .ing-btn:nth-child(2) { left: 50%; top: 26%; --ing-scale: 1.12; }
+    /* 3. 薄脆盘（扁长托盘，略宽） */
+    .ing-btn:nth-child(3) { left: 81%; top: 27%; --ing-scale: 1.15; }
+
+    /* ===== 第二排（靠近镜头，略大更有纵深感，稳稳压在木板上） ===== */
+    /* 4. 火腿盘（中等托盘） */
+    .ing-btn:nth-child(4) { left: 19%; top: 76%; --ing-scale: 1.06; }
+    /* 5. 生菜筐（蓬松蔬菜筐，最大） */
+    .ing-btn:nth-child(5) { left: 50%; top: 76%; --ing-scale: 1.18; }
+    /* 6. 甜面酱罐（最矮小紧凑的调料罐） */
+    .ing-btn:nth-child(6) { left: 81%; top: 78%; --ing-scale: 0.95; }
+
     .ing-icon {
       width: 82%;
       height: 68%;
@@ -876,6 +886,8 @@
       justify-content: center;
       font-size: 38px;
       line-height: 1;
+      transform: scale(var(--ing-scale));
+      transform-origin: center bottom;
       transition: transform 0.12s ease;
     }
     .ing-icon img {
@@ -884,13 +896,13 @@
       object-fit: contain;
       filter: drop-shadow(0 7px 6px rgba(22, 8, 2, 0.62));
     }
-    .ing-btn:active .ing-icon { transform: scale(0.91); }
+    .ing-btn:active .ing-icon { transform: scale(calc(var(--ing-scale) * 0.91)); }
     .ing-btn.is-popping .ing-icon { animation: ingPop 0.28s cubic-bezier(0.22, 1.4, 0.4, 1); }
 
-    /* 圆角手绘风木牌标签（微上提贴紧容器底部，不掉出木板） */
+    /* 木牌标签统一紧贴每个容器底部，不随图标缩放变形 */
     .wood-plaque {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -900,7 +912,7 @@
       border-radius: 9px;
       padding: 2px 7px;
       box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.72), 0 2.5px 0 #3b1c0a, 0 4px 6px rgba(18, 6, 1, 0.42);
-      margin-top: -10px;
+      margin-top: 2px;
       max-width: 96%;
     }
 
@@ -1839,10 +1851,10 @@
       100% { transform: translateY(-28px) scale(1.45); opacity: 0; }
     }
     @keyframes ingPop {
-      0% { transform: scale(1); }
-      35% { transform: scale(0.9); }
-      72% { transform: scale(1.07); }
-      100% { transform: scale(1); }
+      0% { transform: scale(var(--ing-scale)); }
+      35% { transform: scale(calc(var(--ing-scale) * 0.9)); }
+      72% { transform: scale(calc(var(--ing-scale) * 1.07)); }
+      100% { transform: scale(var(--ing-scale)); }
     }
     @keyframes enterLeft {
       0% { opacity: 0; transform: translateX(-48px) scale(0.92); }
