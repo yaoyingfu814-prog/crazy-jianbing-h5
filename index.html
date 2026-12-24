@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/home_bg.jpg?v=2" />
-  <link rel="preload" as="image" href="./assets/bg.jpg?v=2" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=3" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=3" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=3" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1010,6 +1011,137 @@
     }
     #damage-flash.show { opacity: 1; }
 
+    /* ===== 0. 开场加载页（秒开暖棕国风渐变 + 专属大叔/木招牌/滑动小煎饼进度条） ===== */
+    #screen-loading {
+      position: absolute;
+      inset: 0;
+      z-index: 99;
+      background: radial-gradient(circle at 50% 44%, #a86834 0%, #6b3614 55%, #381908 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(var(--safe-top) + 34px) 18px calc(var(--safe-bottom) + 34px);
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+    }
+    #screen-loading.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loading-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: 100% 100%;
+      background-position: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .loading-title-wrap {
+      position: relative;
+      z-index: 2;
+      width: 84%;
+      max-width: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .loading-title-frame {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(24, 8, 2, 0.48));
+    }
+    .loading-title-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(24px, 6.8vw, 31px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #a61c14;
+      text-shadow:
+        -2px -2px 0 #fff4cf,
+         2px -2px 0 #fff4cf,
+        -2px  2px 0 #fff4cf,
+         2px  2px 0 #fff4cf,
+         0    3px 6px rgba(68, 24, 4, 0.35);
+      pointer-events: none;
+    }
+    .loading-uncle-wrap {
+      position: relative;
+      z-index: 2;
+      width: 72%;
+      max-width: 268px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: uncleFloat 2.4s ease-in-out infinite;
+    }
+    .loading-uncle-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(28, 10, 2, 0.5));
+    }
+    .loading-progress-area {
+      position: relative;
+      z-index: 2;
+      width: 82%;
+      max-width: 296px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .loading-bar-track {
+      position: relative;
+      width: 100%;
+      height: 18px;
+      background: rgba(54, 22, 8, 0.82);
+      border: 3px solid #3b1c0a;
+      border-radius: 999px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55), 0 3px 0 #261004;
+      overflow: visible;
+    }
+    .loading-bar-fill {
+      height: 100%;
+      width: 6%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f39c12 0%, #ffd24c 65%, #fff099 100%);
+      transition: width 0.22s ease-out;
+    }
+    .loading-jianbing-rider {
+      position: absolute;
+      top: 50%;
+      left: 6%;
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -56%);
+      transition: left 0.22s ease-out;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 5px rgba(24, 8, 2, 0.55));
+    }
+    .loading-jianbing-rider img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .loading-tip-text {
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff2c6;
+      text-shadow: 0 2px 4px rgba(32, 12, 2, 0.75);
+      letter-spacing: 0.5px;
+    }
+    @keyframes uncleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
     /* ===== 全屏层基类 ===== */
     .overlay-screen {
       position: absolute;
@@ -1996,6 +2128,27 @@
       <!-- 食材区（固定 6 大按钮） -->
       <section class="ingredients-zone" id="ingredients-zone"></section>
 
+      <!-- ===== 0. 开场加载页 ===== -->
+      <div id="screen-loading">
+        <div class="loading-bg-layer" id="loading-bg-layer"></div>
+        <div class="loading-title-wrap">
+          <img class="loading-title-frame" id="loading-title-frame" alt="疯狂煎饼摊" draggable="false" />
+          <div class="loading-title-text">疯狂煎饼摊</div>
+        </div>
+        <div class="loading-uncle-wrap">
+          <img class="loading-uncle-img" id="loading-uncle-img" alt="摊煎饼大叔" draggable="false" />
+        </div>
+        <div class="loading-progress-area">
+          <div class="loading-bar-track">
+            <div class="loading-bar-fill" id="loading-bar-fill"></div>
+            <div class="loading-jianbing-rider" id="loading-jianbing-rider">
+              <img id="loading-jianbing-icon" alt="" draggable="false" />
+            </div>
+          </div>
+          <div class="loading-tip-text" id="loading-tip-text">正在支起煎饼摊… 0%</div>
+        </div>
+      </div>
+
       <!-- ===== 1. 静态动漫开场剧情幕 ===== -->
       <div class="overlay-screen" id="screen-opening">
         <div class="opening-bg" id="opening-bg"></div>
@@ -2214,89 +2367,95 @@
 
     /**
      * =====================================================================
-     * ASSETS 美术素材配置表（全小写相对路径 + 自动附带版本号防微信缓存）
+     * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v2';
+    const ASSET_VER = 'v3';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
     }
 
     const ASSETS = {
-      // 【新增】静态动漫开场剧情背景图（留空使用暖光剪影+漫画框占位）
-      openingComic: './assets/opening_comic.jpg', // 建议尺寸: 750x1334px (9:16 竖屏)
-      // 【新增】主页面温暖小屋+三轮车背景图（留空使用暖色渐变+伙伴卡片占位）
-      homeBg: './assets/home_bg.jpg',             // 建议尺寸: 750x1334px (9:16 竖屏)
-      // 【新增】剧情/主页/伙计角色头像
-      wifeAvatar: './assets/wife_avatar.jpg',     // 建议尺寸: 256x256px (老婆头像)
-      dogAvatar: './assets/dog_avatar.jpg',       // 建议尺寸: 256x256px (可爱小狗头像)
-      helperAvatar: './assets/helper_avatar.jpg', // 建议尺寸: 256x256px (勤快小徒弟头像)
+      // 开场加载页专属 4 张素材
+      loadingBg: './assets/loading_bg.webp',
+      loadingUncle: './assets/loading_uncle.webp',
+      loadingJianbingIcon: './assets/loading_jianbing_icon.webp',
+      loadingTitleFrame: './assets/loading_title_frame.webp',
+
+      // 静态动漫开场剧情背景图
+      openingComic: './assets/opening_comic.webp',
+      // 主页面温暖小屋+三轮车背景图
+      homeBg: './assets/home_bg.webp',
+      // 剧情/主页/伙计角色头像
+      wifeAvatar: './assets/wife_avatar.webp',
+      dogAvatar: './assets/dog_avatar.webp',
+      helperAvatar: './assets/helper_avatar.webp',
 
       // 游玩界面夜市竖屏背景图
-      background: './assets/bg.jpg',          // 建议尺寸: 750x1334px (9:16 竖屏)
+      background: './assets/bg.webp',
       // 主徽章/摊车图标
-      logoEmblem: './assets/shouzhuabing.png',
+      logoEmblem: './assets/shouzhuabing.webp',
       // 铁板纹理（可选）
       griddlePan: '',
 
       // 6 种核心食材：trayIcon 为桌面容器摆盘图，buttonIcon 为气泡小图，layerImg 为铁板叠层图
       ingredients: {
         batter: {
-          trayIcon: './assets/tray_batter.png',
-          buttonIcon: './assets/batter.png',
-          layerImg: './assets/pancake_crepe.png'
+          trayIcon: './assets/tray_batter.webp',
+          buttonIcon: './assets/batter.webp',
+          layerImg: './assets/pancake_crepe.webp'
         },
         egg: {
-          trayIcon: './assets/tray_egg.png',
-          buttonIcon: './assets/egg.png',
+          trayIcon: './assets/tray_egg.webp',
+          buttonIcon: './assets/egg.webp',
           layerImg: ''
         },
         crispy: {
-          trayIcon: './assets/tray_crispy.png',
-          buttonIcon: './assets/crispy.png',
-          layerImg: './assets/crispy.png'
+          trayIcon: './assets/tray_crispy.webp',
+          buttonIcon: './assets/crispy.webp',
+          layerImg: './assets/crispy.webp'
         },
         ham: {
-          trayIcon: './assets/tray_ham.png',
-          buttonIcon: './assets/ham.png',
-          layerImg: './assets/ham.png'
+          trayIcon: './assets/tray_ham.webp',
+          buttonIcon: './assets/ham.webp',
+          layerImg: './assets/ham.webp'
         },
         lettuce: {
-          trayIcon: './assets/tray_lettuce.png',
-          buttonIcon: './assets/lettuce.png',
-          layerImg: './assets/lettuce.png'
+          trayIcon: './assets/tray_lettuce.webp',
+          buttonIcon: './assets/lettuce.webp',
+          layerImg: './assets/lettuce.webp'
         },
         sauce: {
-          trayIcon: './assets/tray_sauce.png',
-          buttonIcon: './assets/sauce.png',
+          trayIcon: './assets/tray_sauce.webp',
+          buttonIcon: './assets/sauce.webp',
           layerImg: ''
         }
       },
 
       // 桌面环境小件装饰
       props: {
-        scallions: './assets/scallions_bowl.png',
-        spices: './assets/spices_jars.png'
+        scallions: './assets/scallions_bowl.webp',
+        spices: './assets/spices_jars.webp'
       },
 
       // 扩展品类预留素材
       menu: {
-        shouzhuabing: './assets/shouzhuabing.png',
-        takoyaki: './assets/takoyaki.png'
+        shouzhuabing: './assets/shouzhuabing.webp',
+        takoyaki: './assets/takoyaki.webp'
       },
 
-      // 顾客显示模式：启用透明底半身像，底部由 39.8% 木质柜台横梁自然遮挡
+      // 顾客显示模式：启用透明底半身像，底部由 36% 木质柜台横梁自然遮挡
       customerMode: 'halfbody',
 
-      // 6 位顾客透明底半身像 PNG
+      // 6 位顾客透明底半身像 WebP
       customers: [
-        './assets/customer_0.png',
-        './assets/customer_1.png',
-        './assets/customer_2.png',
-        './assets/customer_3.png',
-        './assets/customer_4.png',
-        './assets/customer_5.png'
+        './assets/customer_0.webp',
+        './assets/customer_1.webp',
+        './assets/customer_2.webp',
+        './assets/customer_3.webp',
+        './assets/customer_4.webp',
+        './assets/customer_5.webp'
       ],
 
       // 预留顾客多表情图接口：按索引填入 { urgent: '...', happy: '...' } 即可自动切换
@@ -4264,6 +4423,109 @@
 
     /**
      * =====================================================================
+     * 开场预加载与静默懒加载（首屏核心图预载完或 6 秒兜底后淡出）
+     * =====================================================================
+     */
+    function runStartupPreload(onReady) {
+      const loadingScreen = document.getElementById('screen-loading');
+      const bgLayer = document.getElementById('loading-bg-layer');
+      const frameImg = document.getElementById('loading-title-frame');
+      const uncleImg = document.getElementById('loading-uncle-img');
+      const iconImg = document.getElementById('loading-jianbing-icon');
+      const barFill = document.getElementById('loading-bar-fill');
+      const rider = document.getElementById('loading-jianbing-rider');
+      const tipText = document.getElementById('loading-tip-text');
+
+      // 立即挂载加载页 4 张专属图（同时底层保留暖棕 CSS 渐变兜底）
+      if (ASSETS.loadingBg) bgLayer.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.loadingBg)}')`;
+      if (ASSETS.loadingTitleFrame) frameImg.src = resolveAssetUrl(ASSETS.loadingTitleFrame);
+      if (ASSETS.loadingUncle) uncleImg.src = resolveAssetUrl(ASSETS.loadingUncle);
+      if (ASSETS.loadingJianbingIcon) iconImg.src = resolveAssetUrl(ASSETS.loadingJianbingIcon);
+
+      // 首屏核心必载图片队列
+      const coreList = [
+        ASSETS.homeBg,
+        ASSETS.bg || ASSETS.background,
+        ASSETS.openingComic,
+        ASSETS.wifeAvatar,
+        ASSETS.dogAvatar,
+        ASSETS.ingredients.batter.layerImg,
+        ASSETS.ingredients.batter.trayIcon,
+        ASSETS.ingredients.egg.trayIcon,
+        ASSETS.ingredients.crispy.trayIcon,
+        ASSETS.ingredients.ham.trayIcon,
+        ASSETS.ingredients.lettuce.trayIcon,
+        ASSETS.ingredients.sauce.trayIcon
+      ].filter(Boolean);
+
+      // 次要资源：进入主界面后后台静默懒加载
+      const lazyList = [
+        ...ASSETS.customers,
+        ASSETS.helperAvatar,
+        ASSETS.props.scallions,
+        ASSETS.props.spices,
+        ASSETS.ingredients.batter.buttonIcon,
+        ASSETS.ingredients.egg.buttonIcon,
+        ASSETS.ingredients.crispy.buttonIcon,
+        ASSETS.ingredients.ham.buttonIcon,
+        ASSETS.ingredients.lettuce.buttonIcon,
+        ASSETS.ingredients.sauce.buttonIcon,
+        ASSETS.menu.shouzhuabing,
+        ASSETS.menu.takoyaki
+      ].filter(Boolean);
+
+      let loaded = 0;
+      let finished = false;
+      const total = Math.max(1, coreList.length);
+
+      function updateProgress(pct) {
+        const clamped = Math.max(4, Math.min(100, Math.round(pct)));
+        barFill.style.width = `${clamped}%`;
+        rider.style.left = `${clamped}%`;
+        tipText.textContent = clamped >= 100
+          ? '煎饼摊支好啦，马上开张！100%'
+          : `正在支起煎饼摊… ${clamped}%`;
+      }
+
+      function finishLoading() {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timeoutId);
+        updateProgress(100);
+        onReady();
+        setTimeout(() => {
+          loadingScreen.classList.add('fade-out');
+          setTimeout(() => { loadingScreen.style.display = 'none'; }, 440);
+        }, 180);
+
+        // 后台静默懒加载次要图片
+        setTimeout(() => {
+          lazyList.forEach(u => {
+            const img = new Image();
+            img.src = resolveAssetUrl(u);
+          });
+        }, 350);
+      }
+
+      // 6 秒兜底超时，避免极端弱网永久卡在加载页
+      const timeoutId = setTimeout(finishLoading, 6000);
+
+      updateProgress(6);
+      coreList.forEach(url => {
+        const img = new Image();
+        const onOne = () => {
+          loaded += 1;
+          updateProgress((loaded / total) * 100);
+          if (loaded >= total) finishLoading();
+        };
+        img.onload = onOne;
+        img.onerror = onOne;
+        img.src = resolveAssetUrl(url);
+      });
+    }
+
+    /**
+     * =====================================================================
      * 初始化启动
      * =====================================================================
      */
@@ -4276,11 +4538,13 @@
       renderGriddles();
       renderCustomers();
 
-      if (!saveData.seenOpening) {
-        openOpeningStory();
-      } else {
-        openHomeScreen();
-      }
+      runStartupPreload(() => {
+        if (!saveData.seenOpening) {
+          openOpeningStory();
+        } else {
+          openHomeScreen();
+        }
+      });
       requestAnimationFrame(gameLoop);
     }
 
