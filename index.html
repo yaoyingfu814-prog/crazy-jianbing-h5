@@ -398,12 +398,15 @@
 
     .order-items {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: row;
+      flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
-      gap: 2px;
-      min-height: 40px;
-      padding: 1px 0 3px;
+      gap: 3px;
+      padding: 4px 2px 6px;
+      width: 100%;
+      min-height: 38px;
+      box-sizing: border-box;
     }
 
     .order-chip {
@@ -413,6 +416,7 @@
       background: transparent;
       border: none;
       position: relative;
+      flex-shrink: 0;
       transition: transform 0.15s;
     }
     .order-chip.matched {
@@ -426,13 +430,13 @@
       position: absolute;
       bottom: -2px;
       right: -2px;
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: #16a34a;
       border: 1.5px solid #fff;
       color: #fff;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -440,27 +444,36 @@
     }
 
     .order-plus {
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 900;
       color: #9e4b14;
       line-height: 1;
-      margin: 0 1px;
+      flex-shrink: 0;
     }
 
+    /* 2 食材：34px；3 食材：26px；4~5 食材：20px，确保绝对单行不折行 */
     .order-chip-icon {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 24px;
       line-height: 1;
     }
-    .order-items.many .order-chip-icon {
-      width: 30px;
-      height: 30px;
-      font-size: 22px;
+    .order-items.count-3 .order-chip-icon {
+      width: 26px;
+      height: 26px;
+      font-size: 19px;
     }
+    .order-items.count-3 .order-plus { font-size: 11px; }
+    .order-items.count-many .order-chip-icon {
+      width: 20px;
+      height: 20px;
+      font-size: 15px;
+    }
+    .order-items.count-many .order-plus { font-size: 9px; }
+    .order-items.count-many { gap: 1px; }
     .order-chip-icon img {
       width: 100%;
       height: 100%;
@@ -762,10 +775,17 @@
       animation: layerPop 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
     }
     .p-layer img {
-      width: 78%;
-      height: 78%;
+      width: 76%;
+      height: 76%;
       object-fit: contain;
       filter: drop-shadow(0 2px 3px rgba(50, 20, 4, 0.35));
+    }
+    /* 金黄煎饼面皮：按父级 1.48/1 扁椭圆透视铺满铸铁锅底 */
+    .p-layer.is-batter img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      filter: drop-shadow(0 2px 4px rgba(40, 16, 2, 0.4));
     }
 
     .layer-batter {
@@ -832,17 +852,34 @@
       pointer-events: none;
     }
 
-    /* ===== 前景下半部：绝对定位逐个摆放 + 物理比例独立缩放（68%~93% 浅暖棕木板） ===== */
+    /* ===== 前景下半部：绝对定位逐个摆放 + 物理比例独立缩放（67.5%~91% 浅棕木板） ===== */
     .ingredients-zone {
       position: absolute;
-      top: 68%;
-      bottom: 7%;
-      left: 1%;
-      right: 1%;
+      top: 67.5%;
+      bottom: 9%;
+      left: 2%;
+      right: 2%;
       z-index: 9;
       display: block;
       background: transparent;
     }
+
+    /* 桌面烟火气小件装饰（小葱花碗 + 胡椒孜然罐，不挡点击） */
+    .table-prop {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .table-prop img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 5px rgba(24, 10, 2, 0.52));
+    }
+    .table-prop.prop-scallions { left: 34.5%; top: 53%; width: 12%; }
+    .table-prop.prop-spices { left: 65.5%; top: 51%; width: 14.5%; }
 
     .ing-btn {
       --ing-scale: 1;
@@ -852,34 +889,35 @@
       align-items: center;
       justify-content: flex-end;
       transform: translate(-50%, -50%);
-      width: 28%;
+      width: 26%;
       height: 46%;
       background: transparent;
       border: none;
       padding: 0;
       cursor: pointer;
       overflow: visible;
+      z-index: 4;
     }
 
-    /* ===== 第一排（靠炉台，略小，透视更自然） ===== */
-    /* 1. 面糊盆（最大主容器） */
-    .ing-btn:nth-child(1) { left: 19%; top: 27%; --ing-scale: 1.22; }
-    /* 2. 鸡蛋筐（中偏大） */
-    .ing-btn:nth-child(2) { left: 50%; top: 26%; --ing-scale: 1.12; }
-    /* 3. 薄脆盘（扁长托盘，略宽） */
-    .ing-btn:nth-child(3) { left: 81%; top: 27%; --ing-scale: 1.15; }
+    /* ===== 第一排（靠炉台，按实物比例错落摆放） ===== */
+    /* 1. 面糊盆（大圆盆，主料） */
+    .ing-btn:nth-of-type(1) { left: 19%; top: 25%; width: 28%; --ing-scale: 1.2; }
+    /* 2. 鸡蛋筐（饱满竹筐） */
+    .ing-btn:nth-of-type(2) { left: 50%; top: 25%; width: 24%; --ing-scale: 1.05; }
+    /* 3. 薄脆盘（宽扁托盘） */
+    .ing-btn:nth-of-type(3) { left: 81%; top: 25%; width: 26%; --ing-scale: 1.15; }
 
-    /* ===== 第二排（靠近镜头，略大更有纵深感，稳稳压在木板上） ===== */
-    /* 4. 火腿盘（中等托盘） */
-    .ing-btn:nth-child(4) { left: 19%; top: 76%; --ing-scale: 1.06; }
-    /* 5. 生菜筐（蓬松蔬菜筐，最大） */
-    .ing-btn:nth-child(5) { left: 50%; top: 76%; --ing-scale: 1.18; }
-    /* 6. 甜面酱罐（最矮小紧凑的调料罐） */
-    .ing-btn:nth-child(6) { left: 81%; top: 78%; --ing-scale: 0.95; }
+    /* ===== 第二排（靠近镜头，稳稳压在木板上） ===== */
+    /* 4. 火腿盘（中等钢盘） */
+    .ing-btn:nth-of-type(4) { left: 19%; top: 76%; width: 25%; --ing-scale: 1.05; }
+    /* 5. 生菜筐（大蓬松叶菜） */
+    .ing-btn:nth-of-type(5) { left: 50%; top: 76%; width: 26%; --ing-scale: 1.18; }
+    /* 6. 甜面酱罐（最矮小圆罐） */
+    .ing-btn:nth-of-type(6) { left: 81%; top: 77%; width: 21%; --ing-scale: 0.9; }
 
     .ing-icon {
-      width: 82%;
-      height: 68%;
+      width: 86%;
+      height: 70%;
       overflow: visible;
       display: flex;
       align-items: center;
@@ -899,10 +937,10 @@
     .ing-btn:active .ing-icon { transform: scale(calc(var(--ing-scale) * 0.91)); }
     .ing-btn.is-popping .ing-icon { animation: ingPop 0.28s cubic-bezier(0.22, 1.4, 0.4, 1); }
 
-    /* 木牌标签统一紧贴每个容器底部，不随图标缩放变形 */
+    /* 木牌标签统一紧贴每个容器下缘，字号 11px，不压底边 */
     .wood-plaque {
       position: relative;
-      z-index: 3;
+      z-index: 5;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -912,8 +950,8 @@
       border-radius: 9px;
       padding: 2px 7px;
       box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.72), 0 2.5px 0 #3b1c0a, 0 4px 6px rgba(18, 6, 1, 0.42);
-      margin-top: 2px;
-      max-width: 96%;
+      margin-top: -10px;
+      max-width: 105%;
     }
 
     .wood-cat-badge {
@@ -930,7 +968,7 @@
     .ing-btn.cat-topping .wood-cat-badge { background: #6b3b12; color: #fff0c7; }
 
     .ing-name {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
       color: #3b1c0a;
       line-height: 1.1;
@@ -2199,7 +2237,7 @@
         batter: {
           trayIcon: './assets/tray_batter.png',
           buttonIcon: './assets/batter.png',
-          layerImg: ''
+          layerImg: './assets/pancake_crepe.png'
         },
         egg: {
           trayIcon: './assets/tray_egg.png',
@@ -2226,6 +2264,12 @@
           buttonIcon: './assets/sauce.png',
           layerImg: ''
         }
+      },
+
+      // 桌面环境小件装饰
+      props: {
+        scallions: './assets/scallions_bowl.png',
+        spices: './assets/spices_jars.png'
       },
 
       // 扩展品类预留素材
@@ -3259,7 +3303,15 @@
     }
 
     function renderIngredientsBar() {
-      els.ingredientsZone.innerHTML = INGREDIENTS.map(ing => {
+      const propsHtml = `
+        <div class="table-prop prop-scallions" aria-hidden="true">
+          <img src="${ASSETS.props.scallions}" alt="" draggable="false" onerror="this.parentNode.style.display='none'" />
+        </div>
+        <div class="table-prop prop-spices" aria-hidden="true">
+          <img src="${ASSETS.props.spices}" alt="" draggable="false" onerror="this.parentNode.style.display='none'" />
+        </div>
+      `;
+      els.ingredientsZone.innerHTML = propsHtml + INGREDIENTS.map(ing => {
         const asset = ASSETS.ingredients[ing.id];
         const desktopImg = asset.trayIcon || asset.buttonIcon;
         return `
@@ -3312,7 +3364,8 @@
     function renderPancakeLayerHtml(ingId) {
       const assetUrl = ASSETS.ingredients[ingId]?.layerImg;
       if (assetUrl) {
-        return `<div class="p-layer"><img src="${assetUrl}" alt="${ingId}" draggable="false" /></div>`;
+        const extraCls = ingId === 'batter' ? 'is-batter' : '';
+        return `<div class="p-layer ${extraCls}"><img src="${assetUrl}" alt="${ingId}" draggable="false" /></div>`;
       }
       switch (ingId) {
         case 'batter': return `<div class="p-layer layer-batter"></div>`;
@@ -3398,7 +3451,7 @@
           `;
         }).join('<span class="order-plus">+</span>');
 
-        const manyCls = c.order.length >= 4 ? 'many' : '';
+        const countCls = c.order.length >= 4 ? 'count-many' : c.order.length === 3 ? 'count-3' : '';
 
         return `
           <div class="customer-slot" data-slot="${idx}">
@@ -3408,7 +3461,7 @@
                   <span class="order-label-left">${isMatch ? '✅ 出餐!' : '点单'}</span>
                   <span class="order-price-corner">¥${c.price}</span>
                 </div>
-                <div class="order-items ${manyCls}">${chipsHtml}</div>
+                <div class="order-items ${countCls}">${chipsHtml}</div>
                 <div class="patience-wrap">
                   <div class="patience-bar ${moodCls}" data-patience-slot="${idx}" style="width:${(ratio * 100).toFixed(1)}%;"></div>
                 </div>
