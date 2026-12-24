@@ -1,0 +1,4208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>疯狂煎饼摊</title>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --red-deep: #7f1616;
+      --red-main: #c82323;
+      --red-bright: #e53935;
+      --gold-light: #fff0a8;
+      --gold-main: #ffb800;
+      --gold-dark: #d48200;
+      --wood-light: #a6622c;
+      --wood-mid: #7c4319;
+      --wood-dark: #4e270c;
+      --cream: #fff8e7;
+      --ink: #3a1d0d;
+      --green-ok: #2ecc71;
+      --yellow-warn: #f1c40f;
+      --red-danger: #ff4757;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #4d1414 0%, #240909 55%, #140505 100%);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      touch-action: manipulation;
+    }
+
+    #app-viewport {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #game-shell {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      width: min(100vw, calc(100dvh * 9 / 16));
+      height: min(100dvh, calc(100vw * 16 / 9));
+      background: linear-gradient(180deg, #3c1016 0%, #6d1b1b 24%, #9e2a1e 42%, #80441a 42.5%, #5b2e0e 100%);
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+      touch-action: manipulation;
+    }
+
+    button { touch-action: manipulation; }
+
+    /* 底层：9:16 夜市背景完整铺满 */
+    #bg-custom-layer {
+      position: absolute;
+      inset: 0;
+      background-size: 100% 100%;
+      background-position: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 中层前置木质柜台挡板：直接裁取新底图 36%~46% 的浅暖棕木横梁，严丝合缝遮住顾客腰部以下 */
+    #counter-baffle-layer {
+      position: absolute;
+      inset: 0;
+      background-size: 100% 100%;
+      background-position: center;
+      clip-path: inset(36% 0 54% 0);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .lantern-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16%;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(255, 200, 60, 0.25), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(255, 200, 60, 0.25), transparent 36%),
+        repeating-linear-gradient(90deg, rgba(255, 210, 90, 0.08) 0 18px, transparent 18px 36px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #game-shell.has-bg-art .lantern-bar {
+      display: block;
+      height: 22%;
+      background:
+        radial-gradient(ellipse at 20% 24%, rgba(255, 195, 75, 0.24) 0%, transparent 42%),
+        radial-gradient(ellipse at 50% 22%, rgba(255, 180, 60, 0.22) 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 24%, rgba(255, 195, 75, 0.24) 0%, transparent 42%);
+      transform-origin: 50% 0%;
+      animation: sway 4.8s ease-in-out infinite alternate;
+    }
+    #game-shell.has-bg-art .customer-zone { background: transparent; }
+    #game-shell.has-bg-art .awning-edge { display: none; }
+    #game-shell.has-bg-art .worktable-zone { background: transparent; box-shadow: none; }
+    #game-shell.has-bg-art .ingredients-zone { background: transparent; border-top: none; }
+
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    #fly-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+    }
+
+    /* ===== 游玩界面顶部 HUD（绝对定位顶部，精简不挡灯笼） ===== */
+    .hud-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 12;
+      padding: calc(var(--safe-top) + 6px) 8px 6px;
+      background: linear-gradient(180deg, rgba(58, 22, 10, 0.9) 0%, rgba(82, 30, 12, 0.72) 100%);
+      border-bottom: 2px solid #3b1c0a;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .hud-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(48, 8, 8, 0.65);
+      border: 1.5px solid rgba(255, 205, 74, 0.6);
+      border-radius: 999px;
+      padding: 4px 8px;
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 12px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .hud-pill.coin-pill {
+      background: linear-gradient(180deg, #5d2b06, #3d1a03);
+      border-color: var(--gold-main);
+      color: #ffd84d;
+      min-width: 72px;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .hud-pill.coin-pill.bump { transform: scale(1.16); }
+    .hud-pill.timer-pill { min-width: 62px; justify-content: center; }
+    .hud-pill.timer-pill.urgent {
+      background: #9e1111;
+      border-color: #ff8080;
+      color: #fff;
+      animation: pulseUrgent 0.6s infinite alternate;
+    }
+
+    .hearts-box {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .heart-icon {
+      display: inline-block;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .heart-icon.lost { opacity: 0.22; filter: grayscale(1); transform: scale(0.8); }
+
+    .hud-actions { display: flex; align-items: center; gap: 5px; }
+
+    .icon-btn {
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 215, 110, 0.7);
+      background: rgba(66, 12, 12, 0.85);
+      color: var(--gold-light);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.9); }
+
+    /* 连击徽章 */
+    #combo-badge {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 10px;
+      z-index: 30;
+      background: linear-gradient(135deg, #ff6b00, #ff2e00);
+      border: 2px solid #ffe47a;
+      border-radius: 14px;
+      padding: 4px 10px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(255, 60, 0, 0.45);
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.2s;
+      pointer-events: none;
+      text-align: center;
+    }
+    #combo-badge.show { transform: scale(1); opacity: 1; }
+
+    .combo-timer-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 99px;
+      margin-top: 3px;
+      overflow: hidden;
+    }
+    .combo-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: #fff176;
+      transform-origin: left;
+    }
+
+    /* ===== 中层：顾客区（绝对定位，站在 36% 木质柜台横梁后方） ===== */
+    .customer-zone {
+      position: absolute;
+      top: 6%;
+      left: 2%;
+      right: 2%;
+      height: 34%;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      align-items: end;
+      overflow: hidden;
+    }
+
+    .awning-edge {
+      position: absolute;
+      top: 39.8%;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      height: 2.4%;
+      background: linear-gradient(180deg, #d89d5b 0%, #a96930 50%, #6d3a14 100%);
+      border-top: 2.5px solid #3b1c0a;
+      border-bottom: 2.5px solid #3b1c0a;
+    }
+
+    .customer-slot {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .customer-card {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 2px;
+    }
+
+    .customer-card.enter-left { animation: enterLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .customer-card.enter-right { animation: enterRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .customer-card.leaving-happy { pointer-events: none; animation: leaveHappy 0.38s ease-out forwards; }
+    .customer-card.leaving-angry { pointer-events: none; animation: leaveAngry 0.38s ease-in forwards; }
+
+    /* 手绘漫画对话气泡风格（微倾斜 + 尖角小尾巴 + 无小方框大图标 + 号连接 + 粗描边耐心条） */
+    .order-bubble {
+      --bubble-tilt: 0deg;
+      position: relative;
+      width: 88%;
+      margin: 0 auto 14px;
+      background: rgba(255, 250, 236, 0.98);
+      border: 2.5px solid #4a230b;
+      border-radius: 16px;
+      padding: 6px 6px 14px;
+      box-shadow: 0 4px 0 #4a230b, 0 7px 14px rgba(32, 10, 2, 0.36);
+      cursor: pointer;
+      transform: rotate(var(--bubble-tilt));
+      transition: transform 0.12s ease, border-color 0.2s, box-shadow 0.2s;
+      overflow: visible;
+    }
+
+    /* 不同位置顾客气泡轻微错落倾斜，避免紧贴成横栏 */
+    .customer-slot[data-slot="0"] .order-bubble { --bubble-tilt: -2deg; }
+    .customer-slot[data-slot="1"] .order-bubble { --bubble-tilt: 1.5deg; }
+    .customer-slot[data-slot="2"] .order-bubble { --bubble-tilt: -1deg; }
+
+    /* 指向 NPC 头顶的手绘漫画气泡小尾巴（深棕粗描边 + 米白底色） */
+    .order-bubble::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -12px;
+      transform: translateX(-50%);
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 11px solid #4a230b;
+      pointer-events: none;
+    }
+    .order-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      transform: translateX(-50%);
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid rgba(255, 250, 236, 0.98);
+      pointer-events: none;
+    }
+
+    .order-bubble:active { transform: rotate(var(--bubble-tilt)) scale(0.94); }
+
+    .order-bubble.ready-match {
+      border-color: #1f9d4c;
+      background: #f2fff5;
+      box-shadow: 0 4px 0 #187a3b, 0 0 0 3px rgba(46, 204, 113, 0.45), 0 6px 14px rgba(0, 0, 0, 0.35);
+      animation: readyBounce 0.65s infinite alternate;
+    }
+    .order-bubble.ready-match::before { border-top-color: #1f9d4c; }
+    .order-bubble.ready-match::after { border-top-color: #f2fff5; }
+    .order-bubble.wrong-shake { animation: shakeX 0.32s ease; border-color: var(--red-danger); }
+
+    .order-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3px;
+      padding: 0 2px;
+    }
+
+    .order-label-left {
+      font-size: 10px;
+      font-weight: 900;
+      color: #8c4814;
+      line-height: 1.2;
+    }
+    .order-bubble.ready-match .order-label-left {
+      background: #22c55e;
+      color: #fff;
+      border-radius: 6px;
+      padding: 0 5px;
+    }
+
+    .order-price-corner {
+      background: #ffe08a;
+      color: #6b2b00;
+      border: 1.5px solid #9e5810;
+      border-radius: 7px;
+      padding: 0 5px;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .order-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+      min-height: 40px;
+      padding: 1px 0 3px;
+    }
+
+    .order-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      position: relative;
+      transition: transform 0.15s;
+    }
+    .order-chip.matched {
+      transform: scale(1.08);
+    }
+    .order-chip.matched .order-chip-icon img {
+      filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.9));
+    }
+    .order-chip.matched::after {
+      content: "✓";
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #16a34a;
+      border: 1.5px solid #fff;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .order-plus {
+      font-size: 14px;
+      font-weight: 900;
+      color: #9e4b14;
+      line-height: 1;
+      margin: 0 1px;
+    }
+
+    .order-chip-icon {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      line-height: 1;
+    }
+    .order-items.many .order-chip-icon {
+      width: 30px;
+      height: 30px;
+      font-size: 22px;
+    }
+    .order-chip-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 2px rgba(60, 24, 4, 0.25));
+    }
+
+    /* 加粗至 8px 并带深棕描边的圆角渐变耐心条 */
+    .patience-wrap {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 4px;
+      height: 8px;
+      background: rgba(90, 48, 18, 0.16);
+      border: 1.5px solid #4a230b;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .patience-bar {
+      height: 100%;
+      width: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #27ae60, #2ecc71);
+      transition: width 0.1s linear;
+    }
+    .patience-bar.mood-anxious { background: linear-gradient(90deg, #e67e22, #f1c40f); }
+    .patience-bar.mood-urgent {
+      background: linear-gradient(90deg, #c0392b, #ff4757);
+      animation: barFlash 0.45s infinite alternate;
+    }
+
+    /* 顾客角色容器（彻底取消圆头像，透明底半身像底部自然被 39.8% 木柜台挡板裁切） */
+    .customer-avatar-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .customer-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #fffdf7;
+      border: 2.5px solid #3b1c0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      overflow: hidden;
+      transform-origin: 50% 100%;
+      animation: breathe 2.8s ease-in-out infinite;
+    }
+    .customer-avatar.halfbody {
+      width: 112%;
+      height: clamp(110px, 18.5dvh, 155px);
+      margin-bottom: -14px;
+      border-radius: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      overflow: visible;
+    }
+    .customer-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+    .customer-avatar.halfbody img {
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 4px 6px rgba(24, 10, 2, 0.45));
+    }
+
+    /* NPC 三段情绪状态机 */
+    .customer-avatar-wrap.mood-calm .customer-avatar { animation: breathe 2.8s ease-in-out infinite; }
+    .customer-avatar-wrap.mood-anxious .customer-avatar { animation: breathe 1.35s ease-in-out infinite; }
+    .customer-avatar-wrap.mood-urgent .customer-avatar {
+      animation: urgentShake 0.24s ease-in-out infinite;
+    }
+    .customer-avatar-wrap.mood-urgent .customer-avatar.halfbody img {
+      filter: drop-shadow(0 0 6px rgba(255, 65, 65, 0.75)) drop-shadow(0 4px 6px rgba(24, 10, 2, 0.45));
+    }
+
+    .mood-alert-badge {
+      display: none;
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      z-index: 6;
+      background: linear-gradient(180deg, #ff5959, #c81d25);
+      color: #fff;
+      border: 2px solid #fff5d6;
+      border-radius: 99px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      animation: badgePopBounce 0.45s ease-in-out infinite alternate;
+    }
+    .customer-avatar-wrap.mood-urgent .mood-alert-badge { display: inline-flex; align-items: center; gap: 1px; }
+
+    .customer-name {
+      display: none;
+    }
+
+    .empty-slot-hint {
+      color: rgba(255, 232, 180, 0.55);
+      font-size: 11px;
+      font-weight: 800;
+      padding-bottom: 34px;
+      text-align: center;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ===== 前景上半部：绝对定位双铁板操作台层（41.5% + 26% * 52% = 55% 精准对齐新底图锅心） ===== */
+    .worktable-zone {
+      position: absolute;
+      top: 41.5%;
+      left: 0;
+      right: 0;
+      height: 26%;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .worktable-header {
+      position: absolute;
+      top: 0;
+      left: 3%;
+      right: 3%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* 手绘深棕描边木牌挂牌（二手三轮车 · ¥XX） */
+    .stall-sign {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(180deg, #ecc083 0%, #c88642 100%);
+      color: #3b1c0a;
+      border: 2.5px solid #3b1c0a;
+      border-radius: 10px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: inset 0 1.5px 0 rgba(255, 245, 215, 0.7), 0 3px 0 #3b1c0a, 0 5px 10px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+    }
+
+    .helper-live-pill {
+      display: none;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(180deg, #c9f7d5, #7bd695);
+      color: #124220;
+      border: 2px solid #245c34;
+      border-radius: 9px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 900;
+      box-shadow: 0 2px 0 #183d23;
+      white-space: nowrap;
+    }
+    .helper-live-pill.active { display: inline-flex; }
+
+    /* 手绘深棕描边红漆木/金属牌「扔掉重做」按钮 */
+    .trash-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(180deg, #e85d4a 0%, #b3261a 100%);
+      color: #fff6e0;
+      border: 2.5px solid #3b1c0a;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: inset 0 1.5px 0 rgba(255, 210, 195, 0.45), 0 3px 0 #3b1c0a, 0 5px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.1s;
+      white-space: nowrap;
+    }
+    .trash-btn:active { transform: translateY(2px) scale(0.95); box-shadow: 0 1px 0 #3b1c0a; }
+
+    .griddles-row {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .griddle-slot {
+      position: absolute;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 35%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    /* 2 铁板精准对齐新底图左右铸铁锅中心 (28.5%, 71.5%)，画布垂直中心 55% */
+    .griddles-row.count-2 .griddle-slot[data-griddle="0"] { left: 28.5%; }
+    .griddles-row.count-2 .griddle-slot[data-griddle="1"] { left: 71.5%; }
+
+    /* 3 铁板升级态均分不锈钢炉台 */
+    .griddles-row.count-3 .griddle-slot { width: 28%; top: 52%; }
+    .griddles-row.count-3 .griddle-slot[data-griddle="0"] { left: 20%; }
+    .griddles-row.count-3 .griddle-slot[data-griddle="1"] { left: 50%; }
+    .griddles-row.count-3 .griddle-slot[data-griddle="2"] { left: 80%; }
+
+    /* 扁椭圆透视热区（1.48 / 1），精准贴合新底图铸铁锅内沿 */
+    .griddle-pan {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.48 / 1;
+      border-radius: 50%;
+      background: transparent;
+      border: 3px solid transparent;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    /* 升级到 3 铁板时，中间新增的第 3 块铁板给予半透明铁盘底衬 */
+    .griddles-row.count-3 .griddle-slot[data-griddle="1"] .griddle-pan {
+      background: radial-gradient(circle at 40% 35%, rgba(62, 58, 54, 0.85), rgba(26, 24, 24, 0.92));
+      border-color: rgba(59, 28, 10, 0.8);
+    }
+
+    .griddle-slot.selected .griddle-pan {
+      border-color: rgba(255, 206, 56, 0.95);
+      box-shadow: 0 0 18px rgba(255, 196, 0, 0.72), inset 0 0 14px rgba(255, 206, 56, 0.26);
+      transform: scale(1.03);
+    }
+
+    /* 铁板纯 CSS 微弱热气/蒸汽上升动画 */
+    .steam-wisps {
+      position: absolute;
+      inset: -14px 12% 30%;
+      pointer-events: none;
+      z-index: 4;
+      overflow: visible;
+    }
+    .steam-wisp {
+      position: absolute;
+      bottom: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 248, 232, 0.42) 0%, rgba(255, 248, 232, 0) 70%);
+      animation: steamRise 2.8s ease-out infinite;
+    }
+    .steam-wisp:nth-child(1) { left: 16%; animation-delay: 0s; }
+    .steam-wisp:nth-child(2) { left: 46%; animation-delay: 0.95s; width: 26px; height: 26px; }
+    .steam-wisp:nth-child(3) { left: 72%; animation-delay: 1.85s; }
+
+    /* 手绘深棕描边铁板铭牌 */
+    .griddle-label {
+      margin-top: -12px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #3b1c0a;
+      background: linear-gradient(180deg, #e5b77a 0%, #be7e3e 100%);
+      border: 2px solid #3b1c0a;
+      border-radius: 9px;
+      padding: 1px 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 244, 212, 0.65), 0 2px 0 #3b1c0a;
+      max-width: 110%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      z-index: 5;
+    }
+    .griddle-slot.selected .griddle-label {
+      background: linear-gradient(180deg, #ffe578 0%, #f5a600 100%);
+      color: #3b1c0a;
+      border-color: #3b1c0a;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 230, 0.8), 0 2px 0 #3b1c0a, 0 0 10px rgba(255, 196, 0, 0.55);
+    }
+
+    /* 跟随父级扁椭圆比例铺平锅底（不单独写 aspect-ratio: 1/1） */
+    .pancake-stack { position: relative; width: 90%; height: 90%; border-radius: 50%; pointer-events: none; }
+
+    .p-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: layerPop 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    .p-layer img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 3px rgba(50, 20, 4, 0.35));
+    }
+
+    .layer-batter {
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #ffe9a8 0%, #f1c368 68%, #c98a32 100%);
+      border: 2px solid #b57322;
+      box-shadow: inset 0 -4px 8px rgba(138, 72, 10, 0.35);
+    }
+    .layer-egg {
+      inset: 10%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 46% 42%, #ffdd33 0%, #ffb700 32%, rgba(255, 249, 219, 0.92) 36%, rgba(255, 240, 185, 0.7) 75%, transparent 100%);
+    }
+    .layer-egg::after {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      background-image:
+        radial-gradient(#2e9e44 2px, transparent 2.5px),
+        radial-gradient(#1f7a32 1.8px, transparent 2.3px);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 9px;
+      opacity: 0.78;
+      border-radius: 50%;
+    }
+    .layer-crispy {
+      inset: 22% 16%;
+      border-radius: 8px;
+      background: repeating-linear-gradient(45deg, #f3a629 0 6px, #e38b17 6px 12px);
+      border: 2px solid #a85b08;
+      transform: rotate(-8deg);
+    }
+    .layer-ham { inset: 24% 20%; }
+    .ham-slice {
+      position: absolute; width: 52%; height: 28%; border-radius: 99px;
+      background: linear-gradient(180deg, #ff8b8b, #e04f5f); border: 1.5px solid #9e2230;
+    }
+    .ham-slice:nth-child(1) { top: 10%; left: 6%; transform: rotate(-16deg); }
+    .ham-slice:nth-child(2) { top: 38%; right: 6%; transform: rotate(14deg); }
+    .ham-slice:nth-child(3) { bottom: 8%; left: 20%; transform: rotate(-6deg); }
+    .layer-lettuce { inset: 18%; }
+    .lettuce-leaf {
+      position: absolute; width: 56%; height: 44%; border-radius: 60% 40% 55% 45%;
+      background: radial-gradient(circle at 35% 35%, #8cf266, #32a840); border: 1.5px solid #1e7329;
+    }
+    .lettuce-leaf:nth-child(1) { top: 8%; left: 4%; transform: rotate(-22deg); }
+    .lettuce-leaf:nth-child(2) { bottom: 10%; right: 4%; transform: rotate(24deg); }
+    .layer-sauce { inset: 16%; }
+
+    .griddle-empty-hint {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 232, 185, 0.48);
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      padding: 8px;
+      pointer-events: none;
+    }
+
+    /* ===== 前景下半部：绝对定位深暖木质桌面 6 食材区（稳稳落在 68.5%~92.5% 木板台面） ===== */
+    .ingredients-zone {
+      position: absolute;
+      top: 68.5%;
+      left: 2%;
+      right: 2%;
+      bottom: 7.5%;
+      z-index: 9;
+      padding: 0 2px;
+      background: transparent;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 1fr 1fr;
+      gap: 4px 6px;
+      align-items: center;
+    }
+
+    .ing-btn {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      overflow: visible;
+    }
+
+    /* 完整收在浅棕木板范围内，不压底边暗影 */
+    .ing-icon {
+      width: 88%;
+      height: 74%;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      line-height: 1;
+      transition: transform 0.12s ease;
+    }
+    .ing-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 7px 6px rgba(22, 8, 2, 0.62));
+    }
+    .ing-btn:active .ing-icon { transform: scale(0.91); }
+    .ing-btn.is-popping .ing-icon { animation: ingPop 0.28s cubic-bezier(0.22, 1.4, 0.4, 1); }
+
+    /* 圆角手绘风木牌标签（紧贴容器底部边缘，不掉出木板） */
+    .wood-plaque {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: linear-gradient(180deg, #e8bc7e 0%, #c1803f 100%);
+      border: 2px solid #3b1c0a;
+      border-radius: 9px;
+      padding: 2px 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.72), 0 2.5px 0 #3b1c0a, 0 4px 6px rgba(18, 6, 1, 0.42);
+      margin-top: -8px;
+      max-width: 96%;
+    }
+
+    .wood-cat-badge {
+      font-size: 8px;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 5px;
+      background: #4e240b;
+      color: #ffe8b0;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .ing-btn.cat-sauce .wood-cat-badge { background: #8f2214; color: #ffebc2; }
+    .ing-btn.cat-topping .wood-cat-badge { background: #6b3b12; color: #fff0c7; }
+
+    .ing-name {
+      font-size: 12px;
+      font-weight: 900;
+      color: #3b1c0a;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    /* Toast 与受伤闪屏 */
+    #toast-msg {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.85);
+      z-index: 90;
+      background: rgba(54, 14, 6, 0.92);
+      color: #ffeb99;
+      border: 1.5px solid var(--gold-main);
+      border-radius: 99px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s, transform 0.18s;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+    #toast-msg.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+    #damage-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, transparent 40%, rgba(255, 30, 30, 0.55) 100%);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 38;
+      transition: opacity 0.2s;
+    }
+    #damage-flash.show { opacity: 1; }
+
+    /* ===== 全屏层基类 ===== */
+    .overlay-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(28, 7, 7, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 16px;
+      animation: fadeIn 0.22s ease;
+    }
+    .overlay-screen.active { display: flex; }
+
+    /* ===== 1. 静态动漫开场剧情幕 ===== */
+    #screen-opening {
+      z-index: 80;
+      padding: 0;
+      background: #13111c;
+      justify-content: space-between;
+      align-items: stretch;
+    }
+
+    .opening-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: filter 0.6s ease, opacity 0.6s ease;
+      z-index: 0;
+    }
+
+    /* 未配置 openingComic 图片时的 CSS 暖光剪影分镜占位 */
+    .opening-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: linear-gradient(180deg, #161829 0%, #242238 55%, #191421 100%);
+      transition: background 0.7s ease;
+    }
+    #screen-opening.step-1 .opening-fallback {
+      background: radial-gradient(circle at 75% 32%, rgba(255, 206, 112, 0.55) 0%, rgba(168, 92, 42, 0.28) 38%, #1e1828 85%);
+    }
+    #screen-opening.step-2 .opening-fallback {
+      background: radial-gradient(circle at 50% 34%, rgba(255, 214, 110, 0.85) 0%, rgba(230, 102, 46, 0.65) 48%, #5e1a16 100%);
+    }
+
+    .opening-scene-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 150px;
+      pointer-events: none;
+    }
+
+    .comic-frame {
+      width: 78%;
+      max-width: 290px;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      border: 4px solid #fff4d6;
+      background: rgba(20, 16, 30, 0.58);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+    #screen-opening.has-comic-img .opening-fallback { display: none; }
+
+    .comic-door-light {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 224, 130, 0.45) 68%, rgba(255, 245, 200, 0.85) 100%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    #screen-opening.step-1 .comic-door-light,
+    #screen-opening.step-2 .comic-door-light { opacity: 1; }
+
+    .comic-emoji-stage {
+      font-size: 62px;
+      z-index: 2;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+      transition: transform 0.4s ease;
+    }
+    .comic-caption-tag {
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.55);
+      color: #ffe8a8;
+      border: 1px solid rgba(255, 214, 110, 0.5);
+      border-radius: 99px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .opening-top-bar {
+      position: relative;
+      z-index: 5;
+      padding: calc(var(--safe-top) + 12px) 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .opening-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .opening-dot {
+      width: 22px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.3);
+      transition: background 0.3s, width 0.3s;
+    }
+    .opening-dot.active { background: var(--gold-main); width: 32px; }
+
+    .skip-btn {
+      background: rgba(20, 10, 8, 0.62);
+      color: #ffefc2;
+      border: 1.5px solid rgba(255, 216, 120, 0.65);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .skip-btn:active { transform: scale(0.94); }
+
+    .opening-dialogue-wrap {
+      position: relative;
+      z-index: 5;
+      padding: 0 14px calc(var(--safe-bottom) + 20px);
+    }
+
+    .comic-bubble-box {
+      background: rgba(255, 249, 234, 0.96);
+      border: 3px solid var(--gold-main);
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    .comic-speaker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .speaker-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-main);
+      background: #ffe8b0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .speaker-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .speaker-badge {
+      background: linear-gradient(180deg, #d92626, #9c1212);
+      color: #fff2be;
+      border-radius: 99px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .comic-text {
+      font-size: 15px;
+      line-height: 1.65;
+      font-weight: 700;
+      color: #3f1d09;
+      min-height: 74px;
+    }
+
+    .comic-next-hint {
+      margin-top: 10px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 800;
+      color: #b54d14;
+      animation: pulseUrgent 0.9s infinite alternate;
+    }
+
+    /* ===== 2. 温暖烟火气主页面 (Home Hub) ===== */
+    #screen-home {
+      z-index: 65;
+      padding: 0;
+      background: linear-gradient(180deg, #2d1422 0%, #7d2c28 38%, #c96c32 68%, #592c12 100%);
+      justify-content: space-between;
+      align-items: stretch;
+      backdrop-filter: none;
+    }
+
+    .home-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .home-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(32, 10, 8, 0.58) 0%, rgba(28, 12, 8, 0.14) 36%, rgba(28, 12, 6, 0.25) 68%, rgba(30, 10, 4, 0.82) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .home-top-bar {
+      position: relative;
+      z-index: 5;
+      padding: calc(var(--safe-top) + 10px) 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .home-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .home-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(54, 14, 8, 0.84);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 999px;
+      padding: 5px 11px;
+      color: #fff2bc;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .home-rent-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, rgba(112, 22, 16, 0.9), rgba(158, 42, 18, 0.88));
+      border: 1.5px solid #ffd56b;
+      border-radius: 12px;
+      padding: 6px 11px;
+      color: #fff3c4;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+    }
+    .home-rent-banner.ready {
+      background: linear-gradient(90deg, rgba(24, 96, 48, 0.92), rgba(38, 132, 68, 0.9));
+      border-color: #84f5a8;
+      color: #e6ffed;
+    }
+
+    .home-center-stage {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 7px;
+      padding: 4px 14px 4px;
+      min-height: 0;
+    }
+
+    .home-brand-plaque {
+      text-align: center;
+      background: linear-gradient(180deg, rgba(168, 24, 24, 0.92), rgba(110, 14, 14, 0.92));
+      border: 2.5px solid var(--gold-main);
+      border-radius: 16px;
+      padding: 6px 20px 7px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+    .home-brand-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: #fff3bd;
+      letter-spacing: 3px;
+      text-shadow: 0 2px 0 #701010;
+      line-height: 1.15;
+    }
+    .home-brand-sub {
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffd36b;
+      margin-top: 2px;
+    }
+
+    /* 未放 homeBg 时的温暖小屋/三轮车/老婆小狗视觉占位卡 */
+    .home-scene-card {
+      width: 100%;
+      max-width: 310px;
+      margin-top: auto;
+      background: rgba(255, 246, 224, 0.16);
+      border: 2px solid rgba(255, 218, 128, 0.45);
+      border-radius: 20px;
+      padding: 12px 12px 10px;
+      backdrop-filter: blur(3px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 有完整背景画时彻底隐藏占位框，完整露出手绘三轮车、老婆与小狗 */
+    #screen-home.has-home-bg .home-scene-card {
+      display: none;
+    }
+
+    #screen-home.has-home-bg .home-bg-scrim {
+      background: linear-gradient(180deg, rgba(26, 8, 6, 0.5) 0%, rgba(26, 10, 6, 0.02) 24%, rgba(26, 10, 6, 0.02) 72%, rgba(22, 8, 4, 0.72) 100%);
+    }
+
+    .home-companions {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .companion-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .companion-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold-main);
+      background: #fff7e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+    .companion-avatar.stall-main {
+      width: 72px;
+      height: 72px;
+      font-size: 36px;
+      border-width: 3px;
+      background: radial-gradient(circle at 35% 30%, #fff0b8, #ffaa00);
+    }
+    .companion-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .companion-tag {
+      background: rgba(68, 18, 12, 0.88);
+      color: #ffe9ad;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 208, 96, 0.6);
+      white-space: nowrap;
+    }
+
+    /* 紧凑半透明圆角台词小气泡（悬于标题下方、屋檐上方空余处，不挡三轮车与小狗） */
+    .home-warm-quote {
+      background: rgba(255, 248, 228, 0.84);
+      backdrop-filter: blur(3px);
+      color: #4f2006;
+      border: 1.5px solid rgba(255, 206, 86, 0.85);
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      max-width: 92%;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    /* 细条紧凑状态标签（贴在底部「出摊赚钱」按钮正上方一行） */
+    .home-mini-meta {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffe8b0;
+      margin-bottom: 1px;
+    }
+    .home-mini-meta span {
+      background: rgba(38, 12, 5, 0.72);
+      border: 1px solid rgba(255, 205, 92, 0.5);
+      border-radius: 99px;
+      padding: 2px 9px;
+      line-height: 1.3;
+    }
+
+    /* 主页面底部 3 个大号圆润按钮（适度收紧高度，让三轮车轮子与小狗完整露出） */
+    .home-bottom-dock {
+      position: relative;
+      z-index: 5;
+      padding: 4px 12px calc(var(--safe-bottom) + 8px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .home-btn-primary {
+      width: 100%;
+      border: 2.5px solid #fff2b2;
+      border-radius: 18px;
+      padding: 11px 14px;
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(180deg, #ff5d2e 0%, #c91b1b 100%);
+      box-shadow: 0 4px 0 #7a0c0c, 0 8px 16px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s;
+    }
+    .home-btn-primary:active { transform: translateY(3px) scale(0.98); box-shadow: 0 2px 0 #7a0c0c; }
+
+    .home-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .home-btn-sub {
+      border: 2px solid #ffe89e;
+      border-radius: 16px;
+      padding: 8px 8px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #4f1d00;
+      background: linear-gradient(180deg, #ffe578 0%, #f5a600 100%);
+      box-shadow: 0 3px 0 #9e5c00, 0 5px 12px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: transform 0.1s;
+    }
+    .home-btn-sub:active { transform: translateY(2px) scale(0.97); box-shadow: 0 2px 0 #9e5c00; }
+    .home-btn-sub.helper-btn {
+      background: linear-gradient(180deg, #d7ffde 0%, #68d883 100%);
+      border-color: #ebfff0;
+      color: #0e4a1f;
+      box-shadow: 0 4px 0 #1f7a38, 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+    .home-btn-sub small { font-size: 10px; font-weight: 800; opacity: 0.85; }
+
+    .home-footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 2px;
+    }
+    .home-footer-links button {
+      background: none;
+      border: none;
+      color: rgba(255, 232, 185, 0.82);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* ===== 通用弹窗卡片（暂停 / 结算 / 升级商店 / 招募伙计 / 房租结算） ===== */
+    .panel-card {
+      width: 100%;
+      max-width: 344px;
+      background: linear-gradient(180deg, #fff9ea 0%, #fae7c0 100%);
+      border: 4px solid var(--gold-main);
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 2px 0 #fff;
+      text-align: center;
+      position: relative;
+      max-height: 90%;
+      overflow-y: auto;
+    }
+
+    .panel-ribbon {
+      display: inline-block;
+      background: linear-gradient(180deg, #d92626, #9c1212);
+      color: #fff1b8;
+      border: 2px solid var(--gold-main);
+      border-radius: 99px;
+      padding: 5px 18px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgba(120, 14, 14, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid #e6c281;
+      border-radius: 12px;
+      padding: 8px 6px;
+    }
+    .stat-label { font-size: 11px; font-weight: 700; color: #8c5220; }
+    .stat-val { font-size: 19px; font-weight: 900; color: #a81c1c; margin-top: 2px; }
+
+    .howto-strip {
+      background: rgba(160, 74, 16, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #6b3510;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: 2px solid #fff0a8;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(180deg, #ff542e 0%, #c81e1e 100%);
+      box-shadow: 0 4px 0 #7d0d0d, 0 8px 16px rgba(140, 20, 10, 0.35);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .primary-btn:active { transform: translateY(2px) scale(0.98); box-shadow: 0 2px 0 #7d0d0d; }
+
+    .secondary-btn {
+      width: 100%;
+      margin-top: 8px;
+      border: 2px solid #d49642;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #70350c;
+      background: #fff4d6;
+      cursor: pointer;
+    }
+    .secondary-btn:active { transform: scale(0.97); }
+
+    .shop-balance {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #4e1f05;
+      color: #ffd84d;
+      border: 2px solid var(--gold-main);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .helper-summary-bar {
+      background: #e8fced;
+      border: 1.5px solid #52c97a;
+      color: #145c2c;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .upgrade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .upgrade-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fffdf6;
+      border: 2px solid #e7c587;
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+
+    .helper-avatar-sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-main);
+      background: #fff3d1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .helper-avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+
+    .upgrade-info { flex: 1; min-width: 0; }
+    .upgrade-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #542207;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .upgrade-lv {
+      font-size: 10px;
+      background: #ffe49c;
+      color: #8c3f00;
+      border-radius: 6px;
+      padding: 1px 5px;
+    }
+    .upgrade-desc { font-size: 11px; color: #854e20; margin-top: 2px; line-height: 1.35; }
+
+    .buy-btn {
+      flex-shrink: 0;
+      min-width: 76px;
+      border: 2px solid #ffe89e;
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #4f1d00;
+      background: linear-gradient(180deg, #ffdd57, #f5a600);
+      box-shadow: 0 3px 0 #a86400;
+      cursor: pointer;
+    }
+    .buy-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #a86400; }
+    .buy-btn:disabled {
+      background: #d8cdb8;
+      border-color: #c2b49a;
+      color: #7c705c;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* 月末家庭小账本样式 */
+    .rent-avatars-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 8px;
+    }
+    .rent-wife-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-main);
+      background: #fff3d1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      overflow: hidden;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+    }
+    .rent-wife-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .ledger-list {
+      background: #fffdf6;
+      border: 2px dashed #d9a860;
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin: 0 0 10px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ledger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #5b2c0d;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(217, 168, 96, 0.35);
+    }
+    .ledger-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .ledger-item-name { font-weight: 800; }
+    .ledger-item-note { font-size: 10px; color: #9a6432; margin-top: 1px; }
+    .ledger-item-amt { font-weight: 900; color: #b5241c; white-space: nowrap; font-size: 13px; }
+    .ledger-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      margin-top: 2px;
+      border-top: 2px solid #d48200;
+      font-size: 14px;
+      font-weight: 900;
+      color: #6b2406;
+    }
+
+    /* 老婆早市采购单样式 */
+    .market-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: #fff7e2;
+      border: 2px solid #f0c26b;
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 9px;
+    }
+    .market-news-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 99px;
+      margin-bottom: 3px;
+      background: #ffe0b2;
+      color: #9c3d00;
+    }
+    .market-news-tag.up { background: #ffe0e0; color: #b71c1c; }
+    .market-news-tag.down { background: #dcfce7; color: #15803d; }
+    .market-news-text {
+      font-size: 12px;
+      font-weight: 800;
+      color: #4f2208;
+      line-height: 1.4;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .market-cell {
+      background: #fffdf8;
+      border: 1.5px solid #e7c98f;
+      border-radius: 11px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .market-cell-name { font-size: 11px; font-weight: 800; color: #5b2c0d; }
+    .market-cell-price { font-size: 13px; font-weight: 900; color: #3d1804; margin-top: 2px; }
+    .market-delta {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      margin-top: 1px;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .market-delta.up { color: #c62828; background: #ffebee; }
+    .market-delta.down { color: #1b8a3c; background: #e8f8ed; }
+    .market-delta.flat { color: #8c6b43; background: #f5ecdc; }
+
+    .market-profit-bar {
+      background: #fff4d6;
+      border: 1.5px dashed #d48200;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #6b2e07;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .strategy-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .strategy-btn {
+      width: 100%;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: transform 0.1s;
+    }
+    .strategy-btn:active { transform: scale(0.97); }
+    .strategy-btn.hold {
+      background: linear-gradient(180deg, #ff5f36 0%, #c81e1e 100%);
+      border: 2px solid #fff0a8;
+      color: #fff;
+      box-shadow: 0 3px 0 #7d0d0d;
+    }
+    .strategy-btn.raise {
+      background: linear-gradient(180deg, #ffe578 0%, #f5a600 100%);
+      border: 2px solid #fff5c4;
+      color: #4f1d00;
+      box-shadow: 0 3px 0 #9e5c00;
+    }
+    .strategy-btn b { font-size: 14px; }
+    .strategy-btn small { font-size: 11px; opacity: 0.92; font-weight: 700; }
+
+    /* 飞行金币与飘字 */
+    .fly-coin {
+      position: absolute;
+      font-size: 22px;
+      z-index: 46;
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.22, 0.9, 0.36, 1), opacity 0.55s ease;
+    }
+
+    .float-text {
+      position: absolute;
+      z-index: 47;
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffe44d;
+      text-shadow: 0 2px 0 #8a2400, 0 4px 10px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      animation: floatUp 0.95s ease-out forwards;
+      white-space: nowrap;
+    }
+    .float-text.helper-pop {
+      color: #98ffb8;
+      text-shadow: 0 2px 0 #0d5c28, 0 4px 10px rgba(0, 0, 0, 0.55);
+      font-size: 15px;
+    }
+
+    @keyframes sway {
+      0% { transform: translateX(-4px) rotate(-0.8deg); opacity: 0.78; }
+      100% { transform: translateX(4px) rotate(0.8deg); opacity: 1; }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(4px) scale(0.65); opacity: 0; }
+      30% { opacity: 0.55; }
+      100% { transform: translateY(-28px) scale(1.45); opacity: 0; }
+    }
+    @keyframes ingPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.9); }
+      72% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    @keyframes enterLeft {
+      0% { opacity: 0; transform: translateX(-48px) scale(0.92); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes enterRight {
+      0% { opacity: 0; transform: translateX(48px) scale(0.92); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-2.5px) scaleY(1.022); }
+    }
+    @keyframes urgentShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-2.5px) rotate(-2.2deg); }
+      75% { transform: translateX(2.5px) rotate(2.2deg); }
+    }
+    @keyframes badgePopBounce {
+      from { transform: translateY(0) scale(0.95); }
+      to { transform: translateY(-3px) scale(1.1); }
+    }
+    @keyframes barFlash {
+      from { opacity: 0.65; }
+      to { opacity: 1; }
+    }
+    @keyframes leaveHappy {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      40% { opacity: 1; transform: translateY(-14px) scale(1.06); }
+      100% { opacity: 0; transform: translateY(-26px) scale(0.92); }
+    }
+    @keyframes leaveAngry {
+      0% { opacity: 1; transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      55% { transform: translateX(8px); opacity: 0.7; }
+      100% { opacity: 0; transform: translateX(-14px) scale(0.9); }
+    }
+    @keyframes layerPop {
+      0% { transform: scale(0.45); opacity: 0.4; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes readyBounce {
+      from { transform: rotate(var(--bubble-tilt)) translateY(0); }
+      to { transform: rotate(var(--bubble-tilt)) translateY(-4px); }
+    }
+    @keyframes shakeX { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    @keyframes angryJitter { from { transform: rotate(-4deg) scale(1.03); } to { transform: rotate(4deg) scale(1.03); } }
+    @keyframes pulseUrgent { from { transform: scale(1); } to { transform: scale(1.06); } }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      30% { opacity: 1; transform: translate(-50%, -18px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div id="app-viewport">
+    <div id="game-shell">
+      <div id="bg-custom-layer"></div>
+      <div id="counter-baffle-layer"></div>
+      <div class="lantern-bar"></div>
+      <canvas id="fx-canvas"></canvas>
+      <div id="fly-layer"></div>
+      <div id="damage-flash"></div>
+      <div id="toast-msg"></div>
+
+      <!-- ===== 游玩界面：顶部 HUD ===== -->
+      <header class="hud-top">
+        <div class="hud-pill" id="hud-level">第1月·第1天</div>
+        <div class="hud-pill timer-pill" id="hud-timer">⏱ 60s</div>
+        <div class="hearts-box" id="hud-hearts" aria-label="剩余红心"></div>
+        <div class="hud-pill coin-pill" id="hud-coins">🪙 <span id="coin-num">0</span></div>
+        <div class="hud-actions">
+          <button class="icon-btn" id="btn-sound" title="开关音效" aria-label="开关音效">🔊</button>
+          <button class="icon-btn" id="btn-pause" title="暂停" aria-label="暂停">⏸</button>
+        </div>
+        <div id="combo-badge">
+          <div id="combo-text">COMBO x2</div>
+          <div class="combo-timer-track"><div class="combo-timer-fill" id="combo-timer-fill"></div></div>
+        </div>
+      </header>
+
+      <!-- 顾客区 -->
+      <section class="customer-zone" id="customer-zone"></section>
+      <div class="awning-edge"></div>
+
+      <!-- 工作台 -->
+      <section class="worktable-zone">
+        <div class="worktable-header">
+          <div class="stall-sign">🏮 <span id="stall-cart-name">二手三轮车</span> · <span id="stall-price-hint">¥15</span></div>
+          <div class="helper-live-pill" id="helper-live-pill">🤝 帮手 <span id="helper-live-count">0</span> 人</div>
+          <button class="trash-btn" id="btn-trash">🗑️ 扔掉重做</button>
+        </div>
+        <div class="griddles-row" id="griddles-row"></div>
+      </section>
+
+      <!-- 食材区（固定 6 大按钮） -->
+      <section class="ingredients-zone" id="ingredients-zone"></section>
+
+      <!-- ===== 1. 静态动漫开场剧情幕 ===== -->
+      <div class="overlay-screen" id="screen-opening">
+        <div class="opening-bg" id="opening-bg"></div>
+        <div class="opening-fallback">
+          <div class="opening-scene-art">
+            <div class="comic-frame">
+              <div class="comic-door-light"></div>
+              <div class="comic-emoji-stage" id="comic-emoji-stage">💻😔</div>
+              <div class="comic-caption-tag" id="comic-caption-tag">深夜 · 出租屋</div>
+            </div>
+          </div>
+        </div>
+        <div class="opening-top-bar">
+          <div class="opening-dots">
+            <span class="opening-dot active" data-dot="0"></span>
+            <span class="opening-dot" data-dot="1"></span>
+            <span class="opening-dot" data-dot="2"></span>
+          </div>
+          <button class="skip-btn" id="btn-skip-opening">跳过 ⏭</button>
+        </div>
+        <div class="opening-dialogue-wrap">
+          <div class="comic-bubble-box" id="comic-bubble-box">
+            <div class="comic-speaker-row">
+              <div class="speaker-avatar" id="comic-speaker-avatar">📖</div>
+              <span class="speaker-badge" id="comic-speaker-name">旁白</span>
+            </div>
+            <div class="comic-text" id="comic-text"></div>
+            <div class="comic-next-hint" id="comic-next-hint">点击继续剧情 ▶</div>
+            <button class="primary-btn" id="btn-finish-opening" style="display:none;margin-top:10px;">🔥 开始摆摊人生！</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 2. 温暖烟火气主页面 (Home Hub) ===== -->
+      <div class="overlay-screen" id="screen-home">
+        <div class="home-bg-layer" id="home-bg-layer"></div>
+        <div class="home-bg-scrim"></div>
+
+        <div class="home-top-bar">
+          <div class="home-top-row">
+            <div class="home-status-pill" id="home-date-pill">📅 第 1 月（第 1/3 天）</div>
+            <div class="home-status-pill" style="color:#ffd84d;">🪙 <span id="home-coins">0</span></div>
+          </div>
+          <div class="home-rent-banner" id="home-rent-banner">
+            <span id="home-rent-countdown">🏠 距交租还有 3 天</span>
+            <span id="home-rent-amount">需 300 金币</span>
+          </div>
+        </div>
+
+        <div class="home-center-stage">
+          <div class="home-brand-plaque">
+            <div class="home-brand-title">疯狂煎饼摊</div>
+            <div class="home-brand-sub">🏮 辞别代码，把小日子摊得热气腾腾 🏮</div>
+          </div>
+
+          <div class="home-warm-quote" id="home-warm-quote">“今天也一起加油！煎饼摊开张啦～”</div>
+
+          <div class="home-scene-card">
+            <div class="home-companions">
+              <div class="companion-item">
+                <div class="companion-avatar" id="home-wife-avatar">👩</div>
+                <span class="companion-tag">贴心老婆</span>
+              </div>
+              <div class="companion-item">
+                <div class="companion-avatar stall-main" id="home-stall-avatar">🥞</div>
+                <span class="companion-tag" id="home-cart-tag">🚲 二手三轮车</span>
+              </div>
+              <div class="companion-item">
+                <div class="companion-avatar" id="home-dog-avatar">🐶</div>
+                <span class="companion-tag">旺财小狗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-bottom-dock">
+          <div class="home-mini-meta">
+            <span>🏆 最高分：<b id="home-best">0</b></span>
+            <span id="home-helper-badge">🤝 帮手：未招募</span>
+          </div>
+          <button class="home-btn-primary" id="btn-home-play">🔥 出摊赚钱</button>
+          <div class="home-btn-row">
+            <button class="home-btn-sub" id="btn-home-shop">
+              <span>🛠️ 升级摊车</span>
+              <small id="home-shop-sub">铁板 · 售价 · 外观</small>
+            </button>
+            <button class="home-btn-sub helper-btn" id="btn-home-helpers">
+              <span>🤝 招募伙计</span>
+              <small id="home-helpers-sub">自动帮手出餐</small>
+            </button>
+          </div>
+          <div class="home-footer-links">
+            <button id="btn-home-sound">🔊 音效：开</button>
+            <button id="btn-replay-opening">🎬 重温开场剧情</button>
+            <button id="btn-reset-save">🗑 重置存档</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 2.5 老婆早市采购单 ===== -->
+      <div class="overlay-screen" id="screen-market">
+        <div class="panel-card">
+          <div class="panel-ribbon" id="market-ribbon">🧺 老婆早市采购单</div>
+          <div class="market-head">
+            <div class="rent-wife-avatar" id="market-wife-avatar" style="width:54px;height:54px;flex-shrink:0;">👩</div>
+            <div>
+              <span class="market-news-tag" id="market-news-tag">早市行情</span>
+              <div class="market-news-text" id="market-news-text">今日菜价平稳，进货顺风顺水！</div>
+            </div>
+          </div>
+          <div class="market-grid" id="market-grid"></div>
+          <div class="market-profit-bar" id="market-profit-bar"></div>
+          <div class="strategy-group" id="market-strategy-group"></div>
+        </div>
+      </div>
+
+      <!-- ===== 3. 暂停界面 ===== -->
+      <div class="overlay-screen" id="screen-pause">
+        <div class="panel-card">
+          <div class="panel-ribbon">暂停营业</div>
+          <div class="howto-strip">铁板还在保温中，歇口气继续出餐！</div>
+          <button class="primary-btn" id="btn-resume">▶ 继续营业</button>
+          <button class="secondary-btn" id="btn-restart-level">🔄 重开当天</button>
+          <button class="secondary-btn" id="btn-back-home">🏠 返回主页面</button>
+        </div>
+      </div>
+
+      <!-- ===== 4. 结算界面 ===== -->
+      <div class="overlay-screen" id="screen-result">
+        <div class="panel-card">
+          <div class="panel-ribbon" id="result-ribbon">收摊大吉！</div>
+          <div id="result-subtitle" style="font-size:13px;font-weight:800;color:#8c4212;margin-bottom:8px;">
+            今天顾客好评如潮！
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">本场得分</div>
+              <div class="stat-val" id="res-score">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">赚取金币</div>
+              <div class="stat-val" id="res-coins">+0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">成功出餐</div>
+              <div class="stat-val" id="res-served">0 份</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">最高连击</div>
+              <div class="stat-val" id="res-combo">x0</div>
+            </div>
+          </div>
+          <div id="res-record-badge" style="display:none;margin-bottom:10px;color:#c82323;font-weight:900;font-size:13px;">
+            🎉 刷新本地最高分纪录！
+          </div>
+          <button class="primary-btn" id="btn-result-primary">🔥 继续下一天</button>
+          <button class="secondary-btn" id="btn-goto-shop">🛠️ 升级摊车</button>
+          <button class="secondary-btn" id="btn-result-home">🏠 返回主页面</button>
+        </div>
+      </div>
+
+      <!-- ===== 5. 月末家庭小账本结算界面 ===== -->
+      <div class="overlay-screen" id="screen-rent">
+        <div class="panel-card">
+          <div class="panel-ribbon" id="rent-ribbon">📒 月末家庭小账本</div>
+          <div class="rent-avatars-row">
+            <div class="rent-wife-avatar" id="rent-wife-avatar">👩</div>
+            <div class="rent-wife-avatar" id="rent-dog-avatar" style="display:none;">🐶</div>
+          </div>
+          <div class="ledger-list" id="rent-ledger-list"></div>
+          <div id="rent-message" class="howto-strip" style="font-weight:800;margin-bottom:10px;"></div>
+          <div class="stats-grid" style="margin:6px 0 10px;">
+            <div class="stat-box">
+              <div class="stat-label">本月总支出</div>
+              <div class="stat-val" id="rent-due-val">¥480</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">当前金币</div>
+              <div class="stat-val" id="rent-have-val">¥0</div>
+            </div>
+          </div>
+          <button class="primary-btn" id="btn-rent-primary">🎉 进入下个月</button>
+          <button class="secondary-btn" id="btn-rent-home">🏠 先回主页面</button>
+        </div>
+      </div>
+
+      <!-- ===== 6. 升级摊车商店 ===== -->
+      <div class="overlay-screen" id="screen-shop">
+        <div class="panel-card">
+          <div class="panel-ribbon">🛠️ 升级摊车</div>
+          <div class="shop-balance">🪙 当前金币：<span id="shop-coins">0</span></div>
+          <div class="upgrade-list" id="upgrade-list"></div>
+          <button class="primary-btn" id="btn-shop-play">🔥 立即出摊赚钱</button>
+          <button class="secondary-btn" id="btn-shop-home">🏠 返回主页面</button>
+        </div>
+      </div>
+
+      <!-- ===== 7. 招募伙计界面 ===== -->
+      <div class="overlay-screen" id="screen-helpers">
+        <div class="panel-card">
+          <div class="panel-ribbon">🤝 招募伙计</div>
+          <div class="shop-balance">🪙 当前金币：<span id="helpers-coins">0</span></div>
+          <div class="helper-summary-bar" id="helper-summary-bar">
+            暂未招募伙计，出摊全靠自己手速！
+          </div>
+          <div class="upgrade-list" id="helpers-list"></div>
+          <button class="primary-btn" id="btn-helpers-play">🔥 带伙计出摊！</button>
+          <button class="secondary-btn" id="btn-helpers-home">🏠 返回主页面</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    /**
+     * =====================================================================
+     * ASSETS 美术素材配置表（填入相对路径即自动生效，加载失败自动回退占位）
+     * =====================================================================
+     */
+    const ASSETS = {
+      // 【新增】静态动漫开场剧情背景图（留空使用暖光剪影+漫画框占位）
+      openingComic: './assets/opening_comic.jpg', // 建议尺寸: 750x1334px (9:16 竖屏)
+      // 【新增】主页面温暖小屋+三轮车背景图（留空使用暖色渐变+伙伴卡片占位）
+      homeBg: './assets/home_bg.jpg',             // 建议尺寸: 750x1334px (9:16 竖屏)
+      // 【新增】剧情/主页/伙计角色头像
+      wifeAvatar: './assets/wife_avatar.jpg',     // 建议尺寸: 256x256px (老婆头像)
+      dogAvatar: './assets/dog_avatar.jpg',       // 建议尺寸: 256x256px (可爱小狗头像)
+      helperAvatar: './assets/helper_avatar.jpg', // 建议尺寸: 256x256px (勤快小徒弟头像)
+
+      // 游玩界面夜市竖屏背景图
+      background: './assets/bg.jpg',          // 建议尺寸: 750x1334px (9:16 竖屏)
+      // 主徽章/摊车图标
+      logoEmblem: './assets/shouzhuabing.png',
+      // 铁板纹理（可选）
+      griddlePan: '',
+
+      // 6 种核心食材：trayIcon 为桌面容器摆盘图，buttonIcon 为气泡小图，layerImg 为铁板叠层图
+      ingredients: {
+        batter: {
+          trayIcon: './assets/tray_batter.png',
+          buttonIcon: './assets/batter.png',
+          layerImg: ''
+        },
+        egg: {
+          trayIcon: './assets/tray_egg.png',
+          buttonIcon: './assets/egg.png',
+          layerImg: ''
+        },
+        crispy: {
+          trayIcon: './assets/tray_crispy.png',
+          buttonIcon: './assets/crispy.png',
+          layerImg: './assets/crispy.png'
+        },
+        ham: {
+          trayIcon: './assets/tray_ham.png',
+          buttonIcon: './assets/ham.png',
+          layerImg: './assets/ham.png'
+        },
+        lettuce: {
+          trayIcon: './assets/tray_lettuce.png',
+          buttonIcon: './assets/lettuce.png',
+          layerImg: './assets/lettuce.png'
+        },
+        sauce: {
+          trayIcon: './assets/tray_sauce.png',
+          buttonIcon: './assets/sauce.png',
+          layerImg: ''
+        }
+      },
+
+      // 扩展品类预留素材
+      menu: {
+        shouzhuabing: './assets/shouzhuabing.png',
+        takoyaki: './assets/takoyaki.png'
+      },
+
+      // 顾客显示模式：启用透明底半身像，底部由 39.8% 木质柜台横梁自然遮挡
+      customerMode: 'halfbody',
+
+      // 6 位顾客透明底半身像 PNG
+      customers: [
+        './assets/customer_0.png',
+        './assets/customer_1.png',
+        './assets/customer_2.png',
+        './assets/customer_3.png',
+        './assets/customer_4.png',
+        './assets/customer_5.png'
+      ],
+
+      // 预留顾客多表情图接口：按索引填入 { urgent: '...', happy: '...' } 即可自动切换
+      customerMoods: []
+    };
+
+    /**
+     * =====================================================================
+     * 静态动漫开场剧情脚本（3 幕分步点击推进）
+     * =====================================================================
+     */
+    const OPENING_STORY = [
+      {
+        speaker: '旁白',
+        avatarKey: null,
+        fallbackAvatar: '📖',
+        sceneEmoji: '💻😢',
+        sceneTag: '深夜 · 昏暗出租屋',
+        text: '在大城市拼了多年代码，从当年意气风发的帅哥，熬成了日渐发福的光头大叔。没想到今天，一纸裁员通知打破了一切……'
+      },
+      {
+        speaker: '场景',
+        avatarKey: null,
+        fallbackAvatar: '🚪✨',
+        sceneEmoji: '🚪🌅',
+        sceneTag: '门开了 · 一道暖光照进来',
+        text: '他独自坐在昏暗房间里低头落泪，门却突然被推开，一道温暖的光照了进来。'
+      },
+      {
+        speaker: '老婆',
+        avatarKey: 'wifeAvatar',
+        fallbackAvatar: '👩',
+        sceneEmoji: '🤝🏮🥞',
+        sceneTag: '温暖重燃 · 夜市新起点',
+        text: '怕什么！天塌下来有我陪你顶着！不写代码了，咱们去夜市摆摊，照样把日子过得热气腾腾！'
+      }
+    ];
+
+    /**
+     * =====================================================================
+     * 食材、顾客、升级与伙计配置
+     * =====================================================================
+     */
+    const DAYS_PER_MONTH = 3;
+
+    const INGREDIENTS = [
+      { id: 'batter',  name: '面糊',   category: 'base',    catLabel: '底料', emoji: '🥣' },
+      { id: 'egg',     name: '鸡蛋',   category: 'base',    catLabel: '底料', emoji: '🍳' },
+      { id: 'crispy',  name: '薄脆',   category: 'topping', catLabel: '配料', emoji: '🍘' },
+      { id: 'ham',     name: '火腿',   category: 'topping', catLabel: '配料', emoji: '🌭' },
+      { id: 'lettuce', name: '生菜',   category: 'topping', catLabel: '配料', emoji: '🥬' },
+      { id: 'sauce',   name: '甜面酱', category: 'sauce',   catLabel: '酱料', emoji: '🫙' }
+    ];
+    const INGREDIENT_MAP = Object.fromEntries(INGREDIENTS.map(item => [item.id, item]));
+
+    const MENU_CATALOG = {
+      jianbing: {
+        name: '煎饼果子',
+        requiredBase: 'batter',
+        optionalPool: ['egg', 'crispy', 'ham', 'lettuce', 'sauce']
+      }
+    };
+
+    const CUSTOMER_PROFILES = [
+      { name: '上班族', emoji: '👨‍💼' },
+      { name: '学生妹', emoji: '👩‍🎓' },
+      { name: '王大爷', emoji: '👴' },
+      { name: '外卖哥', emoji: '🛵' },
+      { name: '美食家', emoji: '👩‍🎤' },
+      { name: '夜跑哥', emoji: '🏃' }
+    ];
+
+    const CART_TIERS = [
+      { name: '二手三轮车', icon: '🚲', tipBonus: 0 },
+      { name: '暖灯改造车', icon: '🛺', tipBonus: 4 },
+      { name: '黄金网红摊车', icon: '🏮', tipBonus: 9 }
+    ];
+
+    const UPGRADE_CONFIG = [
+      {
+        key: 'cart',
+        title: '三轮车改造',
+        icon: '🛺',
+        maxLevel: 3,
+        costs: [150, 320],
+        getValue: lv => CART_TIERS[Math.min(lv - 1, CART_TIERS.length - 1)],
+        getDesc: lv => lv < 3
+          ? `升级为「${CART_TIERS[lv].name}」，每单小费 +¥${CART_TIERS[lv].tipBonus}`
+          : `已满级（${CART_TIERS[2].name} · 小费 +¥${CART_TIERS[2].tipBonus}）`
+      },
+      {
+        key: 'griddles',
+        title: '加装铁板',
+        icon: '🍳',
+        maxLevel: 2,
+        costs: [120],
+        getValue: lv => lv === 1 ? 2 : 3,
+        getDesc: lv => lv < 2 ? '铁板数量 2 → 3 个，同时摊更多饼！' : '已满级（3 个铁板同时开工）'
+      },
+      {
+        key: 'patience',
+        title: '香飘十里',
+        icon: '⏳',
+        maxLevel: 5,
+        costs: [60, 120, 200, 320],
+        getValue: lv => 1 + (lv - 1) * 0.18,
+        getDesc: lv => lv < 5
+          ? `顾客耐心 +${Math.round((lv - 1) * 18)}% → +${Math.round(lv * 18)}%`
+          : `已满级（顾客耐心 +${Math.round((lv - 1) * 18)}%）`
+      },
+      {
+        key: 'price',
+        title: '金牌配方',
+        icon: '💰',
+        maxLevel: 5,
+        costs: [50, 100, 180, 280],
+        getValue: lv => 15 + (lv - 1) * 5,
+        getDesc: lv => lv < 5
+          ? `单份售价 ¥${15 + (lv - 1) * 5} → ¥${15 + lv * 5}`
+          : `已满级（单份售价 ¥${15 + (lv - 1) * 5}）`
+      }
+    ];
+
+    const HELPER_CONFIG = [
+      {
+        key: 'wife',
+        name: '得力老婆',
+        avatarKey: 'wifeAvatar',
+        fallbackEmoji: '👩',
+        maxLevel: 3,
+        costs: [100, 220, 380],
+        // 每级自动出餐平均间隔（秒）与单次触发概率
+        intervals: [0, 11.5, 9.2, 7.2],
+        chances: [0, 0.78, 0.88, 0.96],
+        getDesc: lv => lv === 0
+          ? '招募老婆一起出摊！约 10~13 秒自动帮忙完成 1 份订单'
+          : lv < 3
+            ? `默契升级：间隔 ${[0, 11.5, 9.2, 7.2][lv]}s → ${[0, 11.5, 9.2, 7.2][lv + 1]}s，触发率 ${Math.round([0, 78, 88, 96][lv + 1])}%`
+            : '已满级（每 ~7.2 秒自动帮厨 · 触发率 96%）'
+      },
+      {
+        key: 'apprentice',
+        name: '勤快小徒弟',
+        avatarKey: 'helperAvatar',
+        fallbackEmoji: '🧑‍🍳',
+        maxLevel: 3,
+        costs: [180, 320, 500],
+        intervals: [0, 10.5, 8.4, 6.5],
+        chances: [0, 0.80, 0.90, 0.98],
+        getDesc: lv => lv === 0
+          ? '招募小徒弟打下手！约 9~12 秒自动帮最急顾客出餐'
+          : lv < 3
+            ? `手速升级：间隔 ${[0, 10.5, 8.4, 6.5][lv]}s → ${[0, 10.5, 8.4, 6.5][lv + 1]}s，触发率 ${Math.round([0, 80, 90, 98][lv + 1])}%`
+            : '已满级（每 ~6.5 秒自动帮厨 · 触发率 98%）'
+      }
+    ];
+
+    // 房租固定/换挡制：第 1~3 月合同签死固定 300；第 4 月起或升满黄金摊车搬到夜市主街，一次性换挡至 500 封顶
+    function getMonthlyRent(month = saveData.month) {
+      const movedToMainStreet = month >= 4 || (saveData.upgrades?.cart || 1) >= 3;
+      return movedToMainStreet ? 500 : 300;
+    }
+
+    // 老婆早市采购：6 种核心原料基准价与随机行情事件
+    const RAW_MATERIALS = [
+      { key: 'batter',  name: '面糊', base: 1.5 },
+      { key: 'egg',     name: '鸡蛋', base: 1.5 },
+      { key: 'lettuce', name: '生菜', base: 1.0 },
+      { key: 'ham',     name: '烤肠', base: 2.0 },
+      { key: 'crispy',  name: '薄脆', base: 1.0 },
+      { key: 'bag',     name: '纸袋', base: 0.5 }
+    ];
+
+    const MARKET_EVENTS = [
+      {
+        trend: 'up',
+        tag: '📈 涨价预警',
+        text: '“老公，梅雨季叶菜大涨 +35%，生菜和纸袋进价都变贵了，今天咱们怎么定价？”',
+        mods: { lettuce: 1.35, bag: 1.25 },
+        unitMarginDelta: -2,
+        purchaseCost: 34
+      },
+      {
+        trend: 'up',
+        tag: '📈 进货涨价',
+        text: '“肉联厂今早调价，烤肠涨了 +25%，鸡蛋也微涨，这单毛利变薄啦！”',
+        mods: { ham: 1.25, egg: 1.15 },
+        unitMarginDelta: -2,
+        purchaseCost: 36
+      },
+      {
+        trend: 'up',
+        tag: '📈 成本小涨',
+        text: '“面粉和食用油批发行情涨了 +20%，面糊和薄脆进价高了一点哦！”',
+        mods: { batter: 1.2, crispy: 1.2 },
+        unitMarginDelta: -1,
+        purchaseCost: 32
+      },
+      {
+        trend: 'down',
+        tag: '📉 今日大跌价',
+        text: '“好消息！早市鸡蛋大跌价 -30%，我多囤了两盘，今天每份煎饼多赚 ¥2！”',
+        mods: { egg: 0.7, lettuce: 0.9 },
+        unitMarginDelta: 2,
+        purchaseCost: 22
+      },
+      {
+        trend: 'down',
+        tag: '📉 批发让利',
+        text: '“新麦面粉到货啦，面糊和薄脆都降价 -20%，今天出摊特别划算！”',
+        mods: { batter: 0.8, crispy: 0.8 },
+        unitMarginDelta: 2,
+        purchaseCost: 23
+      },
+      {
+        trend: 'flat',
+        tag: '☀️ 行情平稳',
+        text: '“今天天气好，早市六样原料价格都稳稳的，安心出摊赚钱吧！”',
+        mods: {},
+        unitMarginDelta: 0,
+        purchaseCost: 26
+      }
+    ];
+
+    // 月末「家庭小账本」真实分项账单
+    function getMonthlyBill() {
+      const items = [];
+      const movedToMainStreet = saveData.month >= 4 || (saveData.upgrades?.cart || 1) >= 3;
+      const baseRent = getMonthlyRent(saveData.month);
+
+      items.push({
+        icon: '🏠',
+        name: movedToMainStreet ? '夜市主街摊位 + 房租' : '固定摊位 / 出租屋房租',
+        note: movedToMainStreet
+          ? '第 4 月起/升级摊位搬到夜市主街黄金位，换挡至 ¥500（永久封顶）'
+          : '第 1~3 月合同签死固定 ¥300，房东不坐地起价',
+        amount: baseRent
+      });
+
+      // 本月早市采购总账（按实际早市行情累计；若本月刚开头尚未出摊则给预估值）
+      const recordedMarket = Math.max(0, Number(saveData.monthMarketCost) || 0);
+      const marketBill = recordedMarket > 0 ? recordedMarket : 26 * DAYS_PER_MONTH;
+      items.push({
+        icon: '🧺',
+        name: '本月早市采购总账',
+        note: recordedMarket > 0 ? '按本月实际菜场行情与采购波动实报实销' : '预计 3 天基础采购（随每日早市行情波动）',
+        amount: marketBill
+      });
+
+      // 食材损耗 / 水电煤杂费（按通关天数与扔掉重做浪费次数浮动）
+      const daysCleared = Math.max(1, Number(saveData.monthDaysCleared) || saveData.dayInMonth);
+      const wasteCount = Math.max(0, Number(saveData.monthWasteCount) || 0);
+      const wasteFee = Math.min(80, wasteCount * 8);
+      const utilityAndWaste = 25 + daysCleared * 10 + wasteFee;
+      items.push({
+        icon: '🔥',
+        name: '水电煤与食材损耗',
+        note: wasteCount > 0
+          ? `水电煤 ¥${25 + daysCleared * 10} + 扔掉重做损耗 ¥${wasteFee}（${wasteCount}次）`
+          : `水电煤 ¥${25 + daysCleared * 10} · 零浪费超省钱！`,
+        amount: utilityAndWaste
+      });
+
+      // 家庭日常与小狗狗粮（固定 100）
+      items.push({
+        icon: '🐶',
+        name: '家庭日常与旺财狗粮',
+        note: '一家人的买菜零花 + 小狗最爱的肉干粮',
+        amount: 100
+      });
+
+      // 徒弟工钱（仅招募勤快小徒弟后出现）
+      const apprenticeLv = saveData.helpers?.apprentice || 0;
+      if (apprenticeLv > 0) {
+        const wage = apprenticeLv * 60;
+        items.push({
+          icon: '🧑‍🍳',
+          name: `小徒弟工钱（Lv.${apprenticeLv}）`,
+          note: '勤快帮厨辛苦费（老婆自家人不收工钱）',
+          amount: wage
+        });
+      }
+
+      const total = items.reduce((sum, it) => sum + it.amount, 0);
+      return { items, total };
+    }
+
+    /**
+     * =====================================================================
+     * 本地存档（仅 localStorage，向后兼容旧版存档）
+     * =====================================================================
+     */
+    const STORAGE_KEY = 'crazy_jianbing_stand_save_v2';
+    const LEGACY_KEY = 'crazy_jianbing_stand_save_v1';
+
+    function createDefaultSave() {
+      return {
+        seenOpening: false,
+        month: 1,
+        dayInMonth: 1,
+        totalDays: 1,
+        monthEarnedCoins: 0,
+        monthMarketCost: 0,
+        monthDaysCleared: 0,
+        monthWasteCount: 0,
+        lastMarketDayKey: '',
+        rentPending: false,
+        coins: 0,
+        bestScore: 0,
+        soundOn: true,
+        upgrades: {
+          cart: 1,
+          griddles: 1,
+          patience: 1,
+          price: 1
+        },
+        helpers: {
+          wife: 0,
+          apprentice: 0
+        }
+      };
+    }
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+        if (!raw) return createDefaultSave();
+        const p = JSON.parse(raw);
+        const def = createDefaultSave();
+        const legacyLv = Math.max(1, Number(p.level) || 1);
+        return {
+          seenOpening: Boolean(p.seenOpening),
+          month: Math.max(1, Number(p.month) || Math.floor((legacyLv - 1) / DAYS_PER_MONTH) + 1),
+          dayInMonth: Math.min(DAYS_PER_MONTH, Math.max(1, Number(p.dayInMonth) || ((legacyLv - 1) % DAYS_PER_MONTH) + 1)),
+          totalDays: Math.max(1, Number(p.totalDays) || legacyLv),
+          monthEarnedCoins: Math.max(0, Number(p.monthEarnedCoins) || 0),
+          monthMarketCost: Math.max(0, Number(p.monthMarketCost) || 0),
+          monthDaysCleared: Math.max(0, Number(p.monthDaysCleared) || 0),
+          monthWasteCount: Math.max(0, Number(p.monthWasteCount) || 0),
+          lastMarketDayKey: String(p.lastMarketDayKey || ''),
+          rentPending: Boolean(p.rentPending),
+          coins: Math.max(0, Number(p.coins) || 0),
+          bestScore: Math.max(0, Number(p.bestScore) || 0),
+          soundOn: p.soundOn !== false,
+          upgrades: {
+            cart: Math.min(3, Math.max(1, Number(p.upgrades?.cart) || 1)),
+            griddles: Math.min(2, Math.max(1, Number(p.upgrades?.griddles) || 1)),
+            patience: Math.min(5, Math.max(1, Number(p.upgrades?.patience) || 1)),
+            price: Math.min(5, Math.max(1, Number(p.upgrades?.price) || 1))
+          },
+          helpers: {
+            wife: Math.min(3, Math.max(0, Number(p.helpers?.wife) || 0)),
+            apprentice: Math.min(3, Math.max(0, Number(p.helpers?.apprentice) || 0))
+          }
+        };
+      } catch (e) {
+        return createDefaultSave();
+      }
+    }
+
+    function persistSave(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    /**
+     * =====================================================================
+     * Web Audio API 合成音效引擎
+     * =====================================================================
+     */
+    const SoundFX = (() => {
+      let ctx = null;
+      function ensureCtx() {
+        if (!saveData.soundOn) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function playTone(freq, type, duration, gainVal, delay = 0, endFreq = null) {
+        const ac = ensureCtx();
+        if (!ac) return;
+        const now = ac.currentTime + delay;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        unlock() { ensureCtx(); },
+        click() { playTone(460, 'sine', 0.06, 0.09, 0, 580); },
+        addIngredient(isBatter) {
+          if (isBatter) playTone(260, 'triangle', 0.14, 0.16, 0, 420);
+          else playTone(520, 'sine', 0.09, 0.14, 0, 740);
+        },
+        selectGriddle() { playTone(380, 'sine', 0.06, 0.08, 0, 460); },
+        serveSuccess(combo) {
+          const boost = Math.min(combo - 1, 6) * 45;
+          playTone(784 + boost, 'sine', 0.14, 0.18, 0);
+          playTone(1046 + boost, 'sine', 0.24, 0.2, 0.08);
+          playTone(1568 + boost, 'triangle', 0.18, 0.09, 0.14);
+        },
+        helperServe() {
+          playTone(659, 'triangle', 0.11, 0.16, 0);
+          playTone(880, 'triangle', 0.13, 0.18, 0.07);
+          playTone(1318, 'sine', 0.22, 0.16, 0.14);
+        },
+        trash() { playTone(320, 'sawtooth', 0.14, 0.09, 0, 120); },
+        wrong() {
+          playTone(210, 'square', 0.12, 0.1, 0, 160);
+          playTone(170, 'square', 0.14, 0.1, 0.11, 130);
+        },
+        heartLost() {
+          playTone(300, 'sawtooth', 0.18, 0.14, 0, 140);
+          playTone(190, 'sawtooth', 0.26, 0.14, 0.14, 95);
+        },
+        upgrade() {
+          playTone(523, 'triangle', 0.1, 0.16, 0);
+          playTone(659, 'triangle', 0.1, 0.16, 0.08);
+          playTone(784, 'triangle', 0.12, 0.18, 0.16);
+          playTone(1046, 'sine', 0.25, 0.2, 0.24);
+        },
+        levelClear() {
+          [523, 587, 659, 784, 1046].forEach((f, idx) => playTone(f, 'triangle', 0.2, 0.16, idx * 0.08));
+        },
+        levelFail() {
+          [392, 349, 311, 261].forEach((f, idx) => playTone(f, 'sine', 0.22, 0.15, idx * 0.11));
+        }
+      };
+    })();
+
+    /**
+     * =====================================================================
+     * Canvas 2D 粒子特效系统
+     * =====================================================================
+     */
+    const ParticleFX = (() => {
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      const particles = [];
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function burst(x, y, colors, count = 16, speed = 130) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const spd = speed * (0.45 + Math.random() * 0.75);
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd - 35,
+            size: 3 + Math.random() * 4.5,
+            color: colors[i % colors.length],
+            life: 0.45 + Math.random() * 0.35,
+            maxLife: 0.8,
+            gravity: 260,
+            shape: Math.random() > 0.45 ? 'circle' : 'star'
+          });
+        }
+      }
+
+      function steam(x, y) {
+        for (let i = 0; i < 4; i++) {
+          particles.push({
+            x: x + (Math.random() - 0.5) * 34,
+            y: y + (Math.random() - 0.5) * 14,
+            vx: (Math.random() - 0.5) * 16,
+            vy: -32 - Math.random() * 28,
+            size: 6 + Math.random() * 7,
+            color: 'rgba(255, 248, 232, 0.55)',
+            life: 0.55 + Math.random() * 0.3,
+            maxLife: 0.85,
+            gravity: -10,
+            shape: 'steam'
+          });
+        }
+      }
+
+      function updateAndDraw(dt) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= dt;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          p.vy += p.gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = p.color;
+          if (p.shape === 'steam') {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * (1.35 - alpha * 0.5), 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 'star') {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.life * 6);
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      return { resize, burst, steam, updateAndDraw };
+    })();
+
+    /**
+     * =====================================================================
+     * 游戏核心状态
+     * =====================================================================
+     */
+    let saveData = loadSave();
+
+    const state = {
+      phase: 'home',        // 'opening' | 'home' | 'playing' | 'paused' | 'result' | 'rent' | 'shop' | 'helpers'
+      openingStep: 0,
+      timeLeft: 60,
+      hearts: 3,
+      maxHearts: 3,
+      score: 0,
+      earnedCoins: 0,
+      servedCount: 0,
+      combo: 0,
+      maxCombo: 0,
+      comboTimer: 0,
+      comboDuration: 7.5,
+      spawnCooldown: 0.8,
+      selectedGriddle: 0,
+      griddles: [],
+      customers: [null, null, null],
+      nextCustomerId: 1,
+      lastDayCleared: false,
+      helperTimers: { wife: 0, apprentice: 0 },
+      todayMarketEvent: null,
+      marketStrategy: { priceDelta: 0, marginDelta: 0, patienceMult: 1, spawnMult: 1, label: '' }
+    };
+
+    const els = {
+      shell: document.getElementById('game-shell'),
+      bgLayer: document.getElementById('bg-custom-layer'),
+      flyLayer: document.getElementById('fly-layer'),
+      damageFlash: document.getElementById('damage-flash'),
+      toast: document.getElementById('toast-msg'),
+      hudLevel: document.getElementById('hud-level'),
+      hudTimer: document.getElementById('hud-timer'),
+      hudHearts: document.getElementById('hud-hearts'),
+      hudCoins: document.getElementById('hud-coins'),
+      coinNum: document.getElementById('coin-num'),
+      comboBadge: document.getElementById('combo-badge'),
+      comboText: document.getElementById('combo-text'),
+      comboFill: document.getElementById('combo-timer-fill'),
+      stallCartName: document.getElementById('stall-cart-name'),
+      stallPriceHint: document.getElementById('stall-price-hint'),
+      helperLivePill: document.getElementById('helper-live-pill'),
+      helperLiveCount: document.getElementById('helper-live-count'),
+      customerZone: document.getElementById('customer-zone'),
+      griddlesRow: document.getElementById('griddles-row'),
+      ingredientsZone: document.getElementById('ingredients-zone'),
+      btnSound: document.getElementById('btn-sound'),
+      btnPause: document.getElementById('btn-pause'),
+      btnTrash: document.getElementById('btn-trash'),
+      screens: {
+        opening: document.getElementById('screen-opening'),
+        home: document.getElementById('screen-home'),
+        market: document.getElementById('screen-market'),
+        pause: document.getElementById('screen-pause'),
+        result: document.getElementById('screen-result'),
+        rent: document.getElementById('screen-rent'),
+        shop: document.getElementById('screen-shop'),
+        helpers: document.getElementById('screen-helpers')
+      }
+    };
+
+    /**
+     * =====================================================================
+     * 辅助工具与安全图片回退
+     * =====================================================================
+     */
+    function getCartTier() { return UPGRADE_CONFIG[0].getValue(saveData.upgrades.cart); }
+    function getGriddleCount() { return UPGRADE_CONFIG[1].getValue(saveData.upgrades.griddles); }
+    function getPatienceMultiplier() {
+      return UPGRADE_CONFIG[2].getValue(saveData.upgrades.patience) * (state.marketStrategy?.patienceMult || 1);
+    }
+    function getRawBasePrice() { return UPGRADE_CONFIG[3].getValue(saveData.upgrades.price) + getCartTier().tipBonus; }
+    function getBasePrice() {
+      const m = state.marketStrategy || { priceDelta: 0, marginDelta: 0 };
+      return Math.max(8, getRawBasePrice() + m.priceDelta + m.marginDelta);
+    }
+
+    function getActiveHelperCount() {
+      return (saveData.helpers.wife > 0 ? 1 : 0) + (saveData.helpers.apprentice > 0 ? 1 : 0);
+    }
+
+    function applyBgWithFallback(el, url, hostEl, loadedClass) {
+      if (!url) {
+        el.style.backgroundImage = '';
+        if (hostEl && loadedClass) hostEl.classList.remove(loadedClass);
+        return;
+      }
+      const probe = new Image();
+      probe.onload = () => {
+        el.style.backgroundImage = `url('${url}')`;
+        if (hostEl && loadedClass) hostEl.classList.add(loadedClass);
+      };
+      probe.onerror = () => {
+        el.style.backgroundImage = '';
+        if (hostEl && loadedClass) hostEl.classList.remove(loadedClass);
+      };
+      probe.src = url;
+    }
+
+    // <img> 加载失败自动安全回退为占位 emoji
+    function renderAssetOrEmoji(imgUrl, emoji, alt) {
+      if (imgUrl) {
+        const safeEmoji = String(emoji).replace(/'/g, '&#39;');
+        return `<img src="${imgUrl}" alt="${alt}" draggable="false" onerror="this.parentNode.textContent='${safeEmoji}'" />`;
+      }
+      return emoji;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove('show'), 1250);
+    }
+
+    function getRelativePos(el) {
+      const shellRect = els.shell.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
+      return {
+        x: rect.left - shellRect.left + rect.width / 2,
+        y: rect.top - shellRect.top + rect.height / 2
+      };
+    }
+
+    function spawnFloatingText(x, y, text, extraClass = '') {
+      const div = document.createElement('div');
+      div.className = `float-text ${extraClass}`;
+      div.textContent = text;
+      div.style.left = `${x}px`;
+      div.style.top = `${y}px`;
+      els.flyLayer.appendChild(div);
+      setTimeout(() => div.remove(), 980);
+    }
+
+    function flyCoinsToHud(fromX, fromY, count = 4) {
+      const target = getRelativePos(els.hudCoins);
+      for (let i = 0; i < count; i++) {
+        const coin = document.createElement('div');
+        coin.className = 'fly-coin';
+        coin.textContent = '🪙';
+        const offsetX = (Math.random() - 0.5) * 34;
+        const offsetY = (Math.random() - 0.5) * 20;
+        coin.style.left = `${fromX + offsetX}px`;
+        coin.style.top = `${fromY + offsetY}px`;
+        els.flyLayer.appendChild(coin);
+
+        const delay = i * 55;
+        setTimeout(() => {
+          coin.style.transform = `translate(${target.x - (fromX + offsetX)}px, ${target.y - (fromY + offsetY)}px) scale(0.65)`;
+          coin.style.opacity = '0.25';
+        }, 25 + delay);
+
+        setTimeout(() => {
+          coin.remove();
+          els.hudCoins.classList.add('bump');
+          setTimeout(() => els.hudCoins.classList.remove('bump'), 140);
+        }, 580 + delay);
+      }
+    }
+
+    function showScreen(name) {
+      Object.entries(els.screens).forEach(([k, el]) => {
+        el.classList.toggle('active', k === name);
+      });
+    }
+
+    /**
+     * =====================================================================
+     * 1. 静态动漫开场剧情控制
+     * =====================================================================
+     */
+    function openOpeningStory() {
+      state.phase = 'opening';
+      state.openingStep = 0;
+      applyBgWithFallback(
+        document.getElementById('opening-bg'),
+        ASSETS.openingComic,
+        els.screens.opening,
+        'has-comic-img'
+      );
+      renderOpeningStep();
+      showScreen('opening');
+    }
+
+    function renderOpeningStep() {
+      const stepIdx = state.openingStep;
+      const step = OPENING_STORY[stepIdx];
+      const screen = els.screens.opening;
+      screen.classList.remove('step-0', 'step-1', 'step-2');
+      screen.classList.add(`step-${stepIdx}`);
+
+      document.querySelectorAll('#screen-opening .opening-dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx === stepIdx);
+      });
+
+      document.getElementById('comic-emoji-stage').textContent = step.sceneEmoji;
+      document.getElementById('comic-caption-tag').textContent = step.sceneTag;
+      document.getElementById('comic-speaker-name').textContent = step.speaker;
+
+      const avatarUrl = step.avatarKey ? ASSETS[step.avatarKey] : '';
+      document.getElementById('comic-speaker-avatar').innerHTML =
+        renderAssetOrEmoji(avatarUrl, step.fallbackAvatar, step.speaker);
+      document.getElementById('comic-text').textContent = step.text;
+
+      const isLast = stepIdx === OPENING_STORY.length - 1;
+      document.getElementById('comic-next-hint').style.display = isLast ? 'none' : 'block';
+      document.getElementById('btn-finish-opening').style.display = isLast ? 'block' : 'none';
+    }
+
+    function finishOpeningStory() {
+      SoundFX.unlock();
+      SoundFX.upgrade();
+      saveData.seenOpening = true;
+      persistSave(saveData);
+      openHomeScreen();
+    }
+
+    /**
+     * =====================================================================
+     * 2. 主页面（Home 枢纽界面）渲染
+     * =====================================================================
+     */
+    function openHomeScreen() {
+      state.phase = 'home';
+      applyBgWithFallback(
+        document.getElementById('home-bg-layer'),
+        ASSETS.homeBg,
+        els.screens.home,
+        'has-home-bg'
+      );
+      renderHomeScreen();
+      showScreen('home');
+    }
+
+    function renderHomeScreen() {
+      const bill = getMonthlyBill();
+      const daysLeft = Math.max(1, DAYS_PER_MONTH - saveData.dayInMonth + 1);
+      const canPayBill = saveData.coins >= bill.total;
+      const cart = getCartTier();
+
+      document.getElementById('home-date-pill').textContent =
+        `📅 第 ${saveData.month} 月（第 ${saveData.dayInMonth}/${DAYS_PER_MONTH} 天）`;
+      document.getElementById('home-coins').textContent = saveData.coins;
+
+      const banner = document.getElementById('home-rent-banner');
+      banner.classList.toggle('ready', canPayBill);
+      document.getElementById('home-rent-countdown').textContent = saveData.rentPending
+        ? '🌙 加夜班补齐本月账单中！'
+        : daysLeft === 1
+          ? '📒 今晚月底对账结算'
+          : `📒 距月底记账还有 ${daysLeft} 天`;
+      document.getElementById('home-rent-amount').textContent = canPayBill
+        ? `✅ 已备齐 ¥${bill.total}`
+        : `预计支出 ¥${bill.total}`;
+
+      document.getElementById('home-wife-avatar').innerHTML =
+        renderAssetOrEmoji(ASSETS.wifeAvatar, '👩', '老婆');
+      document.getElementById('home-stall-avatar').innerHTML =
+        renderAssetOrEmoji(ASSETS.logoEmblem, cart.icon, cart.name);
+      document.getElementById('home-dog-avatar').innerHTML =
+        renderAssetOrEmoji(ASSETS.dogAvatar, '🐶', '小狗');
+      document.getElementById('home-cart-tag').textContent = `${cart.icon} ${cart.name}`;
+
+      document.getElementById('home-best').textContent = saveData.bestScore;
+
+      const activeHelpers = getActiveHelperCount();
+      const helperBadge = document.getElementById('home-helper-badge');
+      if (activeHelpers === 0) {
+        helperBadge.textContent = '🤝 帮手：未招募';
+        document.getElementById('home-helpers-sub').textContent = '招募自动出餐';
+      } else {
+        const avgChance = getCombinedHelperSummary().chancePct;
+        helperBadge.textContent = `🤝 帮手：${activeHelpers} 人（${avgChance}%）`;
+        document.getElementById('home-helpers-sub').textContent = `${activeHelpers} 人帮厨中`;
+      }
+
+      document.getElementById('home-shop-sub').textContent =
+        `${getGriddleCount()} 铁板 · 单价 ¥${getBasePrice()}`;
+
+      const quotes = saveData.rentPending
+        ? ['“小账本只差一点点啦，咱们加个小夜班，一定能凑齐！”']
+        : [
+            '“今天也一起加油！把小日子摊得热气腾腾～”',
+            '“汪汪！香喷喷的煎饼出锅咯，客人们都排队啦！”',
+            '“铁板烧热了，咱们开张攒家用和旺财狗粮去！”'
+          ];
+      document.getElementById('home-warm-quote').textContent =
+        quotes[(saveData.totalDays + saveData.month) % quotes.length];
+
+      document.getElementById('btn-home-play').textContent = saveData.rentPending
+        ? '🌙 加夜班出摊补齐账单'
+        : `🔥 出摊赚钱（第 ${saveData.dayInMonth}/${DAYS_PER_MONTH} 天）`;
+
+      document.getElementById('btn-home-sound').textContent =
+        saveData.soundOn ? '🔊 音效：开' : '🔇 音效：关';
+    }
+
+    function getCombinedHelperSummary() {
+      const active = HELPER_CONFIG.filter(h => saveData.helpers[h.key] > 0);
+      if (active.length === 0) return { count: 0, minSec: 0, maxSec: 0, chancePct: 0 };
+      const intervals = active.map(h => h.intervals[saveData.helpers[h.key]]);
+      const chances = active.map(h => h.chances[saveData.helpers[h.key]]);
+      const avgChance = Math.round((chances.reduce((a, b) => a + b, 0) / chances.length) * 100);
+      const fastest = Math.min(...intervals);
+      return {
+        count: active.length,
+        minSec: Math.max(4, Math.round(fastest * 0.85)),
+        maxSec: Math.round(fastest * 1.15),
+        chancePct: avgChance
+      };
+    }
+
+    /**
+     * =====================================================================
+     * 3. 关卡难度、订单与伙计自动出餐
+     * =====================================================================
+     */
+    function getLevelConfig(dayNum) {
+      let minIng = 2, maxIng = 3;
+      if (dayNum === 2) { minIng = 3; maxIng = 4; }
+      else if (dayNum === 3) { minIng = 4; maxIng = 4; }
+      else if (dayNum >= 4) { minIng = 4; maxIng = 5; }
+
+      const spawnMult = state.marketStrategy?.spawnMult || 1;
+      const basePatience = Math.max(12.5, 21 - (dayNum - 1) * 1.1);
+      const spawnMin = Math.max(1.8, (3.5 - (dayNum - 1) * 0.2) * spawnMult);
+      const spawnMax = Math.max(2.7, (5.0 - (dayNum - 1) * 0.24) * spawnMult);
+      return { minIng, maxIng, basePatience: basePatience * getPatienceMultiplier(), spawnMin, spawnMax };
+    }
+
+    function generateOrder(dayNum) {
+      const cfg = getLevelConfig(dayNum);
+      const menu = MENU_CATALOG.jianbing;
+      const totalCount = cfg.minIng + Math.floor(Math.random() * (cfg.maxIng - cfg.minIng + 1));
+      const items = [menu.requiredBase];
+      const pool = [...menu.optionalPool];
+      while (items.length < totalCount && pool.length > 0) {
+        const idx = Math.floor(Math.random() * pool.length);
+        items.push(pool.splice(idx, 1)[0]);
+      }
+      const orderRank = INGREDIENTS.map(i => i.id);
+      items.sort((a, b) => orderRank.indexOf(a) - orderRank.indexOf(b));
+      return items;
+    }
+
+    function spawnCustomerInSlot(slotIdx) {
+      const cfg = getLevelConfig(saveData.totalDays);
+      const profileIdx = Math.floor(Math.random() * CUSTOMER_PROFILES.length);
+      const profile = CUSTOMER_PROFILES[profileIdx];
+      const order = generateOrder(saveData.totalDays);
+      const extraBonus = Math.max(0, order.length - 2) * 3;
+      const price = getBasePrice() + extraBonus;
+
+      const enterDir = slotIdx === 0 ? 'left' : slotIdx === 2 ? 'right' : (Math.random() > 0.5 ? 'left' : 'right');
+      const cid = state.nextCustomerId++;
+      state.customers[slotIdx] = {
+        id: cid,
+        slotIdx,
+        profileIdx,
+        name: profile.name,
+        emoji: profile.emoji,
+        order,
+        price,
+        patience: cfg.basePatience,
+        maxPatience: cfg.basePatience,
+        enterDir,
+        justEntered: true,
+        leaving: null
+      };
+      renderCustomers();
+      // 进场动画播放完后清除标记，防止后续点食材时重复滑入
+      setTimeout(() => {
+        const cur = state.customers[slotIdx];
+        if (cur && cur.id === cid) cur.justEntered = false;
+      }, 420);
+    }
+
+    function dismissCustomer(slotIdx, mood) {
+      const c = state.customers[slotIdx];
+      if (!c || c.leaving) return;
+      c.leaving = mood; // 'happy' | 'angry'
+      c.justEntered = false;
+      const cid = c.id;
+      renderCustomers();
+      setTimeout(() => {
+        if (state.customers[slotIdx] && state.customers[slotIdx].id === cid) {
+          state.customers[slotIdx] = null;
+          renderCustomers();
+        }
+      }, 380);
+    }
+
+    function isGriddleMatchOrder(griddleItems, orderItems) {
+      if (griddleItems.length !== orderItems.length) return false;
+      const setA = new Set(griddleItems);
+      return orderItems.every(id => setA.has(id));
+    }
+
+    function resetHelperTimer(key) {
+      const cfg = HELPER_CONFIG.find(h => h.key === key);
+      const lv = saveData.helpers[key];
+      if (!cfg || lv <= 0) {
+        state.helperTimers[key] = 9999;
+        return;
+      }
+      const base = cfg.intervals[lv];
+      state.helperTimers[key] = base * (0.85 + Math.random() * 0.3);
+    }
+
+    function tryHelperAutoServe(key) {
+      const cfg = HELPER_CONFIG.find(h => h.key === key);
+      const lv = saveData.helpers[key];
+      if (!cfg || lv <= 0) return;
+
+      // 找到当前最着急（剩余耐心比例最低且未退场）的顾客
+      let urgentIdx = -1;
+      let minRatio = 2;
+      state.customers.forEach((c, idx) => {
+        if (!c || c.leaving) return;
+        const r = c.patience / c.maxPatience;
+        if (r < minRatio) { minRatio = r; urgentIdx = idx; }
+      });
+
+      resetHelperTimer(key);
+      if (urgentIdx === -1) return;
+
+      // 按当前等级触发概率判定
+      if (Math.random() > cfg.chances[lv]) return;
+
+      const customer = state.customers[urgentIdx];
+      const bubbleEl = els.customerZone.querySelector(`[data-serve-slot="${urgentIdx}"]`);
+
+      state.combo += 1;
+      state.maxCombo = Math.max(state.maxCombo, state.combo);
+      state.comboTimer = state.comboDuration;
+      state.servedCount += 1;
+
+      const comboMultiplier = 1 + Math.min(state.combo - 1, 5) * 0.2;
+      const rewardCoins = Math.round(customer.price * comboMultiplier);
+      const rewardScore = rewardCoins * 10;
+
+      state.earnedCoins += rewardCoins;
+      state.score += rewardScore;
+      saveData.coins += rewardCoins;
+      persistSave(saveData);
+
+      if (bubbleEl) {
+        const pos = getRelativePos(bubbleEl);
+        ParticleFX.burst(pos.x, pos.y, ['#7dffaa', '#ffd84d', '#ffffff'], 16, 140);
+        flyCoinsToHud(pos.x, pos.y, 4);
+        spawnFloatingText(pos.x, pos.y - 16, `🤝 ${cfg.name}帮忙完成一份！+¥${rewardCoins}`, 'helper-pop');
+      }
+      SoundFX.helperServe();
+
+      dismissCustomer(urgentIdx, 'happy');
+      renderHud();
+      renderCombo();
+    }
+
+    /**
+     * =====================================================================
+     * 游玩界面渲染
+     * =====================================================================
+     */
+    function applyStaticAssets() {
+      applyBgWithFallback(els.bgLayer, ASSETS.background, els.shell, 'has-bg-art');
+      const baffle = document.getElementById('counter-baffle-layer');
+      if (baffle && ASSETS.background) {
+        baffle.style.backgroundImage = `url('${ASSETS.background}')`;
+      }
+    }
+
+    function renderIngredientsBar() {
+      els.ingredientsZone.innerHTML = INGREDIENTS.map(ing => {
+        const asset = ASSETS.ingredients[ing.id];
+        const desktopImg = asset.trayIcon || asset.buttonIcon;
+        return `
+          <button class="ing-btn cat-${ing.category}" data-ing="${ing.id}" type="button">
+            <div class="ing-icon">${renderAssetOrEmoji(desktopImg, ing.emoji, ing.name)}</div>
+            <div class="wood-plaque">
+              <span class="wood-cat-badge">${ing.catLabel}</span>
+              <span class="ing-name">${ing.name}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHud() {
+      els.hudLevel.textContent = `第${saveData.month}月·第${saveData.dayInMonth}天`;
+      const sec = Math.ceil(Math.max(0, state.timeLeft));
+      els.hudTimer.textContent = `⏱ ${sec}s`;
+      els.hudTimer.classList.toggle('urgent', sec <= 10 && state.phase === 'playing');
+
+      let heartsHtml = '';
+      for (let i = 0; i < state.maxHearts; i++) {
+        heartsHtml += `<span class="heart-icon ${i >= state.hearts ? 'lost' : ''}">❤️</span>`;
+      }
+      els.hudHearts.innerHTML = heartsHtml;
+      els.coinNum.textContent = saveData.coins;
+
+      const cart = getCartTier();
+      els.stallCartName.textContent = cart.name;
+      els.stallPriceHint.textContent = `¥${getBasePrice()}`;
+
+      const hCount = getActiveHelperCount();
+      els.helperLivePill.classList.toggle('active', hCount > 0);
+      els.helperLiveCount.textContent = hCount;
+
+      els.btnSound.textContent = saveData.soundOn ? '🔊' : '🔇';
+    }
+
+    function renderCombo() {
+      if (state.combo >= 2 && state.comboTimer > 0) {
+        els.comboBadge.classList.add('show');
+        els.comboText.textContent = `🔥 COMBO x${state.combo}`;
+        const pct = Math.max(0, Math.min(1, state.comboTimer / state.comboDuration));
+        els.comboFill.style.transform = `scaleX(${pct})`;
+      } else {
+        els.comboBadge.classList.remove('show');
+      }
+    }
+
+    function renderPancakeLayerHtml(ingId) {
+      const assetUrl = ASSETS.ingredients[ingId]?.layerImg;
+      if (assetUrl) {
+        return `<div class="p-layer"><img src="${assetUrl}" alt="${ingId}" draggable="false" /></div>`;
+      }
+      switch (ingId) {
+        case 'batter': return `<div class="p-layer layer-batter"></div>`;
+        case 'egg': return `<div class="p-layer layer-egg"></div>`;
+        case 'crispy': return `<div class="p-layer layer-crispy"></div>`;
+        case 'ham': return `<div class="p-layer layer-ham"><span class="ham-slice"></span><span class="ham-slice"></span><span class="ham-slice"></span></div>`;
+        case 'lettuce': return `<div class="p-layer layer-lettuce"><span class="lettuce-leaf"></span><span class="lettuce-leaf"></span></div>`;
+        case 'sauce':
+          return `
+            <div class="p-layer layer-sauce">
+              <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <path d="M20 35 Q45 18 78 36 T24 58 T80 72" fill="none" stroke="#6b2809" stroke-width="9" stroke-linecap="round" opacity="0.88"/>
+                <path d="M22 33 Q45 16 76 34 T26 56 T78 70" fill="none" stroke="#9e4318" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+              </svg>
+            </div>`;
+        default: return '';
+      }
+    }
+
+    function renderGriddles() {
+      const count = state.griddles.length;
+      els.griddlesRow.className = `griddles-row count-${count}`;
+      els.griddlesRow.innerHTML = state.griddles.map((g, idx) => {
+        const isSel = idx === state.selectedGriddle;
+        const layersHtml = g.items.map(renderPancakeLayerHtml).join('');
+        const labelText = g.items.length === 0
+          ? `铁板 ${idx + 1} · 空闲`
+          : g.items.map(id => INGREDIENT_MAP[id].name).join('+');
+        const panStyle = ASSETS.griddlePan ? `style="background-image:url('${ASSETS.griddlePan}');background-size:cover;"` : '';
+        return `
+          <div class="griddle-slot ${isSel ? 'selected' : ''}" data-griddle="${idx}">
+            <div class="griddle-pan" ${panStyle}>
+              <div class="steam-wisps"><span class="steam-wisp"></span><span class="steam-wisp"></span><span class="steam-wisp"></span></div>
+              <div class="pancake-stack">${layersHtml}</div>
+              ${g.items.length === 0 ? '<div class="griddle-empty-hint">点下方食材<br/>开始摊饼</div>' : ''}
+            </div>
+            <div class="griddle-label">${labelText}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getCustomerMoodClass(ratio) {
+      if (ratio > 0.5) return 'mood-calm';
+      if (ratio > 0.25) return 'mood-anxious';
+      return 'mood-urgent';
+    }
+
+    function renderCustomers() {
+      const currentItems = state.griddles[state.selectedGriddle]?.items || [];
+      const currentSet = new Set(currentItems);
+      const isHalfBody = ASSETS.customerMode === 'halfbody';
+
+      els.customerZone.innerHTML = state.customers.map((c, idx) => {
+        if (!c) {
+          return `<div class="customer-slot"><div class="empty-slot-hint">等待食客...</div></div>`;
+        }
+        const ratio = Math.max(0, Math.min(1, c.patience / c.maxPatience));
+        const moodCls = getCustomerMoodClass(ratio);
+        const isMatch = !c.leaving && isGriddleMatchOrder(currentItems, c.order);
+
+        const moodOverride = ASSETS.customerMoods?.[c.profileIdx];
+        let avatarAsset = ASSETS.customers[c.profileIdx] || '';
+        if (c.leaving === 'happy' && moodOverride?.happy) avatarAsset = moodOverride.happy;
+        else if (moodCls === 'mood-urgent' && moodOverride?.urgent) avatarAsset = moodOverride.urgent;
+
+        const cardAnimCls = c.leaving === 'happy'
+          ? 'leaving-happy'
+          : c.leaving === 'angry'
+            ? 'leaving-angry'
+            : c.justEntered
+              ? (c.enterDir === 'left' ? 'enter-left' : 'enter-right')
+              : '';
+
+        const chipsHtml = c.order.map(id => {
+          const ing = INGREDIENT_MAP[id];
+          const matched = currentSet.has(id);
+          const iconHtml = renderAssetOrEmoji(ASSETS.ingredients[id].buttonIcon, ing.emoji, ing.name);
+          return `
+            <span class="order-chip ${matched ? 'matched' : ''}" title="${ing.name}">
+              <span class="order-chip-icon">${iconHtml}</span>
+            </span>
+          `;
+        }).join('<span class="order-plus">+</span>');
+
+        const manyCls = c.order.length >= 4 ? 'many' : '';
+
+        return `
+          <div class="customer-slot" data-slot="${idx}">
+            <div class="customer-card ${cardAnimCls}">
+              <div class="order-bubble ${isMatch ? 'ready-match' : ''}" data-serve-slot="${idx}">
+                <div class="order-header-row">
+                  <span class="order-label-left">${isMatch ? '✅ 出餐!' : '点单'}</span>
+                  <span class="order-price-corner">¥${c.price}</span>
+                </div>
+                <div class="order-items ${manyCls}">${chipsHtml}</div>
+                <div class="patience-wrap">
+                  <div class="patience-bar ${moodCls}" data-patience-slot="${idx}" style="width:${(ratio * 100).toFixed(1)}%;"></div>
+                </div>
+              </div>
+              <div class="customer-avatar-wrap ${moodCls}" data-mood-slot="${idx}">
+                <span class="mood-alert-badge">! 💦</span>
+                <div class="customer-avatar ${isHalfBody ? 'halfbody' : ''}" data-avatar-slot="${idx}">
+                  ${renderAssetOrEmoji(avatarAsset, c.emoji, c.name)}
+                </div>
+                <div class="customer-name">${c.name}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updatePatienceBarsOnly() {
+      state.customers.forEach((c, idx) => {
+        if (!c || c.leaving) return;
+        const bar = els.customerZone.querySelector(`[data-patience-slot="${idx}"]`);
+        const wrap = els.customerZone.querySelector(`[data-mood-slot="${idx}"]`);
+        if (!bar) return;
+        const ratio = Math.max(0, Math.min(1, c.patience / c.maxPatience));
+        const moodCls = getCustomerMoodClass(ratio);
+        bar.style.width = `${(ratio * 100).toFixed(1)}%`;
+        bar.className = `patience-bar ${moodCls}`;
+        if (wrap) wrap.className = `customer-avatar-wrap ${moodCls}`;
+      });
+    }
+
+    /**
+     * =====================================================================
+     * 玩家操作与出餐判定
+     * =====================================================================
+     */
+    function handleSelectGriddle(idx) {
+      if (state.phase !== 'playing') return;
+      if (idx < 0 || idx >= state.griddles.length) return;
+      state.selectedGriddle = idx;
+      SoundFX.selectGriddle();
+      renderGriddles();
+      renderCustomers();
+    }
+
+    function handleAddIngredient(ingId) {
+      if (state.phase !== 'playing') return;
+      SoundFX.unlock();
+      const griddle = state.griddles[state.selectedGriddle];
+      if (!griddle) return;
+      const panEl = els.griddlesRow.querySelector(`[data-griddle="${state.selectedGriddle}"] .griddle-pan`);
+
+      if (griddle.items.length === 0) {
+        griddle.items.push('batter');
+        SoundFX.addIngredient(true);
+        if (ingId !== 'batter') {
+          griddle.items.push(ingId);
+          setTimeout(() => SoundFX.addIngredient(false), 60);
+        }
+        if (panEl) {
+          const pos = getRelativePos(panEl);
+          ParticleFX.steam(pos.x, pos.y);
+        }
+      } else {
+        if (griddle.items.includes(ingId)) {
+          showToast(`已经有${INGREDIENT_MAP[ingId].name}啦`);
+          SoundFX.wrong();
+          return;
+        }
+        griddle.items.push(ingId);
+        SoundFX.addIngredient(false);
+        if (panEl) {
+          const pos = getRelativePos(panEl);
+          ParticleFX.burst(pos.x, pos.y, ['#ffe47a', '#ff9f1c', '#fff'], 6, 65);
+        }
+      }
+      renderGriddles();
+      renderCustomers();
+    }
+
+    function handleTrashGriddle() {
+      if (state.phase !== 'playing') return;
+      const griddle = state.griddles[state.selectedGriddle];
+      if (!griddle || griddle.items.length === 0) {
+        showToast('当前铁板本来就是空的');
+        return;
+      }
+      const panEl = els.griddlesRow.querySelector(`[data-griddle="${state.selectedGriddle}"] .griddle-pan`);
+      if (panEl) {
+        const pos = getRelativePos(panEl);
+        ParticleFX.burst(pos.x, pos.y, ['#d6c3a5', '#9e8b70', '#fff'], 10, 90);
+      }
+      griddle.items = [];
+      saveData.monthWasteCount = (saveData.monthWasteCount || 0) + 1;
+      persistSave(saveData);
+      SoundFX.trash();
+      showToast('已扔掉重做！（食材损耗 +¥8）');
+      renderGriddles();
+      renderCustomers();
+    }
+
+    function handleServeCustomer(slotIdx) {
+      if (state.phase !== 'playing') return;
+      const customer = state.customers[slotIdx];
+      const griddle = state.griddles[state.selectedGriddle];
+      if (!customer || customer.leaving || !griddle) return;
+
+      const bubbleEl = els.customerZone.querySelector(`[data-serve-slot="${slotIdx}"]`);
+      if (griddle.items.length === 0) {
+        showToast('请先点击下方食材摊煎饼！');
+        SoundFX.wrong();
+        return;
+      }
+
+      if (!isGriddleMatchOrder(griddle.items, customer.order)) {
+        SoundFX.wrong();
+        if (bubbleEl) {
+          bubbleEl.classList.remove('wrong-shake');
+          void bubbleEl.offsetWidth;
+          bubbleEl.classList.add('wrong-shake');
+        }
+        const missing = customer.order.filter(id => !griddle.items.includes(id));
+        const extra = griddle.items.filter(id => !customer.order.includes(id));
+        if (extra.length > 0) showToast(`多了${INGREDIENT_MAP[extra[0]].name}，可点扔掉重做`);
+        else if (missing.length > 0) showToast(`还差：${missing.map(id => INGREDIENT_MAP[id].name).join('、')}`);
+        return;
+      }
+
+      state.combo += 1;
+      state.maxCombo = Math.max(state.maxCombo, state.combo);
+      state.comboTimer = state.comboDuration;
+      state.servedCount += 1;
+
+      const comboMultiplier = 1 + Math.min(state.combo - 1, 5) * 0.2;
+      const speedBonus = (customer.patience / customer.maxPatience) > 0.65 ? 3 : 0;
+      const rewardCoins = Math.round(customer.price * comboMultiplier) + speedBonus;
+      const rewardScore = rewardCoins * 10;
+
+      state.earnedCoins += rewardCoins;
+      state.score += rewardScore;
+      saveData.coins += rewardCoins;
+      persistSave(saveData);
+
+      if (bubbleEl) {
+        const pos = getRelativePos(bubbleEl);
+        ParticleFX.burst(pos.x, pos.y, ['#ffd84d', '#ff6b00', '#2ecc71', '#fff5b8'], 18, 150);
+        flyCoinsToHud(pos.x, pos.y, Math.min(6, 3 + Math.floor(state.combo / 2)));
+        const label = state.combo >= 2 ? `💛 +¥${rewardCoins} 连击x${state.combo}!` : `💛 +¥${rewardCoins}`;
+        spawnFloatingText(pos.x, pos.y - 10, label);
+      }
+
+      SoundFX.serveSuccess(state.combo);
+      griddle.items = [];
+
+      const busyIdx = state.griddles.findIndex(g => g.items.length > 0);
+      if (busyIdx !== -1) state.selectedGriddle = busyIdx;
+
+      dismissCustomer(slotIdx, 'happy');
+      renderHud();
+      renderCombo();
+      renderGriddles();
+    }
+
+    function handleCustomerTimeout(slotIdx) {
+      const customer = state.customers[slotIdx];
+      if (!customer || customer.leaving) return;
+      const slotEl = els.customerZone.querySelector(`[data-slot="${slotIdx}"]`);
+      if (slotEl) {
+        const pos = getRelativePos(slotEl);
+        spawnFloatingText(pos.x, pos.y, '💢 久等了！-1❤️');
+      }
+
+      state.hearts = Math.max(0, state.hearts - 1);
+      state.combo = 0;
+      state.comboTimer = 0;
+
+      SoundFX.heartLost();
+      els.damageFlash.classList.add('show');
+      setTimeout(() => els.damageFlash.classList.remove('show'), 260);
+
+      dismissCustomer(slotIdx, 'angry');
+      renderHud();
+      renderCombo();
+
+      if (state.hearts <= 0) finishDay(false);
+    }
+
+    /**
+     * =====================================================================
+     * 经营流程：老婆早市采购 / 开始出摊 / 日结 / 月末小账本 / 升级 / 伙计
+     * =====================================================================
+     */
+    function openMorningMarket() {
+      SoundFX.unlock();
+      state.phase = 'market';
+
+      // 随机抽取一条早市行情
+      const ev = MARKET_EVENTS[Math.floor(Math.random() * MARKET_EVENTS.length)];
+      state.todayMarketEvent = ev;
+
+      document.getElementById('market-ribbon').textContent =
+        `🧺 第${saveData.month}月第${saveData.dayInMonth}天 · 老婆早市采购`;
+      document.getElementById('market-wife-avatar').innerHTML =
+        renderAssetOrEmoji(ASSETS.wifeAvatar, '👩', '老婆');
+
+      const tagEl = document.getElementById('market-news-tag');
+      tagEl.textContent = ev.tag;
+      tagEl.className = `market-news-tag ${ev.trend}`;
+      document.getElementById('market-news-text').textContent = ev.text;
+
+      // 渲染 6 种核心原料行情
+      const gridEl = document.getElementById('market-grid');
+      gridEl.innerHTML = RAW_MATERIALS.map(item => {
+        const mult = ev.mods[item.key] || 1;
+        const curPrice = (item.base * mult).toFixed(1);
+        const cls = mult > 1.01 ? 'up' : mult < 0.99 ? 'down' : 'flat';
+        const pct = Math.round((mult - 1) * 100);
+        const badge = cls === 'up' ? `↑ +${pct}%` : cls === 'down' ? `↓ ${pct}%` : '— 平稳';
+        return `
+          <div class="market-cell">
+            <div class="market-cell-name">${item.name}</div>
+            <div class="market-cell-price">¥${curPrice}</div>
+            <div class="market-delta ${cls}">${badge}</div>
+          </div>
+        `;
+      }).join('');
+
+      const rawSell = getRawBasePrice();
+      const baseCost = 6;
+      const realCost = Math.max(3, baseCost - ev.unitMarginDelta);
+      const estProfit = Math.max(4, rawSell - realCost);
+
+      document.getElementById('market-profit-bar').innerHTML =
+        `今日早市批量进货约 <b>¥${ev.purchaseCost}</b>（计入月末小账本）<br/>` +
+        `单份煎饼参考成本 <b>¥${realCost}</b> · 原价 <b>¥${rawSell}</b> · 预计毛利 <b>¥${estProfit}</b>`;
+
+      const groupEl = document.getElementById('market-strategy-group');
+      if (ev.trend === 'up') {
+        groupEl.innerHTML = `
+          <button class="strategy-btn hold" data-strategy="hold" type="button">
+            <b>💪 硬扛不涨价（保口碑客流）</b>
+            <small>顾客耐心 +8%，回头客满满 · 单份毛利变动 ${ev.unitMarginDelta} 金币</small>
+          </button>
+          <button class="strategy-btn raise" data-strategy="raise" type="button">
+            <b>🏷️ 临时涨价 +1 金币（保利润）</b>
+            <small>单份售价 +¥1 补齐成本 · 顾客耐心 -10%、客流略缓</small>
+          </button>
+        `;
+      } else {
+        const desc = ev.trend === 'down'
+          ? `原料大降价！每份煎饼净赚 +¥${ev.unitMarginDelta}，快趁行情好出摊！`
+          : '菜价稳稳当当，按标准售价与口碑开摊营业！';
+        groupEl.innerHTML = `
+          <button class="strategy-btn hold" data-strategy="normal" type="button">
+            <b>🔥 开心进货，立即开摊！</b>
+            <small>${desc}</small>
+          </button>
+        `;
+      }
+
+      showScreen('market');
+    }
+
+    function applyMarketStrategyAndStart(strategy) {
+      const ev = state.todayMarketEvent || MARKET_EVENTS[MARKET_EVENTS.length - 1];
+      const dayKey = `${saveData.month}-${saveData.dayInMonth}`;
+
+      // 同一天仅计入一次早市采购成本（避免失败重玩或加夜班重复记账）
+      if (saveData.lastMarketDayKey !== dayKey) {
+        saveData.monthMarketCost = (saveData.monthMarketCost || 0) + ev.purchaseCost;
+        saveData.lastMarketDayKey = dayKey;
+        persistSave(saveData);
+      }
+
+      if (strategy === 'hold') {
+        state.marketStrategy = {
+          priceDelta: 0,
+          marginDelta: ev.unitMarginDelta,
+          patienceMult: 1.08,
+          spawnMult: 0.96,
+          label: '硬扛不涨价'
+        };
+        showToast('老婆点赞：回头客最要紧，耐心 +8%！');
+      } else if (strategy === 'raise') {
+        state.marketStrategy = {
+          priceDelta: 1,
+          marginDelta: ev.unitMarginDelta,
+          patienceMult: 0.9,
+          spawnMult: 1.1,
+          label: '临时涨价+¥1'
+        };
+        showToast('已临时涨价 +¥1，保住利润！');
+      } else {
+        state.marketStrategy = {
+          priceDelta: 0,
+          marginDelta: ev.unitMarginDelta,
+          patienceMult: 1,
+          spawnMult: 1,
+          label: ev.trend === 'down' ? '低价红利' : ''
+        };
+      }
+
+      startDayShift();
+    }
+
+    function startDayShift() {
+      SoundFX.unlock();
+      state.phase = 'playing';
+      state.timeLeft = 60;
+      state.hearts = state.maxHearts;
+      state.score = 0;
+      state.earnedCoins = 0;
+      state.servedCount = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.comboTimer = 0;
+      state.spawnCooldown = 0.5;
+      state.selectedGriddle = 0;
+      state.customers = [null, null, null];
+      state.griddles = Array.from({ length: getGriddleCount() }, () => ({ items: [] }));
+
+      resetHelperTimer('wife');
+      resetHelperTimer('apprentice');
+
+      showScreen(null);
+      renderHud();
+      renderCombo();
+      renderGriddles();
+      renderCustomers();
+      spawnCustomerInSlot(1);
+    }
+
+    function finishDay(cleared) {
+      state.phase = 'result';
+      state.lastDayCleared = cleared;
+
+      let isNewRecord = false;
+      if (state.score > saveData.bestScore) {
+        saveData.bestScore = state.score;
+        isNewRecord = true;
+      }
+
+      saveData.monthEarnedCoins = (saveData.monthEarnedCoins || 0) + state.earnedCoins;
+      const isMonthEnd = cleared && (saveData.dayInMonth >= DAYS_PER_MONTH || saveData.rentPending);
+
+      if (cleared) {
+        SoundFX.levelClear();
+        saveData.monthDaysCleared = (saveData.monthDaysCleared || 0) + 1;
+        if (!isMonthEnd) {
+          saveData.dayInMonth += 1;
+          saveData.totalDays += 1;
+        }
+      } else {
+        SoundFX.levelFail();
+      }
+      persistSave(saveData);
+
+      document.getElementById('result-ribbon').textContent = cleared
+        ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官啦！` : `🎉 收摊大吉！`)
+        : `😢 红心耗尽 · 提前收摊`;
+      document.getElementById('result-subtitle').textContent = cleared
+        ? (isMonthEnd ? '月底到啦，快和老婆一起核对家庭小账本吧！' : '街坊邻居赞不绝口，攒好家用和房租冲鸭！')
+        : '赚到的金币已全部保留，升级摊车或招募伙计后再来！';
+
+      document.getElementById('res-score').textContent = state.score;
+      document.getElementById('res-coins').textContent = `+${state.earnedCoins}`;
+      document.getElementById('res-served').textContent = `${state.servedCount} 份`;
+      document.getElementById('res-combo').textContent = `x${state.maxCombo}`;
+      document.getElementById('res-record-badge').style.display = isNewRecord ? 'block' : 'none';
+
+      const primaryBtn = document.getElementById('btn-result-primary');
+      if (isMonthEnd) {
+        const bill = getMonthlyBill();
+        primaryBtn.textContent = `📒 打开第 ${saveData.month} 月家庭小账本（¥${bill.total}）`;
+        primaryBtn.dataset.action = 'rent';
+      } else if (cleared) {
+        primaryBtn.textContent = `🔥 继续第 ${saveData.month} 月第 ${saveData.dayInMonth} 天`;
+        primaryBtn.dataset.action = 'play';
+      } else {
+        primaryBtn.textContent = '🔄 重新挑战今天';
+        primaryBtn.dataset.action = 'play';
+      }
+
+      showScreen('result');
+    }
+
+    function openRentSettlement() {
+      state.phase = 'rent';
+      const bill = getMonthlyBill();
+      const wifeBox = document.getElementById('rent-wife-avatar');
+      const dogBox = document.getElementById('rent-dog-avatar');
+      wifeBox.innerHTML = renderAssetOrEmoji(ASSETS.wifeAvatar, '👩', '老婆');
+      dogBox.innerHTML = renderAssetOrEmoji(ASSETS.dogAvatar, '🐶', '旺财');
+
+      const ledgerEl = document.getElementById('rent-ledger-list');
+      ledgerEl.innerHTML = bill.items.map(it => `
+        <div class="ledger-row">
+          <div>
+            <div class="ledger-item-name">${it.icon} ${it.name}</div>
+            <div class="ledger-item-note">${it.note}</div>
+          </div>
+          <div class="ledger-item-amt">-¥${it.amount}</div>
+        </div>
+      `).join('') + `
+        <div class="ledger-total-row">
+          <span>📒 本月合计支出</span>
+          <span>¥${bill.total}</span>
+        </div>
+      `;
+
+      document.getElementById('rent-due-val').textContent = `¥${bill.total}`;
+      document.getElementById('rent-have-val').textContent = `¥${saveData.coins}`;
+
+      const btnPrimary = document.getElementById('btn-rent-primary');
+
+      if (saveData.coins >= bill.total) {
+        const finishedMonth = saveData.month;
+        saveData.coins -= bill.total;
+        saveData.month += 1;
+        saveData.dayInMonth = 1;
+        saveData.totalDays += 1;
+        saveData.monthEarnedCoins = 0;
+        saveData.monthMarketCost = 0;
+        saveData.monthDaysCleared = 0;
+        saveData.monthWasteCount = 0;
+        saveData.lastMarketDayKey = '';
+        saveData.rentPending = false;
+        persistSave(saveData);
+
+        SoundFX.upgrade();
+        dogBox.style.display = 'flex';
+        const nextMonthNotice = saveData.month === 4 && (saveData.upgrades?.cart || 1) < 3
+          ? '（第 4 月起咱们搬到夜市主街黄金位，摊位房租换挡至 ¥500 封顶！）'
+          : '';
+        document.getElementById('rent-ribbon').textContent = `🎉 第 ${finishedMonth} 月账本结清！`;
+        document.getElementById('rent-message').textContent =
+          `“房租、早市菜钱、水电家用和旺财的狗粮全都结清啦！老婆笑着端出热腾腾的夜宵，旺财开心得尾巴摇成了小风扇～ 剩余 ¥${saveData.coins}${nextMonthNotice}”`;
+        document.getElementById('rent-have-val').textContent = `余 ¥${saveData.coins}`;
+        btnPrimary.textContent = `🔥 开启第 ${saveData.month} 月`;
+        btnPrimary.dataset.action = 'home';
+      } else {
+        const diff = bill.total - saveData.coins;
+        saveData.rentPending = true;
+        persistSave(saveData);
+
+        dogBox.style.display = 'none';
+        document.getElementById('rent-ribbon').textContent = '💛 老婆的温柔鼓励';
+        document.getElementById('rent-message').textContent =
+          `“小账本还差 ¥${diff} 就凑齐啦，要不要今晚加个夜班补齐？所有金币和摊车升级都好好留着呢，有我和旺财陪你一起！”`;
+        btnPrimary.textContent = '🌙 加夜班补齐（重玩当天）';
+        btnPrimary.dataset.action = 'overtime';
+      }
+
+      showScreen('rent');
+    }
+
+    function openShopScreen() {
+      state.phase = 'shop';
+      renderShopScreen();
+      showScreen('shop');
+    }
+
+    function renderShopScreen() {
+      document.getElementById('shop-coins').textContent = saveData.coins;
+      const listEl = document.getElementById('upgrade-list');
+      listEl.innerHTML = UPGRADE_CONFIG.map(cfg => {
+        const lv = saveData.upgrades[cfg.key];
+        const isMax = lv >= cfg.maxLevel;
+        const cost = isMax ? 0 : cfg.costs[lv - 1];
+        const canBuy = !isMax && saveData.coins >= cost;
+        return `
+          <div class="upgrade-item">
+            <div class="upgrade-info">
+              <div class="upgrade-title">
+                <span>${cfg.icon} ${cfg.title}</span>
+                <span class="upgrade-lv">Lv.${lv}/${cfg.maxLevel}</span>
+              </div>
+              <div class="upgrade-desc">${cfg.getDesc(lv)}</div>
+            </div>
+            <button class="buy-btn" data-upgrade="${cfg.key}" ${canBuy ? '' : 'disabled'}>
+              ${isMax ? '已满级' : `🪙 ${cost}`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleBuyUpgrade(key) {
+      const cfg = UPGRADE_CONFIG.find(u => u.key === key);
+      if (!cfg) return;
+      const lv = saveData.upgrades[key];
+      if (lv >= cfg.maxLevel) return;
+      const cost = cfg.costs[lv - 1];
+      if (saveData.coins < cost) return;
+
+      saveData.coins -= cost;
+      saveData.upgrades[key] = lv + 1;
+      persistSave(saveData);
+
+      SoundFX.upgrade();
+      renderShopScreen();
+      renderHud();
+      showToast(`${cfg.title} 升级成功！`);
+    }
+
+    function openHelpersScreen() {
+      state.phase = 'helpers';
+      renderHelpersScreen();
+      showScreen('helpers');
+    }
+
+    function renderHelpersScreen() {
+      document.getElementById('helpers-coins').textContent = saveData.coins;
+      const summary = getCombinedHelperSummary();
+      const summaryEl = document.getElementById('helper-summary-bar');
+      summaryEl.textContent = summary.count === 0
+        ? '当前暂无帮手（自动出餐概率 0%），招募后出摊更轻松！'
+        : `已招募 ${summary.count} 名伙计 · 约 ${summary.minSec}~${summary.maxSec} 秒触发一次自动出餐（触发率 ${summary.chancePct}%）`;
+
+      const listEl = document.getElementById('helpers-list');
+      listEl.innerHTML = HELPER_CONFIG.map(cfg => {
+        const lv = saveData.helpers[cfg.key];
+        const isMax = lv >= cfg.maxLevel;
+        const cost = isMax ? 0 : cfg.costs[lv];
+        const canBuy = !isMax && saveData.coins >= cost;
+        const avatarUrl = ASSETS[cfg.avatarKey] || '';
+        const btnLabel = isMax ? '已满级' : (lv === 0 ? `招募 🪙${cost}` : `升级 🪙${cost}`);
+        return `
+          <div class="upgrade-item">
+            <div class="helper-avatar-sm">${renderAssetOrEmoji(avatarUrl, cfg.fallbackEmoji, cfg.name)}</div>
+            <div class="upgrade-info">
+              <div class="upgrade-title">
+                <span>${cfg.name}</span>
+                <span class="upgrade-lv">${lv === 0 ? '未招募' : `Lv.${lv}/${cfg.maxLevel}`}</span>
+              </div>
+              <div class="upgrade-desc">${cfg.getDesc(lv)}</div>
+            </div>
+            <button class="buy-btn" data-helper="${cfg.key}" ${canBuy ? '' : 'disabled'}>
+              ${btnLabel}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleBuyHelper(key) {
+      const cfg = HELPER_CONFIG.find(h => h.key === key);
+      if (!cfg) return;
+      const lv = saveData.helpers[key];
+      if (lv >= cfg.maxLevel) return;
+      const cost = cfg.costs[lv];
+      if (saveData.coins < cost) return;
+
+      saveData.coins -= cost;
+      saveData.helpers[key] = lv + 1;
+      persistSave(saveData);
+
+      SoundFX.upgrade();
+      renderHelpersScreen();
+      renderHud();
+      showToast(lv === 0 ? `🎉 成功招募「${cfg.name}」！` : `✨「${cfg.name}」手速升级！`);
+    }
+
+    /**
+     * =====================================================================
+     * 主循环
+     * =====================================================================
+     */
+    let lastTs = performance.now();
+    let hudTimerTick = 0;
+
+    function gameLoop(now) {
+      const dt = Math.min(0.1, (now - lastTs) / 1000);
+      lastTs = now;
+
+      if (state.phase === 'playing') {
+        // 1. 60 秒倒计时
+        state.timeLeft -= dt;
+        hudTimerTick += dt;
+        if (hudTimerTick >= 0.2) {
+          hudTimerTick = 0;
+          const sec = Math.ceil(Math.max(0, state.timeLeft));
+          els.hudTimer.textContent = `⏱ ${sec}s`;
+          els.hudTimer.classList.toggle('urgent', sec <= 10);
+        }
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          finishDay(true);
+        }
+
+        // 2. 连击计时
+        if (state.combo > 0 && state.phase === 'playing') {
+          state.comboTimer -= dt;
+          if (state.comboTimer <= 0) { state.combo = 0; state.comboTimer = 0; }
+          renderCombo();
+        }
+
+        // 3. 伙计自动出餐倒计时
+        if (state.phase === 'playing') {
+          for (const cfg of HELPER_CONFIG) {
+            if (saveData.helpers[cfg.key] > 0) {
+              state.helperTimers[cfg.key] -= dt;
+              if (state.helperTimers[cfg.key] <= 0) {
+                tryHelperAutoServe(cfg.key);
+              }
+            }
+          }
+        }
+
+        // 4. 顾客耐心倒计时
+        if (state.phase === 'playing') {
+          let anyTimedOut = false;
+          for (let i = 0; i < state.customers.length; i++) {
+            const c = state.customers[i];
+            if (!c || c.leaving) continue;
+            c.patience -= dt;
+            if (c.patience <= 0) {
+              handleCustomerTimeout(i);
+              anyTimedOut = true;
+              if (state.phase !== 'playing') break;
+            }
+          }
+          if (!anyTimedOut && state.phase === 'playing') updatePatienceBarsOnly();
+        }
+
+        // 5. 顾客生成
+        if (state.phase === 'playing') {
+          const emptySlots = [];
+          state.customers.forEach((c, idx) => { if (!c) emptySlots.push(idx); });
+          if (emptySlots.length > 0) {
+            state.spawnCooldown -= dt;
+            if (emptySlots.length === 3 && state.spawnCooldown > 0.7) state.spawnCooldown = 0.7;
+            if (state.spawnCooldown <= 0) {
+              const chosen = emptySlots[Math.floor(Math.random() * emptySlots.length)];
+              spawnCustomerInSlot(chosen);
+              const cfg = getLevelConfig(saveData.totalDays);
+              state.spawnCooldown = cfg.spawnMin + Math.random() * (cfg.spawnMax - cfg.spawnMin);
+            }
+          }
+        }
+      }
+
+      ParticleFX.updateAndDraw(dt);
+      requestAnimationFrame(gameLoop);
+    }
+
+    /**
+     * =====================================================================
+     * 事件绑定
+     * =====================================================================
+     */
+    function bindEvents() {
+      // 开场剧情推进 & 跳过
+      document.getElementById('comic-bubble-box').addEventListener('click', e => {
+        if (e.target.closest('#btn-finish-opening')) return;
+        if (state.phase !== 'opening') return;
+        SoundFX.unlock();
+        if (state.openingStep < OPENING_STORY.length - 1) {
+          state.openingStep += 1;
+          SoundFX.click();
+          renderOpeningStep();
+        }
+      });
+      document.getElementById('btn-finish-opening').addEventListener('click', finishOpeningStory);
+      document.getElementById('btn-skip-opening').addEventListener('click', finishOpeningStory);
+
+      // 主页面按钮
+      document.getElementById('btn-home-play').addEventListener('click', openMorningMarket);
+      document.getElementById('btn-home-shop').addEventListener('click', openShopScreen);
+      document.getElementById('btn-home-helpers').addEventListener('click', openHelpersScreen);
+      document.getElementById('btn-replay-opening').addEventListener('click', openOpeningStory);
+
+      // 早市采购策略选择
+      document.getElementById('market-strategy-group').addEventListener('click', e => {
+        const btn = e.target.closest('[data-strategy]');
+        if (!btn) return;
+        applyMarketStrategyAndStart(btn.dataset.strategy);
+      });
+      document.getElementById('btn-home-sound').addEventListener('click', () => {
+        saveData.soundOn = !saveData.soundOn;
+        persistSave(saveData);
+        renderHomeScreen();
+        renderHud();
+        if (saveData.soundOn) SoundFX.click();
+      });
+
+      let resetArmTimer = null;
+      const resetBtn = document.getElementById('btn-reset-save');
+      resetBtn.addEventListener('click', () => {
+        if (resetBtn.dataset.armed === '1') {
+          clearTimeout(resetArmTimer);
+          resetBtn.dataset.armed = '0';
+          resetBtn.textContent = '🗑 重置存档';
+          saveData = createDefaultSave();
+          persistSave(saveData);
+          renderHomeScreen();
+          renderHud();
+          showToast('本地存档已重置');
+        } else {
+          resetBtn.dataset.armed = '1';
+          resetBtn.textContent = '再点一次确认重置';
+          clearTimeout(resetArmTimer);
+          resetArmTimer = setTimeout(() => {
+            resetBtn.dataset.armed = '0';
+            resetBtn.textContent = '🗑 重置存档';
+          }, 3000);
+        }
+      });
+
+      // 游玩操作
+      els.ingredientsZone.addEventListener('click', e => {
+        const btn = e.target.closest('[data-ing]');
+        if (!btn) return;
+        btn.classList.remove('is-popping');
+        void btn.offsetWidth;
+        btn.classList.add('is-popping');
+        handleAddIngredient(btn.dataset.ing);
+      });
+      els.griddlesRow.addEventListener('click', e => {
+        const slot = e.target.closest('[data-griddle]');
+        if (slot) handleSelectGriddle(Number(slot.dataset.griddle));
+      });
+      els.customerZone.addEventListener('click', e => {
+        const bubble = e.target.closest('[data-serve-slot]');
+        if (bubble) handleServeCustomer(Number(bubble.dataset.serveSlot));
+      });
+      els.btnTrash.addEventListener('click', handleTrashGriddle);
+
+      els.btnSound.addEventListener('click', () => {
+        saveData.soundOn = !saveData.soundOn;
+        persistSave(saveData);
+        renderHud();
+        if (saveData.soundOn) SoundFX.selectGriddle();
+      });
+
+      // 暂停菜单
+      els.btnPause.addEventListener('click', () => {
+        if (state.phase !== 'playing') return;
+        state.phase = 'paused';
+        showScreen('pause');
+      });
+      document.getElementById('btn-resume').addEventListener('click', () => {
+        if (state.phase !== 'paused') return;
+        state.phase = 'playing';
+        showScreen(null);
+      });
+      document.getElementById('btn-restart-level').addEventListener('click', startDayShift);
+      document.getElementById('btn-back-home').addEventListener('click', openHomeScreen);
+
+      // 日结弹窗
+      document.getElementById('btn-result-primary').addEventListener('click', e => {
+        const action = e.currentTarget.dataset.action;
+        if (action === 'rent') openRentSettlement();
+        else openMorningMarket();
+      });
+      document.getElementById('btn-goto-shop').addEventListener('click', openShopScreen);
+      document.getElementById('btn-result-home').addEventListener('click', openHomeScreen);
+
+      // 房租结算弹窗
+      document.getElementById('btn-rent-primary').addEventListener('click', e => {
+        const action = e.currentTarget.dataset.action;
+        if (action === 'overtime') openMorningMarket();
+        else openHomeScreen();
+      });
+      document.getElementById('btn-rent-home').addEventListener('click', openHomeScreen);
+
+      // 升级摊车商店
+      document.getElementById('upgrade-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-upgrade]');
+        if (btn && !btn.disabled) handleBuyUpgrade(btn.dataset.upgrade);
+      });
+      document.getElementById('btn-shop-play').addEventListener('click', openMorningMarket);
+      document.getElementById('btn-shop-home').addEventListener('click', openHomeScreen);
+
+      // 招募伙计弹窗
+      document.getElementById('helpers-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-helper]');
+        if (btn && !btn.disabled) handleBuyHelper(btn.dataset.helper);
+      });
+      document.getElementById('btn-helpers-play').addEventListener('click', openMorningMarket);
+      document.getElementById('btn-helpers-home').addEventListener('click', openHomeScreen);
+    }
+
+    /**
+     * =====================================================================
+     * 初始化启动
+     * =====================================================================
+     */
+    function init() {
+      applyStaticAssets();
+      renderIngredientsBar();
+      bindEvents();
+      state.griddles = Array.from({ length: getGriddleCount() }, () => ({ items: [] }));
+      renderHud();
+      renderGriddles();
+      renderCustomers();
+
+      if (!saveData.seenOpening) {
+        openOpeningStory();
+      } else {
+        openHomeScreen();
+      }
+      requestAnimationFrame(gameLoop);
+    }
+
+    init();
+  </script>
+</body>
+</html>
