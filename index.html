@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=12" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=12" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=12" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=13" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=13" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=13" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1117,7 +1117,7 @@
       max-width: 295px;
       height: 40px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v12');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v13');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1177,7 +1177,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v12');
+      background-image: url('./assets/ui_settle_panel.webp?v=v13');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1196,7 +1196,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v12');
+      background-image: url('./assets/ui_banner_reward.webp?v=v13');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1281,7 +1281,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v12');
+      background-image: url('./assets/ui_progress_track.webp?v=v13');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1336,7 +1336,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v12');
+      background-image: url('./assets/ui_btn_primary.webp?v=v13');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1363,7 +1363,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v12');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v13');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1389,7 +1389,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v12');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v13');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -2699,6 +2699,90 @@
     .strategy-btn b { font-size: 14px; }
     .strategy-btn small { font-size: 11px; opacity: 0.92; font-weight: 700; }
 
+    /* 加夜班「凌晨夜宵摊」冷蓝夜色遮罩 + 摊位角落夜宵袋图标 */
+    #nightshift-tint {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      background: linear-gradient(180deg, rgba(14, 34, 72, 0.34) 0%, rgba(12, 28, 60, 0.22) 56%, rgba(18, 32, 64, 0.14) 100%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #nightshift-tint.active { opacity: 1; }
+
+    #nightshift-bag-prop {
+      position: absolute;
+      left: 3%;
+      top: 41%;
+      width: 50px;
+      height: 50px;
+      z-index: 13;
+      pointer-events: none;
+      display: none;
+      filter: drop-shadow(0 5px 8px rgba(10, 16, 36, 0.65));
+      animation: uncleFloat 3.4s ease-in-out infinite;
+    }
+    #nightshift-bag-prop.active { display: block; }
+    #nightshift-bag-prop img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* 结算横幅左侧小道具图标（夜宵备料袋） */
+    .sb-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .sb-banner-icon {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: none;
+      filter: drop-shadow(0 2px 3px rgba(60, 24, 6, 0.45));
+    }
+    .sb-banner-icon.show { display: block; }
+
+    /* Day 7~13 妻子缺席手绘便签纸（ui_sticky_note.webp） */
+    .result-sticky-stage {
+      flex: 1;
+      width: 100%;
+      display: none;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: calc(var(--safe-top) + 18px) 16px 8px;
+      pointer-events: none;
+    }
+    .result-sticky-stage.show { display: flex; }
+    .sticky-note-card {
+      position: relative;
+      width: 54%;
+      max-width: 215px;
+      aspect-ratio: 1 / 1;
+      background-image: url('./assets/ui_sticky_note.webp?v=v13');
+      background-position: center;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      transform: rotate(-2.4deg);
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 23% 14% 16%;
+    }
+    .sticky-note-text {
+      font-family: "KaiTi", "STKaiti", "FangSong", "PingFang SC", serif;
+      font-size: clamp(11.5px, 3.1vw, 13.5px);
+      font-weight: 700;
+      line-height: 1.68;
+      color: #4a2d18;
+      text-align: left;
+    }
+
     /* 飞行金币与飘字 */
     .fly-coin {
       position: absolute;
@@ -2840,6 +2924,12 @@
 
       <!-- 食材区（固定 6 大按钮） -->
       <section class="ingredients-zone" id="ingredients-zone"></section>
+
+      <!-- 加夜班凌晨冷蓝夜色遮罩 + 摊位角落夜宵袋图标 -->
+      <div id="nightshift-tint" aria-hidden="true"></div>
+      <div id="nightshift-bag-prop" aria-hidden="true">
+        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v13" alt="妻子夜宵备料袋" draggable="false" />
+      </div>
 
       <!-- Day 18 晚高峰温柔浮现的真结局触发按钮 -->
       <button id="btn-day18-turnoff" type="button">🌙 关掉火，收摊回家陪她</button>
@@ -2995,10 +3085,19 @@
 
       <!-- ===== 4. 每日打烊绘本结算界面（全屏插图 + 严格贴底 32vh 4层美术组件） ===== -->
       <div class="overlay-screen" id="screen-result">
+        <!-- Day 7~13 妻子缺席手绘便签纸（ui_sticky_note.webp） -->
+        <div class="result-sticky-stage" id="result-sticky-stage">
+          <div class="sticky-note-card">
+            <div class="sticky-note-text" id="result-sticky-text"></div>
+          </div>
+        </div>
         <div class="storybook-dock">
           <!-- 第 2 层：云纹横幅（ui_banner_reward.webp） -->
           <div class="sb-banner">
-            <span class="sb-banner-title" id="result-ribbon">收摊大吉！</span>
+            <div class="sb-banner-left">
+              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v13" alt="" draggable="false" />
+              <span class="sb-banner-title" id="result-ribbon">收摊大吉！</span>
+            </div>
             <span class="sb-net-pill" id="res-net-pill">净利 +¥0</span>
           </div>
           <!-- 第 3 层：台词 + 4列收支 + Day 10~13 暗流灰白小字支出 + 月底账单进度 -->
@@ -3096,7 +3195,7 @@
           <!-- 第 3 层：手绘蜂鸣器图标（icon_buzzer_v1.webp）+ 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v12" alt="铁板火候提醒器 v1.0" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v13" alt="铁板火候提醒器 v1.0" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -3115,7 +3214,7 @@
         <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
         <div class="surgery-form-stage">
           <div class="consent-board">
-            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v12" alt="手术同意书" draggable="false" />
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v13" alt="手术同意书" draggable="false" />
             <div class="consent-title">手术同意书</div>
             <div class="consent-meta">
               <span>家属关系：配偶</span>
@@ -3186,7 +3285,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v12';
+    const ASSET_VER = 'v13';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -3206,11 +3305,12 @@
       // 绘本风结算与结局全屏背景图
       settleDay1: './assets/bg_settle_day1.webp',
       settleInventor: './assets/bg_settle_inventor.webp',
+      settleNightshift: './assets/bg_settle_nightshift.webp',
       settleAbsent: './assets/bg_settle_absent.webp',
       settleSurgery: './assets/bg_settle_surgery.webp',
       settleWarmth: './assets/bg_settle_warmth.webp',
       endingWard: './assets/bg_ending_ward.webp',
-      // 结算、装备掉落与手术同意书 UI 美术组件
+      // 结算、装备掉落、夜宵袋、便签纸与手术同意书 UI 美术组件
       ui: {
         settlePanel: './assets/ui_settle_panel.webp',
         btnPrimary: './assets/ui_btn_primary.webp',
@@ -3218,7 +3318,9 @@
         bannerReward: './assets/ui_banner_reward.webp',
         progressTrack: './assets/ui_progress_track.webp',
         buzzerIcon: './assets/icon_buzzer_v1.webp',
-        consentForm: './assets/ui_consent_form.webp'
+        consentForm: './assets/ui_consent_form.webp',
+        nightshiftBag: './assets/icon_nightshift_bag.webp',
+        stickyNote: './assets/ui_sticky_note.webp'
       },
       // 剧情/主页/伙计角色头像
       wifeAvatar: './assets/wife_avatar.webp',
@@ -5123,6 +5225,17 @@
       showScreen(null);
       const turnoffBtn = document.getElementById('btn-day18-turnoff');
       if (turnoffBtn) turnoffBtn.classList.remove('show');
+
+      // 加夜班凌晨冷蓝夜色遮罩 + 摊位角落夜宵袋图标
+      const nightTint = document.getElementById('nightshift-tint');
+      const nightBagProp = document.getElementById('nightshift-bag-prop');
+      const nightBagImg = document.getElementById('nightshift-bag-prop-img');
+      if (nightBagImg && ASSETS.ui?.nightshiftBag) {
+        nightBagImg.src = resolveAssetUrl(ASSETS.ui.nightshiftBag);
+      }
+      if (nightTint) nightTint.classList.toggle('active', Boolean(saveData.rentPending));
+      if (nightBagProp) nightBagProp.classList.toggle('active', Boolean(saveData.rentPending));
+
       renderHud();
       renderCombo();
       renderGriddles();
@@ -5208,6 +5321,10 @@
       state.phase = 'result';
       const turnoffBtn = document.getElementById('btn-day18-turnoff');
       if (turnoffBtn) turnoffBtn.classList.remove('show');
+      const nightTint = document.getElementById('nightshift-tint');
+      const nightBagProp = document.getElementById('nightshift-bag-prop');
+      if (nightTint) nightTint.classList.remove('active');
+      if (nightBagProp) nightBagProp.classList.remove('active');
       const completedDay = saveData.totalDays;
       // Day 1 特别保护：打烊结算不判失败（无论赚多少、糊多少），触发妻子安慰并掉落装备卡片
       const isDay1FirstRun = (completedDay === 1 && !saveData.unlockedHeatTimer);
@@ -5271,50 +5388,82 @@
       } else {
         SoundFX.levelFail();
       }
+      // 判断月底结算是否余额不足（第 3 天打烊现金 < ¥278 时直接切换为妻子夜宵托底绘本结算）
+      const billNow = getMonthlyBill();
+      const isNightshiftRescue = Boolean(isMonthEnd && saveData.coins < billNow.total);
+      if (isNightshiftRescue) {
+        saveData.rentPending = true;
+      }
       persistSave(saveData);
 
       // 挂载全屏绘本插图背景
       const resultScreen = els.screens.result;
       const settleBgUrl = isDay1FirstRun
         ? ASSETS.settleDay1
-        : (warmthAid && warmthAid.triggered)
-          ? ASSETS.settleWarmth
-          : (isAbsentArc || isHospitalArc)
-            ? ASSETS.settleAbsent
-            : ASSETS.settleInventor;
+        : isNightshiftRescue
+          ? ASSETS.settleNightshift
+          : (warmthAid && warmthAid.triggered)
+            ? ASSETS.settleWarmth
+            : (isAbsentArc || isHospitalArc)
+              ? ASSETS.settleAbsent
+              : ASSETS.settleInventor;
       if (settleBgUrl) {
         resultScreen.style.backgroundImage = `url('${resolveAssetUrl(settleBgUrl)}')`;
       }
 
+      // 横幅左侧夜宵袋图标（仅余额不足托底局显示）
+      const bagIconEl = document.getElementById('res-banner-bag-icon');
+      if (bagIconEl) {
+        if (ASSETS.ui?.nightshiftBag) bagIconEl.src = resolveAssetUrl(ASSETS.ui.nightshiftBag);
+        bagIconEl.classList.toggle('show', isNightshiftRescue);
+      }
+
       document.getElementById('result-ribbon').textContent = isDay1FirstRun
         ? '🌙 第 1 天收摊'
-        : (warmthAid && warmthAid.triggered)
-          ? `🏮 第 ${completedDay} 天 · 人间温暖`
-          : isHospitalArc
-            ? `🏥 第 ${completedDay} 天 · 陪床收摊`
-            : isAbsentArc
-              ? `🌙 第 ${completedDay} 天 · 深夜`
-              : isDay18Arc
-                ? `🌙 第 18 天 · 晚高峰收摊`
-                : effectiveCleared
-                  ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官` : `🎉 第 ${saveData.month} 月第 ${Math.max(1, saveData.dayInMonth - (isMonthEnd ? 0 : 1))} 天`)
-                  : `😢 提前收摊`;
+        : isNightshiftRescue
+          ? '💛 她早就预料到了'
+          : (warmthAid && warmthAid.triggered)
+            ? `🏮 第 ${completedDay} 天 · 人间温暖`
+            : isHospitalArc
+              ? `🏥 第 ${completedDay} 天 · 陪床收摊`
+              : isAbsentArc
+                ? `🌙 第 ${completedDay} 天 · 深夜`
+                : isDay18Arc
+                  ? `🌙 第 18 天 · 晚高峰收摊`
+                  : effectiveCleared
+                    ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官` : `🎉 第 ${saveData.month} 月第 ${Math.max(1, saveData.dayInMonth - (isMonthEnd ? 0 : 1))} 天`)
+                    : `😢 提前收摊`;
 
       const netPill = document.getElementById('res-net-pill');
-      netPill.textContent = `当日净利 ${netProfit >= 0 ? '+' : ''}¥${netProfit}`;
-      netPill.classList.toggle('neg', netProfit < 0);
+      netPill.textContent = isNightshiftRescue
+        ? `还差 ¥${billNow.total - saveData.coins}`
+        : `当日净利 ${netProfit >= 0 ? '+' : ''}¥${netProfit}`;
+      netPill.classList.toggle('neg', isNightshiftRescue || netProfit < 0);
 
-      document.getElementById('result-subtitle').textContent = isDay1FirstRun
-        ? '💛 老婆：“焦一点也挺脆的呀，第一天已经很厉害了。”'
-        : warmthAid
-          ? warmthAid.quote
-          : isAbsentArc
-            ? (ABSENT_NOTES[completedDay] || ABSENT_NOTES[7])
-            : isDay18Arc
-              ? '🏮 夜市灯火通明，生意正忙，可心里最惦记的还是病房里的她。'
-              : effectiveCleared
-                ? `卖出 ${state.servedCount} 份 · 连击 x${state.maxCombo}${lostBatter + lostLettuce > 0 ? ` · 生鲜损耗(糊-${lostBatter}/菜-${lostLettuce})` : ' · 零生鲜浪费！'}`
-                : '赚到的金币与耐储食材已保留，明天早市合理备货再战！';
+      // Day 7~13 妻子缺席：把纸条留言直接叠在 ui_sticky_note.webp 手绘便签纸上，替换普通文字条
+      const stickyStage = document.getElementById('result-sticky-stage');
+      const stickyText = document.getElementById('result-sticky-text');
+      const subtitleEl = document.getElementById('result-subtitle');
+      if (isAbsentArc && !isNightshiftRescue) {
+        const rawNote = (ABSENT_NOTES[completedDay] || ABSENT_NOTES[7]).replace(/^📝\s*桌上的纸条：/, '');
+        if (stickyText) stickyText.textContent = rawNote;
+        if (stickyStage) stickyStage.classList.add('show');
+        subtitleEl.style.display = 'none';
+      } else {
+        if (stickyStage) stickyStage.classList.remove('show');
+        subtitleEl.style.display = 'block';
+        subtitleEl.textContent = isDay1FirstRun
+          ? '💛 老婆：“焦一点也挺脆的呀，第一天已经很厉害了。”'
+          : isNightshiftRescue
+            ? '“早料到前三天肯定凑不够啦……我白天帮你多备了一点夜宵的料，今晚加个小夜班，准能补齐。”'
+            : warmthAid
+              ? warmthAid.quote
+              : isDay18Arc
+                ? '🏮 夜市灯火通明，生意正忙，可心里最惦记的还是病房里的她。'
+                : effectiveCleared
+                  ? `卖出 ${state.servedCount} 份 · 连击 x${state.maxCombo}${isOvertime ? ' · 夜宵余料已收好，零损耗！' : (lostBatter + lostLettuce > 0 ? ` · 生鲜损耗(糊-${lostBatter}/菜-${lostLettuce})` : ' · 零生鲜浪费！')}`
+                  : '赚到的金币与耐储食材已保留，明天早市合理备货再战！';
+      }
 
       // 紧凑 4 列收支条（严格收拢在底部 32vh 卡片内，绝不挡上方 2/3 绘本画面）
       const pnlEl = document.getElementById('res-pnl-list');
@@ -5378,6 +5527,11 @@
         subLinks.style.display = 'none';
         primaryBtn.textContent = '🌙 关掉火，收摊回家陪她';
         primaryBtn.dataset.action = 'ending';
+      } else if (isNightshiftRescue) {
+        careBtn.classList.remove('show');
+        subLinks.style.display = 'grid';
+        primaryBtn.textContent = '🌙 和她一起加夜班（妻子已备料）';
+        primaryBtn.dataset.action = 'overtime';
       } else if (isAbsentArc && effectiveCleared) {
         careBtn.classList.add('show');
         careBtn.dataset.nextAction = isMonthEnd ? 'rent' : (saveData.totalDays === 14 && !saveData.surgerySigned ? 'surgery' : 'home');
@@ -5948,6 +6102,7 @@
       document.getElementById('btn-result-primary').addEventListener('click', e => {
         const action = e.currentTarget.dataset.action;
         if (action === 'gadget') openGadgetDropScreen();
+        else if (action === 'overtime') startOvertimeShift();
         else if (action === 'surgery') openSurgeryDayScreen();
         else if (action === 'ending') openTrueEndingScreen();
         else if (action === 'rent') openRentSettlement();
@@ -6098,6 +6253,7 @@
       const lazyList = [
         ASSETS.settleDay1,
         ASSETS.settleInventor,
+        ASSETS.settleNightshift,
         ASSETS.settleAbsent,
         ASSETS.settleSurgery,
         ASSETS.settleWarmth,
@@ -6109,6 +6265,8 @@
         ASSETS.ui.progressTrack,
         ASSETS.ui.buzzerIcon,
         ASSETS.ui.consentForm,
+        ASSETS.ui.nightshiftBag,
+        ASSETS.ui.stickyNote,
         ...ASSETS.customers,
         ASSETS.helperAvatar,
         ASSETS.props.scallions,
