@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=13" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=13" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=13" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=14" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=14" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=14" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1117,7 +1117,7 @@
       max-width: 295px;
       height: 40px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v13');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v14');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1177,7 +1177,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v13');
+      background-image: url('./assets/ui_settle_panel.webp?v=v14');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1196,7 +1196,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v13');
+      background-image: url('./assets/ui_banner_reward.webp?v=v14');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1281,7 +1281,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v13');
+      background-image: url('./assets/ui_progress_track.webp?v=v14');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1301,20 +1301,72 @@
       transition: width 0.35s ease;
     }
 
-    /* Day 10~13 暗流警报：低调灰白色小字支出（不弹红框、不刺眼） */
+    /* Day 10~13 / 15~17 暗流警报：低调灰白色小字支出 + 迷你医院收据药包小图标 */
     .sb-hidden-med-line {
       display: none;
       justify-content: space-between;
       align-items: center;
       font-size: 10px;
       font-weight: 600;
-      color: rgba(214, 212, 208, 0.72);
+      color: rgba(214, 212, 208, 0.78);
       padding: 0 4px;
       letter-spacing: 0.3px;
     }
     .sb-hidden-med-line.show {
       display: flex;
     }
+    .sb-med-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sb-med-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+    }
+
+    /* 后期「人间温暖」熟客祝福便利贴合集（ui_warm_note.webp）柔和淡入弹跳 */
+    .result-warm-notes-stage {
+      flex: 1;
+      width: 100%;
+      display: none;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: calc(var(--safe-top) + 14px) 14px 8px;
+      pointer-events: none;
+    }
+    .result-warm-notes-stage.show { display: flex; }
+    .warm-note-cluster {
+      width: 56%;
+      max-width: 220px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48));
+      animation: warmNotePop 0.65s cubic-bezier(0.2, 1.32, 0.4, 1) both;
+    }
+    @keyframes warmNotePop {
+      0% { opacity: 0; transform: scale(0.82) rotate(-4deg) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) rotate(-2deg) translateY(0); }
+    }
+
+    /* 第 1 个月房租交齐全屏绘本模式（bg_settle_rent_paid.webp + 32vh 贴底栏） */
+    #screen-rent.rent-paid-storybook {
+      padding: 0;
+      background-color: #1c100a;
+      background-size: 100% 100%;
+      background-position: center top;
+      background-repeat: no-repeat;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      justify-content: flex-end;
+      align-items: stretch;
+    }
+    #screen-rent.rent-paid-storybook .panel-card { display: none; }
+    #rent-paid-dock { display: none; }
+    #screen-rent.rent-paid-storybook #rent-paid-dock { display: flex; }
 
     /* 第 4 层：底部立体金黄主按钮（ui_btn_primary.webp）+ 次级青灰按钮（ui_btn_secondary.webp） */
     .sb-actions {
@@ -1336,7 +1388,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v13');
+      background-image: url('./assets/ui_btn_primary.webp?v=v14');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1363,7 +1415,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v13');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v14');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1389,7 +1441,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v13');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v14');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -2763,7 +2815,7 @@
       width: 54%;
       max-width: 215px;
       aspect-ratio: 1 / 1;
-      background-image: url('./assets/ui_sticky_note.webp?v=v13');
+      background-image: url('./assets/ui_sticky_note.webp?v=v14');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -2928,7 +2980,7 @@
       <!-- 加夜班凌晨冷蓝夜色遮罩 + 摊位角落夜宵袋图标 -->
       <div id="nightshift-tint" aria-hidden="true"></div>
       <div id="nightshift-bag-prop" aria-hidden="true">
-        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v13" alt="妻子夜宵备料袋" draggable="false" />
+        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v14" alt="妻子夜宵备料袋" draggable="false" />
       </div>
 
       <!-- Day 18 晚高峰温柔浮现的真结局触发按钮 -->
@@ -3091,11 +3143,15 @@
             <div class="sticky-note-text" id="result-sticky-text"></div>
           </div>
         </div>
+        <!-- 后期「人间温暖」熟客祝福便利贴合集（ui_warm_note.webp） -->
+        <div class="result-warm-notes-stage" id="result-warm-notes-stage">
+          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v14" alt="熟客祝福便利贴" draggable="false" />
+        </div>
         <div class="storybook-dock">
           <!-- 第 2 层：云纹横幅（ui_banner_reward.webp） -->
           <div class="sb-banner">
             <div class="sb-banner-left">
-              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v13" alt="" draggable="false" />
+              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v14" alt="" draggable="false" />
               <span class="sb-banner-title" id="result-ribbon">收摊大吉！</span>
             </div>
             <span class="sb-net-pill" id="res-net-pill">净利 +¥0</span>
@@ -3105,7 +3161,10 @@
             <div class="sb-quote" id="result-subtitle">今天顾客好评如潮！</div>
             <div class="sb-pnl-strip" id="res-pnl-list"></div>
             <div class="sb-hidden-med-line" id="res-hidden-med-line">
-              <span id="res-med-label">药店</span>
+              <span class="sb-med-left">
+                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v14" alt="" draggable="false" />
+                <span id="res-med-label">药店</span>
+              </span>
               <span id="res-med-amt">-¥38</span>
             </div>
             <div class="sb-warmth-line" id="res-warmth-line">
@@ -3158,6 +3217,21 @@
           <button class="primary-btn" id="btn-rent-primary">🎉 进入下个月</button>
           <button class="secondary-btn" id="btn-rent-home">🏠 先回主页面</button>
         </div>
+        <!-- 第 1 个月房租交齐全屏绘本模式（bg_settle_rent_paid.webp + 32vh 贴底栏） -->
+        <div class="storybook-dock" id="rent-paid-dock">
+          <div class="sb-banner">
+            <span class="sb-banner-title">🎉 第 1 个月房租交齐啦！</span>
+            <span class="sb-net-pill" id="rent-paid-rem-pill">余 ¥0</span>
+          </div>
+          <div class="sb-mid-block">
+            <div class="sb-quote" style="font-size:12.5px;line-height:1.55;">
+              “第一个月的房租交齐啦！有她在，再难的日子好像也没那么怕了。”
+            </div>
+          </div>
+          <div class="sb-actions">
+            <button class="sb-img-btn" id="btn-rent-paid-next" type="button">🔥 开启第 2 个月</button>
+          </div>
+        </div>
       </div>
 
       <!-- ===== 6. 升级摊车商店 ===== -->
@@ -3195,7 +3269,7 @@
           <!-- 第 3 层：手绘蜂鸣器图标（icon_buzzer_v1.webp）+ 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v13" alt="铁板火候提醒器 v1.0" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v14" alt="铁板火候提醒器 v1.0" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -3214,7 +3288,7 @@
         <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
         <div class="surgery-form-stage">
           <div class="consent-board">
-            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v13" alt="手术同意书" draggable="false" />
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v14" alt="手术同意书" draggable="false" />
             <div class="consent-title">手术同意书</div>
             <div class="consent-meta">
               <span>家属关系：配偶</span>
@@ -3285,7 +3359,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v13';
+    const ASSET_VER = 'v14';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -3306,11 +3380,13 @@
       settleDay1: './assets/bg_settle_day1.webp',
       settleInventor: './assets/bg_settle_inventor.webp',
       settleNightshift: './assets/bg_settle_nightshift.webp',
+      settleRentPaid: './assets/bg_settle_rent_paid.webp',
       settleAbsent: './assets/bg_settle_absent.webp',
+      settleIllnessRest: './assets/bg_settle_illness_rest.webp',
       settleSurgery: './assets/bg_settle_surgery.webp',
       settleWarmth: './assets/bg_settle_warmth.webp',
       endingWard: './assets/bg_ending_ward.webp',
-      // 结算、装备掉落、夜宵袋、便签纸与手术同意书 UI 美术组件
+      // 结算、装备掉落、夜宵袋、便签纸、药费收据、祝福便利贴与手术同意书 UI 美术组件
       ui: {
         settlePanel: './assets/ui_settle_panel.webp',
         btnPrimary: './assets/ui_btn_primary.webp',
@@ -3320,7 +3396,9 @@
         buzzerIcon: './assets/icon_buzzer_v1.webp',
         consentForm: './assets/ui_consent_form.webp',
         nightshiftBag: './assets/icon_nightshift_bag.webp',
-        stickyNote: './assets/ui_sticky_note.webp'
+        stickyNote: './assets/ui_sticky_note.webp',
+        hospitalReceipt: './assets/prop_hospital_receipt.webp',
+        warmNote: './assets/ui_warm_note.webp'
       },
       // 剧情/主页/伙计角色头像
       wifeAvatar: './assets/wife_avatar.webp',
@@ -5398,15 +5476,21 @@
 
       // 挂载全屏绘本插图背景
       const resultScreen = els.screens.result;
+      const isIllnessRestArc = (completedDay >= 11 && completedDay <= 13);
+      const isMonth1RentReady = Boolean(isMonthEnd && saveData.month === 1 && saveData.coins >= billNow.total);
       const settleBgUrl = isDay1FirstRun
         ? ASSETS.settleDay1
         : isNightshiftRescue
           ? ASSETS.settleNightshift
-          : (warmthAid && warmthAid.triggered)
-            ? ASSETS.settleWarmth
-            : (isAbsentArc || isHospitalArc)
-              ? ASSETS.settleAbsent
-              : ASSETS.settleInventor;
+          : isMonth1RentReady
+            ? ASSETS.settleRentPaid
+            : (warmthAid && warmthAid.triggered)
+              ? ASSETS.settleWarmth
+              : isIllnessRestArc
+                ? ASSETS.settleIllnessRest
+                : (isAbsentArc || isHospitalArc)
+                  ? ASSETS.settleAbsent
+                  : ASSETS.settleInventor;
       if (settleBgUrl) {
         resultScreen.style.backgroundImage = `url('${resolveAssetUrl(settleBgUrl)}')`;
       }
@@ -5486,9 +5570,13 @@
         </div>
       `;
 
-      // Day 10~13 & Day 15~17 低调灰白色小字支出（紧跟收支条下方，无任何红框警告）
+      // Day 10~13 & Day 15~17 低调灰白色小字支出 + 迷你医院药费收据图标（prop_hospital_receipt.webp）
       const medLineEl = document.getElementById('res-hidden-med-line');
+      const medIconEl = document.getElementById('res-med-icon');
       if (quietMed) {
+        if (medIconEl && ASSETS.ui?.hospitalReceipt) {
+          medIconEl.src = resolveAssetUrl(ASSETS.ui.hospitalReceipt);
+        }
         document.getElementById('res-med-label').textContent = quietMed.label;
         document.getElementById('res-med-amt').textContent = `-¥${quietMed.amount}`;
         medLineEl.classList.add('show');
@@ -5496,14 +5584,21 @@
         medLineEl.classList.remove('show');
       }
 
-      // Day 15~17 熟客暖心援手高亮行
+      // Day 15~17 熟客暖心援手高亮行 + 左上角淡入熟客祝福便利贴合集（ui_warm_note.webp）
       const warmthLineEl = document.getElementById('res-warmth-line');
+      const warmNotesStage = document.getElementById('result-warm-notes-stage');
+      const warmNotesImg = document.getElementById('result-warm-notes-img');
       if (warmthAid && warmthAid.triggered) {
         document.getElementById('res-warmth-label').textContent = warmthAid.label;
         document.getElementById('res-warmth-amt').textContent = `+¥${warmthAid.amount}`;
         warmthLineEl.classList.add('show');
+        if (warmNotesImg && ASSETS.ui?.warmNote) {
+          warmNotesImg.src = resolveAssetUrl(ASSETS.ui.warmNote);
+        }
+        if (warmNotesStage) warmNotesStage.classList.add('show');
       } else {
         warmthLineEl.classList.remove('show');
+        if (warmNotesStage) warmNotesStage.classList.remove('show');
       }
 
       // 距离月底账单进度
@@ -5703,6 +5798,9 @@
       document.getElementById('rent-have-val').textContent = `¥${saveData.coins}`;
 
       const btnPrimary = document.getElementById('btn-rent-primary');
+      const rentScreen = els.screens.rent;
+      rentScreen.classList.remove('rent-paid-storybook');
+      rentScreen.style.backgroundImage = '';
 
       if (saveData.coins >= bill.total) {
         const finishedMonth = saveData.month;
@@ -5719,22 +5817,26 @@
         persistSave(saveData);
 
         SoundFX.upgrade();
-        dogBox.style.display = 'flex';
-        const nextMonthNotice = saveData.month === 4 && (saveData.upgrades?.cart || 1) < 3
-          ? '（第 4 月起咱们搬到夜市主街黄金位，摊位房租换挡至 ¥300 封顶！）'
-          : '';
-        document.getElementById('rent-ribbon').textContent = `🎉 第 ${finishedMonth} 月账本结清！`;
         if (finishedMonth === 1) {
-          document.getElementById('rent-message').textContent =
-            `“第一个月的房租交齐啦！有她在，再难的日子好像也没那么怕了。”（剩余 ¥${saveData.coins}）`;
+          // 第 1 个月房租交齐：全屏温馨晨光绘本（bg_settle_rent_paid.webp）+ 底部 32vh 暖心台词
+          rentScreen.classList.add('rent-paid-storybook');
+          if (ASSETS.settleRentPaid) {
+            rentScreen.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.settleRentPaid)}')`;
+          }
+          document.getElementById('rent-paid-rem-pill').textContent = `余 ¥${saveData.coins}`;
           showToast('💛 第一个月的房租交齐啦！有她在，再难的日子好像也没那么怕了。');
         } else {
+          dogBox.style.display = 'flex';
+          const nextMonthNotice = saveData.month === 4 && (saveData.upgrades?.cart || 1) < 3
+            ? '（第 4 月起咱们搬到夜市主街黄金位，摊位房租换挡至 ¥300 封顶！）'
+            : '';
+          document.getElementById('rent-ribbon').textContent = `🎉 第 ${finishedMonth} 月账本结清！`;
           document.getElementById('rent-message').textContent =
             `“房租、早市菜钱、水电家用和旺财的狗粮全都结清啦！老婆笑着端出热腾腾的夜宵，旺财开心得尾巴摇成了小风扇～ 剩余 ¥${saveData.coins}${nextMonthNotice}”`;
+          document.getElementById('rent-have-val').textContent = `余 ¥${saveData.coins}`;
+          btnPrimary.textContent = `🔥 开启第 ${saveData.month} 月`;
+          btnPrimary.dataset.action = 'home';
         }
-        document.getElementById('rent-have-val').textContent = `余 ¥${saveData.coins}`;
-        btnPrimary.textContent = `🔥 开启第 ${saveData.month} 月`;
-        btnPrimary.dataset.action = 'home';
       } else {
         const diff = bill.total - saveData.coins;
         saveData.rentPending = true;
@@ -6191,6 +6293,7 @@
         if (action === 'overtime') startOvertimeShift();
         else openHomeScreen();
       });
+      document.getElementById('btn-rent-paid-next').addEventListener('click', openHomeScreen);
       document.getElementById('btn-rent-home').addEventListener('click', openHomeScreen);
 
       // 升级摊车商店
@@ -6254,7 +6357,9 @@
         ASSETS.settleDay1,
         ASSETS.settleInventor,
         ASSETS.settleNightshift,
+        ASSETS.settleRentPaid,
         ASSETS.settleAbsent,
+        ASSETS.settleIllnessRest,
         ASSETS.settleSurgery,
         ASSETS.settleWarmth,
         ASSETS.endingWard,
@@ -6267,6 +6372,8 @@
         ASSETS.ui.consentForm,
         ASSETS.ui.nightshiftBag,
         ASSETS.ui.stickyNote,
+        ASSETS.ui.hospitalReceipt,
+        ASSETS.ui.warmNote,
         ...ASSETS.customers,
         ASSETS.helperAvatar,
         ASSETS.props.scallions,
