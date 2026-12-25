@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=4" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=4" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=4" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=5" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=5" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=5" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -721,22 +721,50 @@
       transform: scale(1.03);
     }
 
-    /* 铁板纯 CSS 微弱热气/蒸汽上升动画 */
+    /* Day 2+ 「铁板火候提醒器 v1.0」边缘光圈状态（金黄呼吸微光 / 即将焦糊橙红急闪） */
+    .griddle-pan.heat-golden {
+      border-color: rgba(255, 214, 72, 0.95) !important;
+      animation: heatGoldenPulse 1.1s ease-in-out infinite alternate;
+    }
+    .griddle-pan.heat-warn {
+      border-color: rgba(255, 68, 34, 0.98) !important;
+      animation: heatWarnFlash 0.28s ease-in-out infinite alternate;
+    }
+    @keyframes heatGoldenPulse {
+      from { box-shadow: 0 0 10px rgba(255, 200, 48, 0.55), inset 0 0 10px rgba(255, 215, 70, 0.22); }
+      to   { box-shadow: 0 0 24px rgba(255, 210, 64, 0.95), inset 0 0 18px rgba(255, 224, 96, 0.42); }
+    }
+    @keyframes heatWarnFlash {
+      from { box-shadow: 0 0 8px rgba(255, 68, 24, 0.55), inset 0 0 10px rgba(255, 60, 20, 0.25); }
+      to   { box-shadow: 0 0 26px rgba(255, 42, 18, 0.98), inset 0 0 20px rgba(255, 60, 20, 0.5); }
+    }
+
+    /* 铁板纯 CSS 热气 / 焦糊黑烟上升动画 */
     .steam-wisps {
       position: absolute;
       inset: -14px 12% 30%;
       pointer-events: none;
       z-index: 4;
       overflow: visible;
+      opacity: 0.45;
+      transition: opacity 0.3s;
     }
+    .steam-wisps.is-golden { opacity: 0.9; }
+    .steam-wisps.is-burnt { opacity: 1; }
     .steam-wisp {
       position: absolute;
       bottom: 8px;
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 248, 232, 0.42) 0%, rgba(255, 248, 232, 0) 70%);
+      background: radial-gradient(circle, rgba(255, 248, 232, 0.45) 0%, rgba(255, 248, 232, 0) 70%);
       animation: steamRise 2.8s ease-out infinite;
+    }
+    .steam-wisps.is-burnt .steam-wisp {
+      width: 28px;
+      height: 28px;
+      background: radial-gradient(circle, rgba(46, 36, 32, 0.78) 0%, rgba(30, 24, 22, 0) 72%);
+      animation-duration: 1.6s;
     }
     .steam-wisp:nth-child(1) { left: 16%; animation-delay: 0s; }
     .steam-wisp:nth-child(2) { left: 46%; animation-delay: 0.95s; width: 26px; height: 26px; }
@@ -1025,6 +1053,67 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
     }
     #toast-msg.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+    /* Day 1 顶部轻飘大叔独白横幅 */
+    #uncle-monologue-bar {
+      position: absolute;
+      top: calc(var(--safe-top) + 46px);
+      left: 50%;
+      transform: translate(-50%, -14px);
+      width: 90%;
+      max-width: 340px;
+      z-index: 55;
+      background: rgba(42, 18, 8, 0.93);
+      color: #fff2c4;
+      border: 2px solid #ffb800;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #uncle-monologue-bar.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* PvZ 式通关掉落装备卡片 */
+    .gadget-card-emblem {
+      width: 88px;
+      height: 88px;
+      margin: 4px auto 10px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 35% 30%, #fff7cc 0%, #ffc426 62%, #d47a00 100%);
+      border: 3.5px solid #4a2008;
+      box-shadow: 0 0 28px rgba(255, 200, 48, 0.78), 0 6px 0 #4a2008;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      animation: gadgetDropPop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    .gadget-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #a81c14;
+      margin-bottom: 4px;
+    }
+    .gadget-origin {
+      font-size: 11px;
+      font-weight: 800;
+      color: #8c4f1d;
+      margin-bottom: 10px;
+    }
+    @keyframes gadgetDropPop {
+      0% { transform: scale(0.3) rotate(-12deg); opacity: 0; }
+      70% { transform: scale(1.1) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
 
     #damage-flash {
       position: absolute;
@@ -2199,6 +2288,7 @@
       <div id="fly-layer"></div>
       <div id="damage-flash"></div>
       <div id="toast-msg"></div>
+      <div id="uncle-monologue-bar"></div>
 
       <!-- ===== 游玩界面：顶部 HUD ===== -->
       <header class="hud-top">
@@ -2457,6 +2547,20 @@
           <button class="secondary-btn" id="btn-helpers-home">🏠 返回主页面</button>
         </div>
       </div>
+
+      <!-- ===== 8. PvZ 式通关掉落装备卡片（Day 1 专属掉落） ===== -->
+      <div class="overlay-screen" id="screen-gadget" style="z-index:75;">
+        <div class="panel-card">
+          <div class="panel-ribbon">💡 夜间改装 · 获得新装备！</div>
+          <div class="gadget-card-emblem">⏱️🔔</div>
+          <div class="gadget-title">铁板火候提醒器 v1.0</div>
+          <div class="gadget-origin">大叔连夜用旧蜂鸣器 + 简单定时逻辑改装</div>
+          <div class="howto-strip" style="font-weight:800;text-align:center;">
+            “从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”
+          </div>
+          <button class="primary-btn" id="btn-equip-gadget">✨ 装上铁板，迎接第 2 天！</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2468,7 +2572,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v4';
+    const ASSET_VER = 'v5';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -2498,11 +2602,16 @@
       griddlePan: '',
 
       // 6 种核心食材：trayIcon 为桌面容器摆盘图，buttonIcon 为气泡小图，layerImg 为铁板叠层图
+      batterStates: {
+        raw: './assets/batter_raw.webp',
+        golden: './assets/batter_golden.webp',
+        burnt: './assets/batter_burnt.webp'
+      },
       ingredients: {
         batter: {
           trayIcon: './assets/tray_batter.webp',
           buttonIcon: './assets/batter.webp',
-          layerImg: './assets/pancake_crepe.webp'
+          layerImg: './assets/batter_golden.webp'
         },
         egg: {
           trayIcon: './assets/tray_egg.webp',
@@ -2626,6 +2735,13 @@
       { name: '美食家', emoji: '👩‍🎤' },
       { name: '夜跑哥', emoji: '🏃' }
     ];
+
+    // 预埋熟客隐藏好感映射（眼镜程序员 / 学生妹 / 外卖小哥，后台记录不显示 UI）
+    const REGULAR_AFFINITY_MAP = {
+      0: 'programmer',
+      1: 'student',
+      3: 'delivery'
+    };
 
     const CART_TIERS = [
       { name: '二手三轮车', icon: '🚲', tipBonus: 0 },
@@ -2847,6 +2963,8 @@
         monthDaysCleared: 0,
         monthWasteCount: 0,
         rentPending: false,
+        unlockedHeatTimer: false, // Day 1 结算后解锁「铁板火候提醒器 v1.0」
+        regularAffinity: { programmer: 0, student: 0, delivery: 0 },
         coins: 80, // 初始启动本金，供早市进货周转
         bestScore: 0,
         soundOn: true,
@@ -2886,6 +3004,12 @@
           monthDaysCleared: Math.max(0, Number(p.monthDaysCleared) || 0),
           monthWasteCount: Math.max(0, Number(p.monthWasteCount) || 0),
           rentPending: Boolean(p.rentPending),
+          unlockedHeatTimer: Boolean(p.unlockedHeatTimer || (Number(p.totalDays) || legacyLv) >= 2),
+          regularAffinity: {
+            programmer: Math.max(0, Number(p.regularAffinity?.programmer) || 0),
+            student: Math.max(0, Number(p.regularAffinity?.student) || 0),
+            delivery: Math.max(0, Number(p.regularAffinity?.delivery) || 0)
+          },
           coins: Math.max(0, Number(p.coins ?? 80)),
           bestScore: Math.max(0, Number(p.bestScore) || 0),
           soundOn: p.soundOn !== false,
@@ -2986,6 +3110,15 @@
         },
         levelFail() {
           [392, 349, 311, 261].forEach((f, idx) => playTone(f, 'sine', 0.22, 0.15, idx * 0.11));
+        },
+        // Day 2+ 「铁板火候提醒器 v1.0」蜂鸣提示音（金黄单滴 / 焦糊预警急促双滴）
+        heatBeep(isUrgent) {
+          if (!isUrgent) {
+            playTone(1180, 'sine', 0.11, 0.14, 0, 1260);
+          } else {
+            playTone(960, 'square', 0.07, 0.09, 0);
+            playTone(1120, 'square', 0.07, 0.09, 0.09);
+          }
         }
       };
     })();
@@ -3109,6 +3242,7 @@
       customers: [null, null, null],
       nextCustomerId: 1,
       lastDayCleared: false,
+      day1MonologueShown: false,
       helperTimers: { wife: 0, apprentice: 0 },
       todayMarketEvent: null,
       marketStrategy: { priceDelta: 0, marginDelta: 0, patienceMult: 1, spawnMult: 1, label: '' }
@@ -3146,7 +3280,8 @@
         result: document.getElementById('screen-result'),
         rent: document.getElementById('screen-rent'),
         shop: document.getElementById('screen-shop'),
-        helpers: document.getElementById('screen-helpers')
+        helpers: document.getElementById('screen-helpers'),
+        gadget: document.getElementById('screen-gadget')
       }
     };
 
@@ -3218,6 +3353,33 @@
       els.toast.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => els.toast.classList.remove('show'), 1250);
+    }
+
+    let monologueTimer = null;
+    function showUncleMonologue(msg) {
+      const bar = document.getElementById('uncle-monologue-bar');
+      if (!bar) return;
+      bar.textContent = `💬 大叔：${msg}`;
+      bar.classList.add('show');
+      clearTimeout(monologueTimer);
+      monologueTimer = setTimeout(() => bar.classList.remove('show'), 3600);
+    }
+
+    function maybeTriggerDay1Monologue() {
+      if (saveData.totalDays === 1 && !saveData.unlockedHeatTimer && !state.day1MonologueShown) {
+        state.day1MonologueShown = true;
+        showUncleMonologue('“写代码报错还有控制台呢，这铁板连个日志都不打……”');
+      }
+    }
+
+    function createEmptyGriddle() {
+      return { items: [], cookTime: 0, cookState: 'empty', notifiedGolden: false, notifiedWarn: false };
+    }
+
+    function getCookStateFromTime(t) {
+      if (t < 3.0) return 'raw';
+      if (t <= 8.0) return 'golden';
+      return 'burnt';
     }
 
     function getRelativePos(el) {
@@ -3675,11 +3837,17 @@
       }
     }
 
-    function renderPancakeLayerHtml(ingId) {
+    function renderPancakeLayerHtml(ingId, cookState = 'golden') {
+      if (ingId === 'batter') {
+        const stateUrl = ASSETS.batterStates?.[cookState] || ASSETS.ingredients.batter.layerImg;
+        if (stateUrl) {
+          return `<div class="p-layer is-batter"><img data-batter-img="1" src="${resolveAssetUrl(stateUrl)}" alt="batter-${cookState}" draggable="false" /></div>`;
+        }
+        return `<div class="p-layer layer-batter"></div>`;
+      }
       const assetUrl = ASSETS.ingredients[ingId]?.layerImg;
       if (assetUrl) {
-        const extraCls = ingId === 'batter' ? 'is-batter' : '';
-        return `<div class="p-layer ${extraCls}"><img src="${resolveAssetUrl(assetUrl)}" alt="${ingId}" draggable="false" /></div>`;
+        return `<div class="p-layer"><img src="${resolveAssetUrl(assetUrl)}" alt="${ingId}" draggable="false" /></div>`;
       }
       switch (ingId) {
         case 'batter': return `<div class="p-layer layer-batter"></div>`;
@@ -3699,20 +3867,32 @@
       }
     }
 
+    function getGriddleHeatClass(g) {
+      if (g.items.length === 0) return '';
+      if (!saveData.unlockedHeatTimer) return ''; // Day 1 刻意隐藏任何火候提示光圈
+      if (g.cookState === 'golden') {
+        return g.cookTime >= 6.5 ? 'heat-warn' : 'heat-golden';
+      }
+      return '';
+    }
+
     function renderGriddles() {
       const count = state.griddles.length;
       els.griddlesRow.className = `griddles-row count-${count}`;
       els.griddlesRow.innerHTML = state.griddles.map((g, idx) => {
         const isSel = idx === state.selectedGriddle;
-        const layersHtml = g.items.map(renderPancakeLayerHtml).join('');
+        const cState = g.items.length > 0 ? (g.cookState || 'raw') : 'empty';
+        const layersHtml = g.items.map(id => renderPancakeLayerHtml(id, cState)).join('');
         const labelText = g.items.length === 0
           ? `铁板 ${idx + 1} · 空闲`
           : g.items.map(id => INGREDIENT_MAP[id].name).join('+');
         const panStyle = ASSETS.griddlePan ? `style="background-image:url('${ASSETS.griddlePan}');background-size:cover;"` : '';
+        const heatCls = getGriddleHeatClass(g);
+        const steamCls = cState === 'burnt' ? 'is-burnt' : cState === 'golden' ? 'is-golden' : '';
         return `
           <div class="griddle-slot ${isSel ? 'selected' : ''}" data-griddle="${idx}">
-            <div class="griddle-pan" ${panStyle}>
-              <div class="steam-wisps"><span class="steam-wisp"></span><span class="steam-wisp"></span><span class="steam-wisp"></span></div>
+            <div class="griddle-pan ${heatCls}" ${panStyle}>
+              <div class="steam-wisps ${steamCls}"><span class="steam-wisp"></span><span class="steam-wisp"></span><span class="steam-wisp"></span></div>
               <div class="pancake-stack">${layersHtml}</div>
               ${g.items.length === 0 ? '<div class="griddle-empty-hint">点下方食材<br/>开始摊饼</div>' : ''}
             </div>
@@ -3720,6 +3900,33 @@
           </div>
         `;
       }).join('');
+    }
+
+    function updateGriddleVisualInPlace(idx) {
+      const g = state.griddles[idx];
+      if (!g) return;
+      const slotEl = els.griddlesRow.querySelector(`[data-griddle="${idx}"]`);
+      if (!slotEl) return;
+      const panEl = slotEl.querySelector('.griddle-pan');
+      const steamEl = slotEl.querySelector('.steam-wisps');
+      const batterImg = slotEl.querySelector('[data-batter-img="1"]');
+
+      if (panEl) {
+        panEl.classList.remove('heat-golden', 'heat-warn');
+        const hCls = getGriddleHeatClass(g);
+        if (hCls) panEl.classList.add(hCls);
+      }
+      if (steamEl) {
+        steamEl.classList.remove('is-golden', 'is-burnt');
+        if (g.cookState === 'golden') steamEl.classList.add('is-golden');
+        else if (g.cookState === 'burnt') steamEl.classList.add('is-burnt');
+      }
+      if (batterImg && ASSETS.batterStates?.[g.cookState]) {
+        const wantSrc = resolveAssetUrl(ASSETS.batterStates[g.cookState]);
+        if (!batterImg.src.endsWith(wantSrc.replace('./', ''))) {
+          batterImg.src = wantSrc;
+        }
+      }
     }
 
     function getCustomerMoodClass(ratio) {
@@ -3842,6 +4049,10 @@
         }
         saveData.stock.batter -= 1;
         griddle.items.push('batter');
+        griddle.cookTime = 0;
+        griddle.cookState = 'raw';
+        griddle.notifiedGolden = false;
+        griddle.notifiedWarn = false;
         SoundFX.addIngredient(true);
         if (ingId !== 'batter') {
           saveData.stock[ingId] -= 1;
@@ -3891,6 +4102,10 @@
         ParticleFX.burst(pos.x, pos.y, ['#d6c3a5', '#9e8b70', '#fff'], 10, 90);
       }
       griddle.items = [];
+      griddle.cookTime = 0;
+      griddle.cookState = 'empty';
+      griddle.notifiedGolden = false;
+      griddle.notifiedWarn = false;
       saveData.monthWasteCount = (saveData.monthWasteCount || 0) + 1;
       persistSave(saveData);
       SoundFX.trash();
@@ -3926,12 +4141,71 @@
         return;
       }
 
+      // 成色判定①：超过 8 秒已焦糊 -> 顾客拒收，该单作废（面糊与已加配料库存已扣除）
+      if (griddle.cookState === 'burnt') {
+        SoundFX.wrong();
+        if (bubbleEl) {
+          const pos = getRelativePos(bubbleEl);
+          bubbleEl.classList.remove('wrong-shake');
+          void bubbleEl.offsetWidth;
+          bubbleEl.classList.add('wrong-shake');
+          spawnFloatingText(pos.x, pos.y - 10, '💨 糊透啦！顾客拒收');
+        }
+        showToast('煎饼焦糊被拒收，食材白费了！');
+        maybeTriggerDay1Monologue();
+        griddle.items = [];
+        griddle.cookTime = 0;
+        griddle.cookState = 'empty';
+        griddle.notifiedGolden = false;
+        griddle.notifiedWarn = false;
+        state.combo = 0;
+        state.comboTimer = 0;
+        renderCombo();
+        renderGriddles();
+        renderCustomers();
+        return;
+      }
+
+      // 成色判定②：0~3 秒夹生 -> 顾客皱眉吐槽，只付半价、无小费、不加熟客好感
+      if (griddle.cookState === 'raw') {
+        const halfRev = Math.max(1, Math.round(customer.price * 0.5));
+        state.servedCount += 1;
+        state.dayRevenue += halfRev;
+        state.earnedCoins += halfRev;
+        state.score += halfRev * 5;
+        saveData.coins += halfRev;
+        state.combo = 0;
+        state.comboTimer = 0;
+        persistSave(saveData);
+
+        if (bubbleEl) {
+          const pos = getRelativePos(bubbleEl);
+          flyCoinsToHud(pos.x, pos.y, 2);
+          spawnFloatingText(pos.x, pos.y - 12, `😒 有点生… 半价 +¥${halfRev}`);
+        }
+        showToast('顾客皱眉：“这面还有点生啊……”（仅付半价）');
+        maybeTriggerDay1Monologue();
+        SoundFX.wrong();
+
+        griddle.items = [];
+        griddle.cookTime = 0;
+        griddle.cookState = 'empty';
+        griddle.notifiedGolden = false;
+        griddle.notifiedWarn = false;
+
+        dismissCustomer(slotIdx, 'angry');
+        renderHud();
+        renderCombo();
+        renderGriddles();
+        return;
+      }
+
+      // 成色判定③：3~8 秒金黄焦香（最佳）-> 正常全价 + 好评小费 + 隐藏熟客好感 +1
       state.combo += 1;
       state.maxCombo = Math.max(state.maxCombo, state.combo);
       state.comboTimer = state.comboDuration;
       state.servedCount += 1;
 
-      // 克制小费制（取消 2 倍夸张倍率）：快速出餐 +¥1，连击 3+ 额外 +¥1，连击 6+ 封顶 +¥2，加摊车小费
       const orderRev = customer.price;
       const speedTip = (customer.patience / customer.maxPatience) > 0.65 ? 1 : 0;
       const comboTip = state.combo >= 6 ? 2 : state.combo >= 3 ? 1 : 0;
@@ -3944,18 +4218,28 @@
       state.earnedCoins += rewardCoins;
       state.score += rewardScore;
       saveData.coins += rewardCoins;
+
+      // 预埋熟客隐藏好感计数（仅金黄成色且不缺料时 +1，无任何 UI 提示）
+      const regKey = REGULAR_AFFINITY_MAP[customer.profileIdx];
+      if (regKey && saveData.regularAffinity) {
+        saveData.regularAffinity[regKey] = (saveData.regularAffinity[regKey] || 0) + 1;
+      }
       persistSave(saveData);
 
       if (bubbleEl) {
         const pos = getRelativePos(bubbleEl);
         ParticleFX.burst(pos.x, pos.y, ['#ffd84d', '#ff6b00', '#2ecc71', '#fff5b8'], 16, 140);
         flyCoinsToHud(pos.x, pos.y, Math.min(4, 2 + orderTip));
-        const label = orderTip > 0 ? `💛 +¥${orderRev} (小费+¥${orderTip})` : `💛 +¥${orderRev}`;
+        const label = orderTip > 0 ? `💛 金黄喷香 +¥${orderRev} (小费+¥${orderTip})` : `💛 金黄喷香 +¥${orderRev}`;
         spawnFloatingText(pos.x, pos.y - 10, label);
       }
 
       SoundFX.serveSuccess(state.combo);
       griddle.items = [];
+      griddle.cookTime = 0;
+      griddle.cookState = 'empty';
+      griddle.notifiedGolden = false;
+      griddle.notifiedWarn = false;
 
       const busyIdx = state.griddles.findIndex(g => g.items.length > 0);
       if (busyIdx !== -1) state.selectedGriddle = busyIdx;
@@ -4158,8 +4442,9 @@
       state.comboTimer = 0;
       state.spawnCooldown = 0.5;
       state.selectedGriddle = 0;
+      state.day1MonologueShown = false;
       state.customers = [null, null, null];
-      state.griddles = Array.from({ length: getGriddleCount() }, () => ({ items: [] }));
+      state.griddles = Array.from({ length: getGriddleCount() }, createEmptyGriddle);
 
       resetHelperTimer('wife');
       resetHelperTimer('apprentice');
@@ -4175,7 +4460,10 @@
 
     function finishDay(cleared) {
       state.phase = 'result';
-      state.lastDayCleared = cleared;
+      // Day 1 特别保护：打烊结算不判失败（无论赚多少、糊多少），触发妻子安慰并掉落装备卡片
+      const isDay1FirstRun = (saveData.totalDays === 1 && !saveData.unlockedHeatTimer);
+      const effectiveCleared = isDay1FirstRun ? true : cleared;
+      state.lastDayCleared = effectiveCleared;
 
       // 每日生鲜损耗机制：未用完的「面糊」和「生菜」按 50% 向下取整损耗，其余食材可跨天保留
       const remBatter = saveData.stock.batter || 0;
@@ -4200,9 +4488,9 @@
       }
 
       saveData.monthEarnedCoins = (saveData.monthEarnedCoins || 0) + state.earnedCoins;
-      const isMonthEnd = cleared && (saveData.dayInMonth >= DAYS_PER_MONTH || saveData.rentPending);
+      const isMonthEnd = effectiveCleared && (saveData.dayInMonth >= DAYS_PER_MONTH || saveData.rentPending);
 
-      if (cleared) {
+      if (effectiveCleared) {
         SoundFX.levelClear();
         saveData.monthDaysCleared = (saveData.monthDaysCleared || 0) + 1;
         if (!isMonthEnd) {
@@ -4214,12 +4502,16 @@
       }
       persistSave(saveData);
 
-      document.getElementById('result-ribbon').textContent = cleared
-        ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官啦！` : `🎉 第 ${saveData.month} 月第 ${Math.max(1, saveData.dayInMonth - (isMonthEnd ? 0 : 1))} 天收摊！`)
-        : `😢 红心耗尽 · 提前收摊`;
-      document.getElementById('result-subtitle').textContent = cleared
-        ? `共出餐 ${state.servedCount} 份 · 最高连击 x${state.maxCombo}（鸡蛋/火腿/薄脆/甜面酱已跨天留存）`
-        : '赚到的金币与耐储食材已保留，明天早市合理备货再战！';
+      document.getElementById('result-ribbon').textContent = isDay1FirstRun
+        ? '🌙 第 1 天收摊啦！'
+        : effectiveCleared
+          ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官啦！` : `🎉 第 ${saveData.month} 月第 ${Math.max(1, saveData.dayInMonth - (isMonthEnd ? 0 : 1))} 天收摊！`)
+          : `😢 红心耗尽 · 提前收摊`;
+      document.getElementById('result-subtitle').textContent = isDay1FirstRun
+        ? '💛 老婆轻声安慰：“焦一点也挺脆的呀，第一天已经很厉害了。”'
+        : effectiveCleared
+          ? `共出餐 ${state.servedCount} 份 · 最高连击 x${state.maxCombo}（鸡蛋/火腿/薄脆/甜面酱已跨天留存）`
+          : '赚到的金币与耐储食材已保留，明天早市合理备货再战！';
 
       // 透明化每日打烊收支明细单
       const wasteNote = (lostBatter > 0 || lostLettuce > 0)
@@ -4274,10 +4566,13 @@
       document.getElementById('res-record-badge').style.display = isNewRecord ? 'block' : 'none';
 
       const primaryBtn = document.getElementById('btn-result-primary');
-      if (isMonthEnd) {
+      if (isDay1FirstRun) {
+        primaryBtn.textContent = '💡 查收大叔连夜改装的新装备！';
+        primaryBtn.dataset.action = 'gadget';
+      } else if (isMonthEnd) {
         primaryBtn.textContent = `📒 打开第 ${saveData.month} 月家庭小账本（¥${bill.total}）`;
         primaryBtn.dataset.action = 'rent';
-      } else if (cleared) {
+      } else if (effectiveCleared) {
         primaryBtn.textContent = `🔥 进入第 ${saveData.month} 月第 ${saveData.dayInMonth} 天早市`;
         primaryBtn.dataset.action = 'play';
       } else {
@@ -4286,6 +4581,12 @@
       }
 
       showScreen('result');
+    }
+
+    function openGadgetDropScreen() {
+      state.phase = 'gadget';
+      SoundFX.upgrade();
+      showScreen('gadget');
     }
 
     function openRentSettlement() {
@@ -4499,6 +4800,38 @@
           renderCombo();
         }
 
+        // 2.5 铁板面糊三状态火候演进（0~3s 夹生 / 3~8s 金黄焦香 / >8s 焦糊冒黑烟）
+        if (state.phase === 'playing') {
+          for (let i = 0; i < state.griddles.length; i++) {
+            const g = state.griddles[i];
+            if (!g || g.items.length === 0) continue;
+            g.cookTime += dt;
+            const nextState = getCookStateFromTime(g.cookTime);
+            let needVisualSync = false;
+
+            if (nextState !== g.cookState) {
+              g.cookState = nextState;
+              needVisualSync = true;
+              if (nextState === 'golden' && saveData.unlockedHeatTimer && !g.notifiedGolden) {
+                g.notifiedGolden = true;
+                SoundFX.heatBeep(false);
+              }
+              if (nextState === 'burnt') {
+                SoundFX.trash();
+                maybeTriggerDay1Monologue();
+              }
+            }
+            if (saveData.unlockedHeatTimer && g.cookState === 'golden' && g.cookTime >= 6.5 && !g.notifiedWarn) {
+              g.notifiedWarn = true;
+              needVisualSync = true;
+              SoundFX.heatBeep(true);
+            }
+            if (needVisualSync) {
+              updateGriddleVisualInPlace(i);
+            }
+          }
+        }
+
         // 3. 伙计自动出餐倒计时
         if (state.phase === 'playing') {
           for (const cfg of HELPER_CONFIG) {
@@ -4669,8 +5002,16 @@
       // 日结弹窗
       document.getElementById('btn-result-primary').addEventListener('click', e => {
         const action = e.currentTarget.dataset.action;
-        if (action === 'rent') openRentSettlement();
+        if (action === 'gadget') openGadgetDropScreen();
+        else if (action === 'rent') openRentSettlement();
         else openMorningMarket();
+      });
+      document.getElementById('btn-equip-gadget').addEventListener('click', () => {
+        saveData.unlockedHeatTimer = true;
+        persistSave(saveData);
+        SoundFX.upgrade();
+        showToast('✨ 已装备「铁板火候提醒器 v1.0」！');
+        openHomeScreen();
       });
       document.getElementById('btn-goto-shop').addEventListener('click', openShopScreen);
       document.getElementById('btn-result-home').addEventListener('click', openHomeScreen);
@@ -4728,7 +5069,9 @@
         ASSETS.openingComic,
         ASSETS.wifeAvatar,
         ASSETS.dogAvatar,
-        ASSETS.ingredients.batter.layerImg,
+        ASSETS.batterStates.raw,
+        ASSETS.batterStates.golden,
+        ASSETS.batterStates.burnt,
         ASSETS.ingredients.batter.trayIcon,
         ASSETS.ingredients.egg.trayIcon,
         ASSETS.ingredients.crispy.trayIcon,
@@ -4812,7 +5155,7 @@
       applyStaticAssets();
       renderIngredientsBar();
       bindEvents();
-      state.griddles = Array.from({ length: getGriddleCount() }, () => ({ items: [] }));
+      state.griddles = Array.from({ length: getGriddleCount() }, createEmptyGriddle);
       renderHud();
       renderGriddles();
       renderCustomers();
