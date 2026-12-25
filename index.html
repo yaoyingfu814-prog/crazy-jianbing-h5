@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=18" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=18" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=18" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=19" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=19" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=19" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1117,7 +1117,7 @@
       max-width: 295px;
       height: 40px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v18');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v19');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1160,14 +1160,62 @@
     /* 真结局收尾独白（安静无数字） */
     .ending-monologue {
       font-family: "KaiTi", "STKaiti", "PingFang SC", serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #fff4d8;
-      line-height: 1.65;
+      line-height: 1.55;
       text-align: center;
-      padding: 4px 10px;
+      padding: 2px 10px;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78);
     }
+    .ending-recall {
+      font-family: "KaiTi", "STKaiti", "PingFang SC", serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: #ffe39a;
+      line-height: 1.45;
+      text-align: center;
+      padding: 0 12px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78);
+    }
+
+    /* 晚间双线选择卡片与轻互动陪伴事件样式 */
+    #screen-evening-choice,
+    #screen-memory {
+      padding: 0;
+      background-color: #16110e;
+      background-size: 100% 100%;
+      background-position: center top;
+      background-repeat: no-repeat;
+      justify-content: flex-end;
+      align-items: stretch;
+    }
+    .memory-swipe-pad {
+      width: 100%;
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(255, 224, 146, 0.65);
+      background: rgba(255, 240, 200, 0.12);
+      color: #fff2cc;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .memory-swipe-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255, 200, 72, 0.25), rgba(255, 200, 72, 0.5));
+      transition: width 0.2s ease;
+      pointer-events: none;
+    }
+    .memory-swipe-label { position: relative; z-index: 2; }
 
     /* 第 1 层：木纹金边底板（ui_settle_panel.webp），严格锁在底部 32vh */
     .storybook-dock {
@@ -1177,7 +1225,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v18');
+      background-image: url('./assets/ui_settle_panel.webp?v=v19');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1196,7 +1244,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v18');
+      background-image: url('./assets/ui_banner_reward.webp?v=v19');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1281,7 +1329,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v18');
+      background-image: url('./assets/ui_progress_track.webp?v=v19');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1388,7 +1436,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v18');
+      background-image: url('./assets/ui_btn_primary.webp?v=v19');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1415,7 +1463,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v18');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v19');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1441,7 +1489,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v18');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v19');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -2815,7 +2863,7 @@
       width: 54%;
       max-width: 215px;
       aspect-ratio: 1 / 1;
-      background-image: url('./assets/ui_sticky_note.webp?v=v18');
+      background-image: url('./assets/ui_sticky_note.webp?v=v19');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -3006,7 +3054,7 @@
       <!-- 加夜班凌晨冷蓝夜色遮罩 + 摊位角落夜宵袋图标 -->
       <div id="nightshift-tint" aria-hidden="true"></div>
       <div id="nightshift-bag-prop" aria-hidden="true">
-        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v18" alt="妻子夜宵备料袋" draggable="false" />
+        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v19" alt="妻子夜宵备料袋" draggable="false" />
       </div>
 
       <!-- Day 18 晚高峰温柔浮现的真结局触发按钮 -->
@@ -3171,13 +3219,13 @@
         </div>
         <!-- 后期「人间温暖」熟客祝福便利贴合集（ui_warm_note.webp） -->
         <div class="result-warm-notes-stage" id="result-warm-notes-stage">
-          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v18" alt="熟客祝福便利贴" draggable="false" />
+          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v19" alt="熟客祝福便利贴" draggable="false" />
         </div>
         <div class="storybook-dock">
           <!-- 第 2 层：云纹横幅（ui_banner_reward.webp） -->
           <div class="sb-banner">
             <div class="sb-banner-left">
-              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v18" alt="" draggable="false" />
+              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v19" alt="" draggable="false" />
               <span class="sb-banner-title" id="result-ribbon">收摊大吉！</span>
             </div>
             <span class="sb-net-pill" id="res-net-pill">净利 +¥0</span>
@@ -3188,7 +3236,7 @@
             <div class="sb-pnl-strip" id="res-pnl-list"></div>
             <div class="sb-hidden-med-line" id="res-hidden-med-line">
               <span class="sb-med-left">
-                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v18" alt="" draggable="false" />
+                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v19" alt="" draggable="false" />
                 <span id="res-med-label">药店</span>
               </span>
               <span id="res-med-amt">-¥38</span>
@@ -3295,7 +3343,7 @@
           <!-- 第 3 层：手绘小发明图标 + 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v18" alt="小发明" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v19" alt="小发明" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub" id="gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc" id="gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -3314,7 +3362,7 @@
         <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
         <div class="surgery-form-stage">
           <div class="consent-board">
-            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v18" alt="手术同意书" draggable="false" />
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v19" alt="手术同意书" draggable="false" />
             <div class="consent-title">手术同意书</div>
             <div class="consent-meta">
               <span>家属关系：配偶</span>
@@ -3366,11 +3414,55 @@
             <div class="ending-monologue">
               “今天不摆了，以后也不拼命追那些数字了。钱够咱俩好好吃饭就行，这辈子赚到最大的便宜，就是娶了你。”
             </div>
+            <div class="ending-recall" id="ending-memory-recall"></div>
           </div>
           <div class="sb-actions">
             <button class="sb-sub-link" id="btn-ending-replay" style="width:72%;height:34px;font-size:12.5px;" type="button">
               🌅 重温第一天
             </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 11. 晚间双线选择：「兼职外快 vs 不加班陪她」（彻底消除第 3 天死循环，强化情感选择） ===== -->
+      <div class="overlay-screen" id="screen-evening-choice" style="z-index:74;">
+        <div class="storybook-dock">
+          <div class="sb-banner centered">
+            <span class="sb-banner-title" id="evening-choice-title">🌙 夜深了，今晚怎么选？</span>
+          </div>
+          <div class="sb-mid-block">
+            <div class="sb-quote" id="evening-choice-desc">
+              收完摊路灯还亮着。是再去接个零工多攒点钱，还是今晚早点回家陪她？
+            </div>
+          </div>
+          <div class="sb-actions">
+            <div class="sb-primary-row">
+              <button class="sb-img-btn" id="btn-choice-gig" type="button">🔧 去接个零工赚外快</button>
+              <button class="sb-img-btn-sec-main show" id="btn-choice-companion" type="button">💛 不加班，回家陪她</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 12. 轻互动「有意义的陪伴」小事件（hair / walk / coat / porridge） ===== -->
+      <div class="overlay-screen" id="screen-memory" style="z-index:77;">
+        <div class="storybook-dock">
+          <div class="sb-banner centered">
+            <span class="sb-banner-title" id="memory-title">💛 今晚的陪伴</span>
+          </div>
+          <div class="sb-mid-block">
+            <div class="sb-quote" id="memory-desc"></div>
+          </div>
+          <div class="sb-actions" id="memory-action-area">
+            <div class="memory-swipe-pad" id="memory-swipe-pad" style="display:none;">
+              <div class="memory-swipe-fill" id="memory-swipe-fill"></div>
+              <span class="memory-swipe-label" id="memory-swipe-label">👆 左右滑动 3 下帮她吹干头发（0/3）</span>
+            </div>
+            <button class="sb-img-btn sb-hold-btn" id="btn-memory-interact" type="button">
+              <div class="sb-hold-fill" id="memory-hold-fill"></div>
+              <span class="sb-hold-label" id="memory-interact-label">点击互动</span>
+            </button>
+            <button class="sb-img-btn" id="btn-memory-done" style="display:none;" type="button">🏠 晚安，迎接明天</button>
           </div>
         </div>
       </div>
@@ -3385,7 +3477,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v18';
+    const ASSET_VER = 'v19';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -3814,6 +3906,10 @@
         unlockedGadgets: [],      // 已解锁的废品手搓小发明彩蛋列表
         regularAffinity: { programmer: 0, student: 0, delivery: 0 },
         careCount: 0, // Day 7~13 主动选择「早点回家陪她」次数（≥2 触发提前检查）
+        companionCount: 0, // 主动选择「今晚不加班，早点回家陪她」次数
+        unlockedMemories: [], // 已完成的轻互动陪伴事件 ID（hair / walk / coat / porridge）
+        rentDebt: 0, // 宽限欠款（现金不足交租时自动记账，至少保留 ¥15 次日进货金，绝不卡死）
+        wifeOvertimeUsed: false, // 第 1 月是否已用过 1 次妻子备料加夜班
         surgerySigned: false, // Day 14 手术同意书是否已签字
         earlyCheckupTriggered: false,
         medicalDebt: 0, // 阶段三预备医疗压力（提前检查大幅减轻）
@@ -3865,6 +3961,10 @@
             delivery: Math.max(0, Number(p.regularAffinity?.delivery) || 0)
           },
           careCount: Math.max(0, Number(p.careCount) || 0),
+          companionCount: Math.max(0, Number(p.companionCount) || 0),
+          unlockedMemories: Array.isArray(p.unlockedMemories) ? p.unlockedMemories : [],
+          rentDebt: Math.max(0, Number(p.rentDebt) || 0),
+          wifeOvertimeUsed: Boolean(p.wifeOvertimeUsed),
           surgerySigned: Boolean(p.surgerySigned),
           earlyCheckupTriggered: Boolean(p.earlyCheckupTriggered),
           medicalDebt: Math.max(0, Number(p.medicalDebt) || 0),
@@ -4452,7 +4552,9 @@
         helpers: document.getElementById('screen-helpers'),
         gadget: document.getElementById('screen-gadget'),
         surgery: document.getElementById('screen-surgery'),
-        ending: document.getElementById('screen-ending')
+        ending: document.getElementById('screen-ending'),
+        eveningChoice: document.getElementById('screen-evening-choice'),
+        memory: document.getElementById('screen-memory')
       }
     };
 
@@ -5627,6 +5729,7 @@
       INGREDIENTS.forEach(ing => {
         saveData.stock[ing.id] = Math.max(saveData.stock[ing.id] || 0, emergencyStock[ing.id]);
       });
+      saveData.wifeOvertimeUsed = true;
       persistSave(saveData);
 
       startDayShift();
@@ -5889,9 +5992,12 @@
       } else {
         SoundFX.levelFail();
       }
-      // 判断月底结算是否余额不足（第 3 天打烊现金 < ¥278 时直接切换为妻子夜宵托底绘本结算）
+      // 判断月底结算是否余额不足（第 3 天首次差钱触发妻子夜宵托底；若已用过 1 次夜班仍差钱则进入「兼职外快 vs 不加班陪她」彻底避免死循环）
       const billNow = getMonthlyBill();
-      const isNightshiftRescue = Boolean(isMonthEnd && saveData.coins < billNow.total);
+      const isRentShort = Boolean(isMonthEnd && saveData.coins < billNow.total);
+      const isNightshiftRescue = Boolean(isRentShort && !saveData.wifeOvertimeUsed);
+      const isShortfallEveningChoice = Boolean(isRentShort && saveData.wifeOvertimeUsed);
+      const isMilestoneEveningChoice = Boolean(effectiveCleared && (completedDay === 6 || completedDay === 9 || completedDay === 12));
       if (isNightshiftRescue) {
         saveData.rentPending = true;
       }
@@ -6074,16 +6180,30 @@
         subLinks.style.display = 'grid';
         primaryBtn.textContent = '🌙 和她一起加夜班（妻子已备料）';
         primaryBtn.dataset.action = 'overtime';
+      } else if (isShortfallEveningChoice) {
+        careBtn.classList.remove('show');
+        subLinks.style.display = 'none';
+        primaryBtn.textContent = '🌙 今晚的抉择：零工外快 / 回家陪她';
+        primaryBtn.dataset.action = 'evening_choice';
+        primaryBtn.dataset.isRentShort = '1';
+        primaryBtn.dataset.afterChoice = 'home';
       } else if (pendingGadgetId) {
         careBtn.classList.remove('show');
         subLinks.style.display = isAbsentArc ? 'none' : 'grid';
         primaryBtn.dataset.action = 'gadget';
         primaryBtn.dataset.gadgetId = pendingGadgetId;
-        primaryBtn.dataset.afterGadget = isMonthEnd ? 'rent' : 'home';
+        primaryBtn.dataset.afterGadget = isMilestoneEveningChoice ? 'evening_choice' : (isMonthEnd ? 'rent' : 'home');
         if (pendingGadgetId === 'buzzer') primaryBtn.textContent = '💡 查收大叔连夜改装的新装备！';
         else if (pendingGadgetId === 'porridge') primaryBtn.textContent = '🥣 看看大叔悄悄改的小炖盅';
         else if (pendingGadgetId === 'nightlight') primaryBtn.textContent = '💡 收下街坊拼凑的小夜灯！';
         else primaryBtn.textContent = '🛠️ 看看今晚手搓的新玩意！';
+      } else if (isMilestoneEveningChoice) {
+        careBtn.classList.remove('show');
+        subLinks.style.display = 'none';
+        primaryBtn.textContent = '🌙 收摊后的选择：接零工 / 回家陪她';
+        primaryBtn.dataset.action = 'evening_choice';
+        primaryBtn.dataset.isRentShort = isMonthEnd ? '1' : '0';
+        primaryBtn.dataset.afterChoice = isMonthEnd ? 'rent' : 'home';
       } else if (isAbsentArc && effectiveCleared) {
         careBtn.classList.add('show');
         careBtn.dataset.nextAction = isMonthEnd ? 'rent' : (saveData.totalDays === 14 && !saveData.surgerySigned ? 'surgery' : 'home');
@@ -6111,7 +6231,182 @@
       showScreen('result');
     }
 
-    // ===== Day 18 反套路真结局：「关掉火，收摊回家陪她」 =====
+    // ===== 晚间双线选择：「兼职外快 vs 不加班陪她」& 4 个轻互动陪伴事件 =====
+    const NIGHT_GIGS = [
+      { title: '帮隔壁包子铺修收款喇叭', reward: 40 },
+      { title: '帮街口小店调路由器/改表格', reward: 55 },
+      { title: '替人跑两单深夜同城闪送', reward: 45 }
+    ];
+
+    const COMPANION_MEMORIES = [
+      {
+        id: 'hair',
+        title: '💨 帮她吹干头发',
+        bgKey: 'settleDay1',
+        mode: 'swipe',
+        prompt: '她刚洗完澡坐在灯下，头发还滴着水。拿过吹风机，慢慢帮她吹干吧。',
+        actionLabel: '👆 左右滑动 3 下帮她吹干头发（0/3）',
+        result: '暖风吹过发梢，你注意到梳齿上缠着的掉发比前阵子多了不少。她察觉到你的目光，笑着把落发悄悄攥进了手心。',
+        recall: '帮她吹干头发时的暖风'
+      },
+      {
+        id: 'walk',
+        title: '🌙 陪她慢步夜风',
+        bgKey: 'settleDay6Wife',
+        mode: 'tap2',
+        prompt: '收摊后路灯拉长了两个人的影子，她轻轻挽着你的胳膊，步伐比平时慢了些。',
+        actionLabel: '🚶 点击「走慢一点」陪她散步（0/2）',
+        result: '夜风很柔，她在路边石凳上悄悄歇了两次。嘴上笑着说“新鞋有点磨脚”，可转身时，你看见她的手轻轻按在了胸口。',
+        recall: '石凳旁放慢脚步的散步'
+      },
+      {
+        id: 'coat',
+        title: '🧥 轻轻盖上外套',
+        bgKey: 'settleIllnessForeshadow',
+        mode: 'tap1',
+        prompt: '夜风转凉，她在长椅上不知不觉靠着睡着了，手边放着那个熟悉的帆布包。',
+        actionLabel: '🧥 点击「轻轻盖上外套」',
+        result: '你把外套轻轻披在她肩上，顺手合上帆布包时，指尖摸到了几张带着折痕的医院收据。你假装什么也没看见，心里默默决定：明天早点收摊。',
+        recall: '披在肩上的那件外套'
+      },
+      {
+        id: 'porridge',
+        title: '🥣 静音炖盅温一碗粥',
+        bgKey: 'settleIllnessForeshadow',
+        mode: 'hold2',
+        prompt: '她胃口不好，睡得又浅。拿出你手搓的静音热粥炖盅，安安静静温一碗热粥吧。',
+        actionLabel: '🥣 长按 2 秒用静音热粥炖盅温粥',
+        result: '微弱的暖黄指示灯亮起，热气轻轻升腾。她捧着温热的碗轻笑：“这个破铁皮罐子，终于被你整出个好用的东西了。”',
+        recall: '铁皮炖盅里温着的热粥'
+      }
+    ];
+
+    function settleMonthWithGraceDebt() {
+      const bill = getMonthlyBill();
+      if (saveData.coins >= bill.total) {
+        saveData.coins -= bill.total;
+      } else {
+        const pay = Math.max(0, saveData.coins - 15);
+        const debt = Math.max(0, bill.total - pay);
+        saveData.coins -= pay;
+        saveData.rentDebt = (saveData.rentDebt || 0) + debt;
+      }
+      saveData.month += 1;
+      saveData.dayInMonth = 1;
+      saveData.totalDays += 1;
+      saveData.monthEarnedCoins = 0;
+      saveData.monthMarketCost = 0;
+      saveData.monthDaysCleared = 0;
+      saveData.monthWasteCount = 0;
+      saveData.rentPending = false;
+      saveData.wifeOvertimeUsed = false;
+      persistSave(saveData);
+    }
+
+    function openEveningChoiceScreen(isRentShort = false, afterAction = 'home') {
+      state.phase = 'eveningChoice';
+      state.eveningCtx = { isRentShort, afterAction };
+      const bgUrl = saveData.totalDays >= 10 ? ASSETS.settleIllnessForeshadow : (saveData.totalDays >= 7 ? ASSETS.settleAbsent : ASSETS.settleNightshift);
+      if (bgUrl) els.screens.eveningChoice.style.backgroundImage = `url('${resolveAssetUrl(bgUrl)}')`;
+
+      const bill = getMonthlyBill();
+      const shortDiff = Math.max(0, bill.total - saveData.coins);
+      document.getElementById('evening-choice-title').textContent = isRentShort && shortDiff > 0
+        ? `🌙 账单还差 ¥${shortDiff} · 今晚怎么选？`
+        : '🌙 收摊了 · 今晚怎么选？';
+      document.getElementById('evening-choice-desc').textContent = isRentShort && shortDiff > 0
+        ? '房东答应差额可以先宽限记账（留足 ¥15 明天进货金）。今晚是去接个零工补外快，还是早点回家陪她？'
+        : '路灯下收完摊，手头还有点精力。是去接个零工赚点外快，还是今晚不加班，早点回家陪她？';
+
+      showScreen('eveningChoice');
+    }
+
+    function handleEveningGigChoice() {
+      const gig = NIGHT_GIGS[Math.floor(Math.random() * NIGHT_GIGS.length)];
+      saveData.coins += gig.reward;
+      const ctx = state.eveningCtx || {};
+      if (ctx.isRentShort) {
+        settleMonthWithGraceDebt();
+      } else {
+        persistSave(saveData);
+      }
+      SoundFX.serveSuccess(2);
+      const debtNote = (ctx.isRentShort && saveData.rentDebt > 0) ? `（差额已记入宽限账单，顺利进入第 ${saveData.month} 月）` : '';
+      showToast(`🔧 ${gig.title} +¥${gig.reward}${debtNote}`);
+      if (ctx.afterAction === 'rent' && !ctx.isRentShort) openRentSettlement();
+      else openHomeScreen();
+    }
+
+    let memoryHoldRaf = null;
+    let memoryHoldStart = 0;
+    let memoryTapCount = 0;
+    let memorySwipeCount = 0;
+    let memorySwipeLastX = null;
+
+    function openCompanionMemoryScreen() {
+      const ctx = state.eveningCtx || {};
+      if (ctx.isRentShort) {
+        settleMonthWithGraceDebt();
+      }
+      const unlocked = saveData.unlockedMemories || [];
+      const mem = COMPANION_MEMORIES.find(m => !unlocked.includes(m.id)) || COMPANION_MEMORIES[COMPANION_MEMORIES.length - 1];
+      state.phase = 'memory';
+      state.activeMemory = mem;
+      memoryTapCount = 0;
+      memorySwipeCount = 0;
+      memorySwipeLastX = null;
+
+      const bgUrl = ASSETS[mem.bgKey] || ASSETS.settleDay1;
+      if (bgUrl) els.screens.memory.style.backgroundImage = `url('${resolveAssetUrl(bgUrl)}')`;
+      document.getElementById('memory-title').textContent = mem.title;
+      document.getElementById('memory-desc').textContent = mem.prompt;
+
+      const swipePad = document.getElementById('memory-swipe-pad');
+      const swipeFill = document.getElementById('memory-swipe-fill');
+      const swipeLabel = document.getElementById('memory-swipe-label');
+      const interactBtn = document.getElementById('btn-memory-interact');
+      const holdFill = document.getElementById('memory-hold-fill');
+      const interactLabel = document.getElementById('memory-interact-label');
+      const doneBtn = document.getElementById('btn-memory-done');
+
+      doneBtn.style.display = 'none';
+      holdFill.style.width = '0%';
+      swipeFill.style.width = '0%';
+
+      if (mem.mode === 'swipe') {
+        swipePad.style.display = 'flex';
+        swipeLabel.textContent = mem.actionLabel;
+        interactBtn.style.display = 'none';
+      } else {
+        swipePad.style.display = 'none';
+        interactBtn.style.display = 'flex';
+        interactLabel.textContent = mem.actionLabel;
+      }
+
+      showScreen('memory');
+    }
+
+    function completeCompanionMemory() {
+      const mem = state.activeMemory;
+      if (!mem) return;
+      if (memoryHoldRaf) { cancelAnimationFrame(memoryHoldRaf); memoryHoldRaf = null; }
+      if (!Array.isArray(saveData.unlockedMemories)) saveData.unlockedMemories = [];
+      if (!saveData.unlockedMemories.includes(mem.id)) {
+        saveData.unlockedMemories.push(mem.id);
+      }
+      saveData.companionCount = (saveData.companionCount || 0) + 1;
+      saveData.careCount = (saveData.careCount || 0) + 1;
+      if (saveData.careCount >= 2) saveData.earlyCheckupTriggered = true;
+      persistSave(saveData);
+
+      SoundFX.upgrade();
+      document.getElementById('memory-desc').textContent = mem.result;
+      document.getElementById('memory-swipe-pad').style.display = 'none';
+      document.getElementById('btn-memory-interact').style.display = 'none';
+      document.getElementById('btn-memory-done').style.display = 'flex';
+    }
+
+    // ===== Day 18 反套路真结局：「关掉火，收摊回家陪她」（动态回收陪伴回忆） =====
     function openTrueEndingScreen() {
       state.phase = 'ending';
       const turnoffBtn = document.getElementById('btn-day18-turnoff');
@@ -6121,6 +6416,20 @@
       if (ASSETS.endingWard) {
         els.screens.ending.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.endingWard)}')`;
       }
+
+      const recallEl = document.getElementById('ending-memory-recall');
+      if (recallEl) {
+        const mems = saveData.unlockedMemories || [];
+        if ((saveData.companionCount || 0) === 0 || mems.length === 0) {
+          recallEl.textContent = '（心里藏着一丝遗憾：“要是前阵子能早点收摊，陪你多坐一会儿就好了。”）';
+        } else {
+          const phrases = mems
+            .map(id => COMPANION_MEMORIES.find(m => m.id === id)?.recall)
+            .filter(Boolean);
+          recallEl.textContent = `✨ 想起那些早早收摊的夜晚——${phrases.join('、')}……幸好，我都留在了你身边。`;
+        }
+      }
+
       SoundFX.upgrade();
       showScreen('ending');
     }
@@ -6670,6 +6979,7 @@
         const btn = e.currentTarget;
         const action = btn.dataset.action;
         if (action === 'gadget') openGadgetDropScreen(btn.dataset.gadgetId || 'buzzer', btn.dataset.afterGadget || 'home');
+        else if (action === 'evening_choice') openEveningChoiceScreen(btn.dataset.isRentShort === '1', btn.dataset.afterChoice || 'home');
         else if (action === 'overtime') startOvertimeShift();
         else if (action === 'surgery') openSurgeryDayScreen();
         else if (action === 'ending') openTrueEndingScreen();
@@ -6762,7 +7072,87 @@
           syncBgmForState();
         }
         showToast(cfg.toast);
-        if (state.gadgetAfterAction === 'rent') openRentSettlement();
+        if (state.gadgetAfterAction === 'evening_choice') openEveningChoiceScreen(false, 'home');
+        else if (state.gadgetAfterAction === 'rent') openRentSettlement();
+        else openHomeScreen();
+      });
+
+      // 晚间双线选择事件绑定
+      document.getElementById('btn-choice-gig').addEventListener('click', handleEveningGigChoice);
+      document.getElementById('btn-choice-companion').addEventListener('click', openCompanionMemoryScreen);
+
+      // 轻互动陪伴事件：滑动（hair）/ 点击（walk, coat）/ 长按2秒（porridge）
+      const swipePad = document.getElementById('memory-swipe-pad');
+      const advanceHairSwipe = () => {
+        memorySwipeCount += 1;
+        SoundFX.click();
+        const pct = Math.min(100, Math.round((memorySwipeCount / 3) * 100));
+        document.getElementById('memory-swipe-fill').style.width = `${pct}%`;
+        document.getElementById('memory-swipe-label').textContent = `👆 左右滑动帮她吹干头发（${Math.min(3, memorySwipeCount)}/3）`;
+        if (memorySwipeCount >= 3) completeCompanionMemory();
+      };
+      swipePad.addEventListener('pointerdown', e => { memorySwipeLastX = e.clientX; });
+      swipePad.addEventListener('pointermove', e => {
+        if (memorySwipeLastX === null || state.activeMemory?.mode !== 'swipe') return;
+        if (Math.abs(e.clientX - memorySwipeLastX) >= 28) {
+          memorySwipeLastX = e.clientX;
+          advanceHairSwipe();
+        }
+      });
+      swipePad.addEventListener('pointerup', () => { memorySwipeLastX = null; });
+      swipePad.addEventListener('click', () => {
+        if (state.activeMemory?.mode === 'swipe' && memorySwipeCount < 3) advanceHairSwipe();
+      });
+
+      const memInteractBtn = document.getElementById('btn-memory-interact');
+      memInteractBtn.addEventListener('click', () => {
+        const mem = state.activeMemory;
+        if (!mem || mem.mode === 'hold2') return;
+        SoundFX.click();
+        memoryTapCount += 1;
+        if (mem.mode === 'tap1' || (mem.mode === 'tap2' && memoryTapCount >= 2)) {
+          completeCompanionMemory();
+        } else if (mem.mode === 'tap2') {
+          document.getElementById('memory-interact-label').textContent = `🚶 点击「走慢一点」陪她散步（${memoryTapCount}/2）`;
+        }
+      });
+      memInteractBtn.addEventListener('pointerdown', e => {
+        const mem = state.activeMemory;
+        if (!mem || mem.mode !== 'hold2' || memoryHoldRaf) return;
+        e.preventDefault();
+        memoryHoldStart = performance.now();
+        const fillEl = document.getElementById('memory-hold-fill');
+        const labelEl = document.getElementById('memory-interact-label');
+        const step = now => {
+          const elapsed = now - memoryHoldStart;
+          const pct = Math.min(100, Math.round((elapsed / 2000) * 100));
+          fillEl.style.width = `${pct}%`;
+          labelEl.textContent = `🥣 正在静音温粥… ${pct}%`;
+          if (elapsed >= 2000) {
+            completeCompanionMemory();
+            return;
+          }
+          memoryHoldRaf = requestAnimationFrame(step);
+        };
+        memoryHoldRaf = requestAnimationFrame(step);
+      });
+      const cancelMemHold = () => {
+        if (memoryHoldRaf) {
+          cancelAnimationFrame(memoryHoldRaf);
+          memoryHoldRaf = null;
+          if (state.activeMemory?.mode === 'hold2') {
+            document.getElementById('memory-hold-fill').style.width = '0%';
+            document.getElementById('memory-interact-label').textContent = state.activeMemory.actionLabel;
+          }
+        }
+      };
+      memInteractBtn.addEventListener('pointerup', cancelMemHold);
+      memInteractBtn.addEventListener('pointerleave', cancelMemHold);
+      memInteractBtn.addEventListener('pointercancel', cancelMemHold);
+
+      document.getElementById('btn-memory-done').addEventListener('click', () => {
+        const ctx = state.eveningCtx || {};
+        if (ctx.afterAction === 'rent' && !ctx.isRentShort) openRentSettlement();
         else openHomeScreen();
       });
       document.getElementById('btn-goto-shop').addEventListener('click', openShopScreen);
