@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=3" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=3" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=3" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=4" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=4" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=4" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -978,6 +978,32 @@
       white-space: nowrap;
     }
 
+    /* 桌面食材实时库存角标与售罄置灰状态（不改变桌面布局位置） */
+    .stock-pill {
+      position: absolute;
+      top: -9px;
+      right: -7px;
+      background: #2f5e2e;
+      color: #eaffea;
+      border: 1.5px solid #3b1c0a;
+      border-radius: 99px;
+      padding: 0 5px;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1.35;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .stock-pill.low { background: #d97706; color: #fff8dc; }
+    .stock-pill.empty { background: #c62828; color: #fff; }
+    .ing-btn.sold-out .ing-icon img {
+      filter: grayscale(1) opacity(0.45) drop-shadow(0 4px 4px rgba(22, 8, 2, 0.35));
+    }
+    .ing-btn.sold-out .wood-plaque {
+      background: linear-gradient(180deg, #b8ada0 0%, #8f8478 100%);
+      opacity: 0.88;
+    }
+
     /* Toast 与受伤闪屏 */
     #toast-msg {
       position: absolute;
@@ -1917,31 +1943,110 @@
     }
 
     .market-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 8px;
+      text-align: left;
     }
-    .market-cell {
+    .market-buy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       background: #fffdf8;
       border: 1.5px solid #e7c98f;
-      border-radius: 11px;
-      padding: 6px 4px;
-      text-align: center;
+      border-radius: 10px;
+      padding: 5px 7px;
     }
-    .market-cell-name { font-size: 11px; font-weight: 800; color: #5b2c0d; }
-    .market-cell-price { font-size: 13px; font-weight: 900; color: #3d1804; margin-top: 2px; }
-    .market-delta {
-      display: inline-block;
+    .market-buy-info { flex: 1; min-width: 0; }
+    .market-buy-top {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #4a2008;
+    }
+    .fresh-tag {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: #ffe8d6;
+      color: #b53d0c;
+    }
+    .fresh-tag.keep { background: #e6f4ea; color: #1b6e35; }
+    .market-buy-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #7c4a1d;
+      margin-top: 1px;
+    }
+    .market-buy-btns {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mbuy-btn {
+      border: 1.5px solid #3b1c0a;
+      border-radius: 8px;
+      padding: 4px 6px;
       font-size: 10px;
       font-weight: 900;
-      margin-top: 1px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffe799, #f5b324);
+      color: #4a1e04;
+      line-height: 1.15;
+      text-align: center;
+    }
+    .mbuy-btn.bulk {
+      background: linear-gradient(180deg, #d7ffde, #68d883);
+      color: #0e4a1f;
+    }
+    .mbuy-btn:active:not(:disabled) { transform: scale(0.94); }
+    .mbuy-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .market-delta {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 900;
       padding: 0 4px;
       border-radius: 4px;
     }
     .market-delta.up { color: #c62828; background: #ffebee; }
     .market-delta.down { color: #1b8a3c; background: #e8f8ed; }
     .market-delta.flat { color: #8c6b43; background: #f5ecdc; }
+
+    /* 日结透明收支明细单与月底账单进度条 */
+    .bill-progress-box {
+      background: #fff6de;
+      border: 1.5px solid #e2b562;
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .bill-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: #6b340a;
+      margin-bottom: 5px;
+    }
+    .bill-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(90, 48, 18, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bill-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f39c12, #2ecc71);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
 
     .market-profit-bar {
       background: #fff4d6;
@@ -2250,10 +2355,10 @@
 
       <!-- ===== 2.5 老婆早市采购单 ===== -->
       <div class="overlay-screen" id="screen-market">
-        <div class="panel-card">
-          <div class="panel-ribbon" id="market-ribbon">🧺 老婆早市采购单</div>
+        <div class="panel-card" style="padding:14px 13px 13px;">
+          <div class="panel-ribbon" id="market-ribbon" style="margin-bottom:7px;">🧺 老婆早市采购单</div>
           <div class="market-head">
-            <div class="rent-wife-avatar" id="market-wife-avatar" style="width:54px;height:54px;flex-shrink:0;">👩</div>
+            <div class="rent-wife-avatar" id="market-wife-avatar" style="width:48px;height:48px;flex-shrink:0;">👩</div>
             <div>
               <span class="market-news-tag" id="market-news-tag">早市行情</span>
               <div class="market-news-text" id="market-news-text">今日菜价平稳，进货顺风顺水！</div>
@@ -2261,6 +2366,7 @@
           </div>
           <div class="market-grid" id="market-grid"></div>
           <div class="market-profit-bar" id="market-profit-bar"></div>
+          <button class="secondary-btn" id="btn-wife-advance" style="display:none;margin:0 0 8px;background:#ffe9c2;border-color:#d97706;">💛 本钱不够？老婆先垫付 ¥40 应急买料</button>
           <div class="strategy-group" id="market-strategy-group"></div>
         </div>
       </div>
@@ -2276,32 +2382,24 @@
         </div>
       </div>
 
-      <!-- ===== 4. 结算界面 ===== -->
+      <!-- ===== 4. 每日打烊透明结算界面 ===== -->
       <div class="overlay-screen" id="screen-result">
         <div class="panel-card">
           <div class="panel-ribbon" id="result-ribbon">收摊大吉！</div>
-          <div id="result-subtitle" style="font-size:13px;font-weight:800;color:#8c4212;margin-bottom:8px;">
+          <div id="result-subtitle" style="font-size:12px;font-weight:800;color:#8c4212;margin-bottom:8px;">
             今天顾客好评如潮！
           </div>
-          <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-label">本场得分</div>
-              <div class="stat-val" id="res-score">0</div>
+          <div class="ledger-list" id="res-pnl-list"></div>
+          <div class="bill-progress-box" id="res-bill-progress">
+            <div class="bill-progress-head">
+              <span id="res-bill-label">🏠 距离月底账单</span>
+              <span id="res-bill-nums">¥0 / ¥278</span>
             </div>
-            <div class="stat-box">
-              <div class="stat-label">赚取金币</div>
-              <div class="stat-val" id="res-coins">+0</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">成功出餐</div>
-              <div class="stat-val" id="res-served">0 份</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">最高连击</div>
-              <div class="stat-val" id="res-combo">x0</div>
+            <div class="bill-progress-track">
+              <div class="bill-progress-fill" id="res-bill-fill" style="width:0%;"></div>
             </div>
           </div>
-          <div id="res-record-badge" style="display:none;margin-bottom:10px;color:#c82323;font-weight:900;font-size:13px;">
+          <div id="res-record-badge" style="display:none;margin-bottom:8px;color:#c82323;font-weight:900;font-size:12px;">
             🎉 刷新本地最高分纪录！
           </div>
           <button class="primary-btn" id="btn-result-primary">🔥 继续下一天</button>
@@ -2370,7 +2468,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v3';
+    const ASSET_VER = 'v4';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -2501,13 +2599,14 @@
      */
     const DAYS_PER_MONTH = 3;
 
+    // 6 种核心食材：精准进价、售价与是否生鲜易损
     const INGREDIENTS = [
-      { id: 'batter',  name: '面糊',   category: 'base',    catLabel: '底料', emoji: '🥣' },
-      { id: 'egg',     name: '鸡蛋',   category: 'base',    catLabel: '底料', emoji: '🍳' },
-      { id: 'crispy',  name: '薄脆',   category: 'topping', catLabel: '配料', emoji: '🍘' },
-      { id: 'ham',     name: '火腿',   category: 'topping', catLabel: '配料', emoji: '🌭' },
-      { id: 'lettuce', name: '生菜',   category: 'topping', catLabel: '配料', emoji: '🥬' },
-      { id: 'sauce',   name: '甜面酱', category: 'sauce',   catLabel: '酱料', emoji: '🫙' }
+      { id: 'batter',  name: '面糊',   category: 'base',    catLabel: '底料', emoji: '🥣', sellPrice: 5, baseCost: 1.5, perishable: true  },
+      { id: 'egg',     name: '鸡蛋',   category: 'base',    catLabel: '底料', emoji: '🍳', sellPrice: 3, baseCost: 1.2, perishable: false },
+      { id: 'crispy',  name: '薄脆',   category: 'topping', catLabel: '配料', emoji: '🍘', sellPrice: 2, baseCost: 0.8, perishable: false },
+      { id: 'ham',     name: '火腿',   category: 'topping', catLabel: '配料', emoji: '🌭', sellPrice: 3, baseCost: 1.4, perishable: false },
+      { id: 'lettuce', name: '生菜',   category: 'topping', catLabel: '配料', emoji: '🥬', sellPrice: 2, baseCost: 0.8, perishable: true  },
+      { id: 'sauce',   name: '甜面酱', category: 'sauce',   catLabel: '酱料', emoji: '🫙', sellPrice: 1, baseCost: 0.4, perishable: false }
     ];
     const INGREDIENT_MAP = Object.fromEntries(INGREDIENTS.map(item => [item.id, item]));
 
@@ -2530,17 +2629,18 @@
 
     const CART_TIERS = [
       { name: '二手三轮车', icon: '🚲', tipBonus: 0 },
-      { name: '暖灯改造车', icon: '🛺', tipBonus: 4 },
-      { name: '黄金网红摊车', icon: '🏮', tipBonus: 9 }
+      { name: '暖灯改造车', icon: '🛺', tipBonus: 1 },
+      { name: '黄金网红摊车', icon: '🏮', tipBonus: 2 }
     ];
 
+    // 摊车升级价格同步配平（首次大升级 ¥280，需认真经营约 3 天攒够）
     const UPGRADE_CONFIG = [
       {
         key: 'cart',
         title: '三轮车改造',
         icon: '🛺',
         maxLevel: 3,
-        costs: [150, 320],
+        costs: [280, 560],
         getValue: lv => CART_TIERS[Math.min(lv - 1, CART_TIERS.length - 1)],
         getDesc: lv => lv < 3
           ? `升级为「${CART_TIERS[lv].name}」，每单小费 +¥${CART_TIERS[lv].tipBonus}`
@@ -2551,7 +2651,7 @@
         title: '加装铁板',
         icon: '🍳',
         maxLevel: 2,
-        costs: [120],
+        costs: [280],
         getValue: lv => lv === 1 ? 2 : 3,
         getDesc: lv => lv < 2 ? '铁板数量 2 → 3 个，同时摊更多饼！' : '已满级（3 个铁板同时开工）'
       },
@@ -2560,22 +2660,22 @@
         title: '香飘十里',
         icon: '⏳',
         maxLevel: 5,
-        costs: [60, 120, 200, 320],
-        getValue: lv => 1 + (lv - 1) * 0.18,
+        costs: [160, 280, 420, 600],
+        getValue: lv => 1 + (lv - 1) * 0.16,
         getDesc: lv => lv < 5
-          ? `顾客耐心 +${Math.round((lv - 1) * 18)}% → +${Math.round(lv * 18)}%`
-          : `已满级（顾客耐心 +${Math.round((lv - 1) * 18)}%）`
+          ? `顾客耐心 +${Math.round((lv - 1) * 16)}% → +${Math.round(lv * 16)}%`
+          : `已满级（顾客耐心 +${Math.round((lv - 1) * 16)}%）`
       },
       {
         key: 'price',
         title: '金牌配方',
         icon: '💰',
-        maxLevel: 5,
-        costs: [50, 100, 180, 280],
-        getValue: lv => 15 + (lv - 1) * 5,
-        getDesc: lv => lv < 5
-          ? `单份售价 ¥${15 + (lv - 1) * 5} → ¥${15 + lv * 5}`
-          : `已满级（单份售价 ¥${15 + (lv - 1) * 5}）`
+        maxLevel: 4,
+        costs: [180, 320, 520],
+        getValue: lv => lv - 1, // 每级单份附加口碑溢价 +¥1（总价仍克制）
+        getDesc: lv => lv < 4
+          ? `老字号口碑：每份煎饼溢价 +¥${lv - 1} → +¥${lv}`
+          : `已满级（老字号口碑每份 +¥${lv - 1}）`
       }
     ];
 
@@ -2586,15 +2686,14 @@
         avatarKey: 'wifeAvatar',
         fallbackEmoji: '👩',
         maxLevel: 3,
-        costs: [100, 220, 380],
-        // 每级自动出餐平均间隔（秒）与单次触发概率
-        intervals: [0, 11.5, 9.2, 7.2],
+        costs: [260, 460, 700],
+        intervals: [0, 12.0, 9.5, 7.5],
         chances: [0, 0.78, 0.88, 0.96],
         getDesc: lv => lv === 0
-          ? '招募老婆一起出摊！约 10~13 秒自动帮忙完成 1 份订单'
+          ? '招募老婆一起出摊！约 11~13 秒自动帮忙完成 1 份订单（消耗真实库存）'
           : lv < 3
-            ? `默契升级：间隔 ${[0, 11.5, 9.2, 7.2][lv]}s → ${[0, 11.5, 9.2, 7.2][lv + 1]}s，触发率 ${Math.round([0, 78, 88, 96][lv + 1])}%`
-            : '已满级（每 ~7.2 秒自动帮厨 · 触发率 96%）'
+            ? `默契升级：间隔 ${[0, 12.0, 9.5, 7.5][lv]}s → ${[0, 12.0, 9.5, 7.5][lv + 1]}s，触发率 ${Math.round([0, 78, 88, 96][lv + 1])}%`
+            : '已满级（每 ~7.5 秒自动帮厨 · 触发率 96%）'
       },
       {
         key: 'apprentice',
@@ -2602,85 +2701,77 @@
         avatarKey: 'helperAvatar',
         fallbackEmoji: '🧑‍🍳',
         maxLevel: 3,
-        costs: [180, 320, 500],
-        intervals: [0, 10.5, 8.4, 6.5],
+        costs: [360, 580, 850],
+        intervals: [0, 11.0, 8.8, 6.8],
         chances: [0, 0.80, 0.90, 0.98],
         getDesc: lv => lv === 0
-          ? '招募小徒弟打下手！约 9~12 秒自动帮最急顾客出餐'
+          ? '招募小徒弟打下手！约 10~12 秒自动帮最急顾客出餐（月底付工钱）'
           : lv < 3
-            ? `手速升级：间隔 ${[0, 10.5, 8.4, 6.5][lv]}s → ${[0, 10.5, 8.4, 6.5][lv + 1]}s，触发率 ${Math.round([0, 80, 90, 98][lv + 1])}%`
-            : '已满级（每 ~6.5 秒自动帮厨 · 触发率 98%）'
+            ? `手速升级：间隔 ${[0, 11.0, 8.8, 6.8][lv]}s → ${[0, 11.0, 8.8, 6.8][lv + 1]}s，触发率 ${Math.round([0, 80, 90, 98][lv + 1])}%`
+            : '已满级（每 ~6.8 秒自动帮厨 · 触发率 98%）'
       }
     ];
 
-    // 房租固定/换挡制：第 1~3 月合同签死固定 300；第 4 月起或升满黄金摊车搬到夜市主街，一次性换挡至 500 封顶
+    // 房租固定/换挡制（与真实单关净利润 ¥60~¥110 精准配平）：第 1~3 月固定 ¥180；第 4 月或升满黄金摊车换挡至 ¥300 封顶
     function getMonthlyRent(month = saveData.month) {
       const movedToMainStreet = month >= 4 || (saveData.upgrades?.cart || 1) >= 3;
-      return movedToMainStreet ? 500 : 300;
+      return movedToMainStreet ? 300 : 180;
     }
 
-    // 老婆早市采购：6 种核心原料基准价与随机行情事件
-    const RAW_MATERIALS = [
-      { key: 'batter',  name: '面糊', base: 1.5 },
-      { key: 'egg',     name: '鸡蛋', base: 1.5 },
-      { key: 'lettuce', name: '生菜', base: 1.0 },
-      { key: 'ham',     name: '烤肠', base: 2.0 },
-      { key: 'crispy',  name: '薄脆', base: 1.0 },
-      { key: 'bag',     name: '纸袋', base: 0.5 }
-    ];
-
+    // 老婆早市随机行情事件（直接影响 6 种食材当日进货成本单价）
     const MARKET_EVENTS = [
       {
         trend: 'up',
         tag: '📈 涨价预警',
-        text: '“老公，梅雨季叶菜大涨 +35%，生菜和纸袋进价都变贵了，今天咱们怎么定价？”',
-        mods: { lettuce: 1.35, bag: 1.25 },
-        unitMarginDelta: -2,
-        purchaseCost: 34
+        text: '“老公，梅雨季叶菜大涨 +35%，生菜进价变贵了，买满 10 份批发能打 8.5 折，但生菜隔夜会损耗一半哦！”',
+        mods: { lettuce: 1.35, batter: 1.1 }
       },
       {
         trend: 'up',
-        tag: '📈 进货涨价',
-        text: '“肉联厂今早调价，烤肠涨了 +25%，鸡蛋也微涨，这单毛利变薄啦！”',
-        mods: { ham: 1.25, egg: 1.15 },
-        unitMarginDelta: -2,
-        purchaseCost: 36
+        tag: '📈 肉价上调',
+        text: '“肉联厂今早调价，火腿涨了 +25%、鸡蛋微涨 +15%，不过火腿和鸡蛋都能跨天留着！”',
+        mods: { ham: 1.25, egg: 1.15 }
       },
       {
         trend: 'up',
-        tag: '📈 成本小涨',
-        text: '“面粉和食用油批发行情涨了 +20%，面糊和薄脆进价高了一点哦！”',
-        mods: { batter: 1.2, crispy: 1.2 },
-        unitMarginDelta: -1,
-        purchaseCost: 32
+        tag: '📈 面粉小涨',
+        text: '“面粉和食用油行情涨了 +20%，面糊和薄脆进价高了一点，咱们看库存按需进货！”',
+        mods: { batter: 1.2, crispy: 1.2 }
       },
       {
         trend: 'down',
-        tag: '📉 今日大跌价',
-        text: '“好消息！早市鸡蛋大跌价 -30%，我多囤了两盘，今天每份煎饼多赚 ¥2！”',
-        mods: { egg: 0.7, lettuce: 0.9 },
-        unitMarginDelta: 2,
-        purchaseCost: 22
+        tag: '📉 鸡蛋大跌价',
+        text: '“好消息！早市鸡蛋大跌价 -30%，鸡蛋可以隔夜保留，趁便宜满 10 份 8.5 折囤一点最划算！”',
+        mods: { egg: 0.7, lettuce: 0.9 }
       },
       {
         trend: 'down',
-        tag: '📉 批发让利',
-        text: '“新麦面粉到货啦，面糊和薄脆都降价 -20%，今天出摊特别划算！”',
-        mods: { batter: 0.8, crispy: 0.8 },
-        unitMarginDelta: 2,
-        purchaseCost: 23
+        tag: '📉 面粉让利',
+        text: '“新麦上市，面糊和薄脆双双降价 -20%！注意面糊打烊会损耗一半，别一次买太满哦～”',
+        mods: { batter: 0.8, crispy: 0.8 }
       },
       {
         trend: 'flat',
         tag: '☀️ 行情平稳',
-        text: '“今天天气好，早市六样原料价格都稳稳的，安心出摊赚钱吧！”',
-        mods: {},
-        unitMarginDelta: 0,
-        purchaseCost: 26
+        text: '“今天早市六样原料价格都很稳，单次买满 10 份享 8.5 折批发价，看准库存补货吧！”',
+        mods: {}
       }
     ];
 
-    // 月末「家庭小账本」真实分项账单
+    function getTodayUnitCost(ingId) {
+      const ing = INGREDIENT_MAP[ingId];
+      if (!ing) return 1;
+      const mult = state.todayMarketEvent?.mods?.[ingId] || 1;
+      return Math.round(ing.baseCost * mult * 10) / 10;
+    }
+
+    function getBatchCost(ingId, qty) {
+      const unit = getTodayUnitCost(ingId);
+      const discount = qty >= 10 ? 0.85 : 1;
+      return Math.max(1, Math.round(unit * qty * discount));
+    }
+
+    // 月末「家庭小账本」真实分项账单（早市采购已现付，不重复扣款）
     function getMonthlyBill() {
       const items = [];
       const movedToMainStreet = saveData.month >= 4 || (saveData.upgrades?.cart || 1) >= 3;
@@ -2690,47 +2781,30 @@
         icon: '🏠',
         name: movedToMainStreet ? '夜市主街摊位 + 房租' : '固定摊位 / 出租屋房租',
         note: movedToMainStreet
-          ? '第 4 月起/升级摊位搬到夜市主街黄金位，换挡至 ¥500（永久封顶）'
-          : '第 1~3 月合同签死固定 ¥300，房东不坐地起价',
+          ? '第 4 月起/升级摊位搬到夜市主街黄金位，换挡至 ¥300（永久封顶）'
+          : '第 1~3 月合同签死固定 ¥180，房东不坐地起价',
         amount: baseRent
       });
 
-      // 本月早市采购总账（按实际早市行情累计；若本月刚开头尚未出摊则给预估值）
-      const recordedMarket = Math.max(0, Number(saveData.monthMarketCost) || 0);
-      const marketBill = recordedMarket > 0 ? recordedMarket : 26 * DAYS_PER_MONTH;
-      items.push({
-        icon: '🧺',
-        name: '本月早市采购总账',
-        note: recordedMarket > 0 ? '按本月实际菜场行情与采购波动实报实销' : '预计 3 天基础采购（随每日早市行情波动）',
-        amount: marketBill
-      });
-
-      // 食材损耗 / 水电煤杂费（按通关天数与扔掉重做浪费次数浮动）
       const daysCleared = Math.max(1, Number(saveData.monthDaysCleared) || saveData.dayInMonth);
-      const wasteCount = Math.max(0, Number(saveData.monthWasteCount) || 0);
-      const wasteFee = Math.min(80, wasteCount * 8);
-      const utilityAndWaste = 25 + daysCleared * 10 + wasteFee;
+      const utilityFee = 20 + daysCleared * 6;
       items.push({
         icon: '🔥',
-        name: '水电煤与食材损耗',
-        note: wasteCount > 0
-          ? `水电煤 ¥${25 + daysCleared * 10} + 扔掉重做损耗 ¥${wasteFee}（${wasteCount}次）`
-          : `水电煤 ¥${25 + daysCleared * 10} · 零浪费超省钱！`,
-        amount: utilityAndWaste
+        name: '水电煤与炉灶杂费',
+        note: `基础 ¥20 + 营业 ${daysCleared} 天水电煤 ¥${daysCleared * 6}`,
+        amount: utilityFee
       });
 
-      // 家庭日常与小狗狗粮（固定 100）
       items.push({
         icon: '🐶',
         name: '家庭日常与旺财狗粮',
         note: '一家人的买菜零花 + 小狗最爱的肉干粮',
-        amount: 100
+        amount: 60
       });
 
-      // 徒弟工钱（仅招募勤快小徒弟后出现）
       const apprenticeLv = saveData.helpers?.apprentice || 0;
       if (apprenticeLv > 0) {
-        const wage = apprenticeLv * 60;
+        const wage = apprenticeLv * 45;
         items.push({
           icon: '🧑‍🍳',
           name: `小徒弟工钱（Lv.${apprenticeLv}）`,
@@ -2745,11 +2819,22 @@
 
     /**
      * =====================================================================
-     * 本地存档（仅 localStorage，向后兼容旧版存档）
+     * 本地存档（仅 localStorage，含实时食材库存）
      * =====================================================================
      */
-    const STORAGE_KEY = 'crazy_jianbing_stand_save_v2';
-    const LEGACY_KEY = 'crazy_jianbing_stand_save_v1';
+    const STORAGE_KEY = 'crazy_jianbing_stand_save_v3';
+    const LEGACY_KEY = 'crazy_jianbing_stand_save_v2';
+
+    function createDefaultStock() {
+      return {
+        batter: 10,
+        egg: 10,
+        crispy: 6,
+        ham: 6,
+        lettuce: 6,
+        sauce: 8
+      };
+    }
 
     function createDefaultSave() {
       return {
@@ -2761,11 +2846,11 @@
         monthMarketCost: 0,
         monthDaysCleared: 0,
         monthWasteCount: 0,
-        lastMarketDayKey: '',
         rentPending: false,
-        coins: 0,
+        coins: 80, // 初始启动本金，供早市进货周转
         bestScore: 0,
         soundOn: true,
+        stock: createDefaultStock(),
         upgrades: {
           cart: 1,
           griddles: 1,
@@ -2784,8 +2869,13 @@
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
         if (!raw) return createDefaultSave();
         const p = JSON.parse(raw);
-        const def = createDefaultSave();
+        const defStock = createDefaultStock();
         const legacyLv = Math.max(1, Number(p.level) || 1);
+        const stock = {};
+        INGREDIENTS.forEach(ing => {
+          const v = p.stock?.[ing.id];
+          stock[ing.id] = typeof v === 'number' && !isNaN(v) ? Math.max(0, Math.floor(v)) : defStock[ing.id];
+        });
         return {
           seenOpening: Boolean(p.seenOpening),
           month: Math.max(1, Number(p.month) || Math.floor((legacyLv - 1) / DAYS_PER_MONTH) + 1),
@@ -2795,16 +2885,16 @@
           monthMarketCost: Math.max(0, Number(p.monthMarketCost) || 0),
           monthDaysCleared: Math.max(0, Number(p.monthDaysCleared) || 0),
           monthWasteCount: Math.max(0, Number(p.monthWasteCount) || 0),
-          lastMarketDayKey: String(p.lastMarketDayKey || ''),
           rentPending: Boolean(p.rentPending),
-          coins: Math.max(0, Number(p.coins) || 0),
+          coins: Math.max(0, Number(p.coins ?? 80)),
           bestScore: Math.max(0, Number(p.bestScore) || 0),
           soundOn: p.soundOn !== false,
+          stock,
           upgrades: {
             cart: Math.min(3, Math.max(1, Number(p.upgrades?.cart) || 1)),
             griddles: Math.min(2, Math.max(1, Number(p.upgrades?.griddles) || 1)),
             patience: Math.min(5, Math.max(1, Number(p.upgrades?.patience) || 1)),
-            price: Math.min(5, Math.max(1, Number(p.upgrades?.price) || 1))
+            price: Math.min(4, Math.max(1, Number(p.upgrades?.price) || 1))
           },
           helpers: {
             wife: Math.min(3, Math.max(0, Number(p.helpers?.wife) || 0)),
@@ -3004,7 +3094,10 @@
       hearts: 3,
       maxHearts: 3,
       score: 0,
-      earnedCoins: 0,
+      dayRevenue: 0,        // 今日总营业额（不含小费）
+      dayTips: 0,           // 今日顾客小费
+      dayPurchaseSpend: 0,  // 今日早市采购花费
+      earnedCoins: 0,       // 今日入账总现金（营业额 + 小费）
       servedCount: 0,
       combo: 0,
       maxCombo: 0,
@@ -3067,10 +3160,16 @@
     function getPatienceMultiplier() {
       return UPGRADE_CONFIG[2].getValue(saveData.upgrades.patience) * (state.marketStrategy?.patienceMult || 1);
     }
-    function getRawBasePrice() { return UPGRADE_CONFIG[3].getValue(saveData.upgrades.price) + getCartTier().tipBonus; }
+    function getRecipeBonus() { return UPGRADE_CONFIG[3].getValue(saveData.upgrades.price); }
+    // 基础煎饼（面糊¥5 + 鸡蛋¥3 = ¥8）展示参考价
     function getBasePrice() {
-      const m = state.marketStrategy || { priceDelta: 0, marginDelta: 0 };
-      return Math.max(8, getRawBasePrice() + m.priceDelta + m.marginDelta);
+      return 8 + getRecipeBonus() + (state.marketStrategy?.priceDelta || 0);
+    }
+    // 按订单实际配料计算精准售价（基础面糊+鸡蛋 ¥8，薄脆+2/生菜+2/火腿+3/甜面酱+1，满配最高 ¥16 + 少量口碑/涨价调整）
+    function calcOrderPrice(orderItems) {
+      let sum = orderItems.reduce((acc, id) => acc + (INGREDIENT_MAP[id]?.sellPrice || 0), 0);
+      sum = Math.min(16, sum) + getRecipeBonus() + (state.marketStrategy?.priceDelta || 0);
+      return Math.max(6, sum);
     }
 
     function getActiveHelperCount() {
@@ -3341,7 +3440,17 @@
       const menu = MENU_CATALOG.jianbing;
       const totalCount = cfg.minIng + Math.floor(Math.random() * (cfg.maxIng - cfg.minIng + 1));
       const items = [menu.requiredBase];
-      const pool = [...menu.optionalPool];
+
+      // 优先从当前仍有库存的食材中点单，避免刷出必死缺货单
+      const inStockPool = menu.optionalPool.filter(id => (saveData.stock[id] || 0) > 0);
+      const pool = inStockPool.length > 0 ? [...inStockPool] : [...menu.optionalPool];
+
+      // 若鸡蛋有库存，高概率点经典「面糊+鸡蛋」基础款
+      if (pool.includes('egg') && Math.random() < 0.72) {
+        items.push('egg');
+        pool.splice(pool.indexOf('egg'), 1);
+      }
+
       while (items.length < totalCount && pool.length > 0) {
         const idx = Math.floor(Math.random() * pool.length);
         items.push(pool.splice(idx, 1)[0]);
@@ -3352,12 +3461,14 @@
     }
 
     function spawnCustomerInSlot(slotIdx) {
+      // 若面糊彻底售罄，不再来新客
+      if ((saveData.stock.batter || 0) <= 0) return;
+
       const cfg = getLevelConfig(saveData.totalDays);
       const profileIdx = Math.floor(Math.random() * CUSTOMER_PROFILES.length);
       const profile = CUSTOMER_PROFILES[profileIdx];
       const order = generateOrder(saveData.totalDays);
-      const extraBonus = Math.max(0, order.length - 2) * 3;
-      const price = getBasePrice() + extraBonus;
+      const price = calcOrderPrice(order);
 
       const enterDir = slotIdx === 0 ? 'left' : slotIdx === 2 ? 'right' : (Math.random() > 0.5 ? 'left' : 'right');
       const cid = state.nextCustomerId++;
@@ -3436,6 +3547,11 @@
       if (Math.random() > cfg.chances[lv]) return;
 
       const customer = state.customers[urgentIdx];
+      // 伙计帮厨同样遵守真实库存规则：库存齐备才扣料出餐
+      const canMake = customer.order.every(id => (saveData.stock[id] || 0) > 0);
+      if (!canMake) return;
+      customer.order.forEach(id => { saveData.stock[id] = Math.max(0, (saveData.stock[id] || 0) - 1); });
+
       const bubbleEl = els.customerZone.querySelector(`[data-serve-slot="${urgentIdx}"]`);
 
       state.combo += 1;
@@ -3443,10 +3559,13 @@
       state.comboTimer = state.comboDuration;
       state.servedCount += 1;
 
-      const comboMultiplier = 1 + Math.min(state.combo - 1, 5) * 0.2;
-      const rewardCoins = Math.round(customer.price * comboMultiplier);
+      const orderRev = customer.price;
+      const orderTip = getCartTier().tipBonus;
+      const rewardCoins = orderRev + orderTip;
       const rewardScore = rewardCoins * 10;
 
+      state.dayRevenue += orderRev;
+      state.dayTips += orderTip;
       state.earnedCoins += rewardCoins;
       state.score += rewardScore;
       saveData.coins += rewardCoins;
@@ -3455,14 +3574,15 @@
       if (bubbleEl) {
         const pos = getRelativePos(bubbleEl);
         ParticleFX.burst(pos.x, pos.y, ['#7dffaa', '#ffd84d', '#ffffff'], 16, 140);
-        flyCoinsToHud(pos.x, pos.y, 4);
-        spawnFloatingText(pos.x, pos.y - 16, `🤝 ${cfg.name}帮忙完成一份！+¥${rewardCoins}`, 'helper-pop');
+        flyCoinsToHud(pos.x, pos.y, 3);
+        spawnFloatingText(pos.x, pos.y - 16, `🤝 ${cfg.name}帮忙完成！+¥${rewardCoins}`, 'helper-pop');
       }
       SoundFX.helperServe();
 
       dismissCustomer(urgentIdx, 'happy');
       renderHud();
       renderCombo();
+      updateStockBadges();
     }
 
     /**
@@ -3490,16 +3610,34 @@
       els.ingredientsZone.innerHTML = propsHtml + INGREDIENTS.map(ing => {
         const asset = ASSETS.ingredients[ing.id];
         const desktopImg = asset.trayIcon || asset.buttonIcon;
+        const cnt = saveData.stock?.[ing.id] ?? 0;
+        const isOut = cnt <= 0;
+        const pillCls = isOut ? 'empty' : cnt <= 3 ? 'low' : '';
         return `
-          <button class="ing-btn cat-${ing.category}" data-ing="${ing.id}" type="button">
+          <button class="ing-btn cat-${ing.category} ${isOut ? 'sold-out' : ''}" data-ing="${ing.id}" type="button">
             <div class="ing-icon">${renderAssetOrEmoji(desktopImg, ing.emoji, ing.name)}</div>
             <div class="wood-plaque">
               <span class="wood-cat-badge">${ing.catLabel}</span>
               <span class="ing-name">${ing.name}</span>
+              <span class="stock-pill ${pillCls}" data-stock-pill="${ing.id}">${isOut ? '售罄' : `×${cnt}`}</span>
             </div>
           </button>
         `;
       }).join('');
+    }
+
+    function updateStockBadges() {
+      INGREDIENTS.forEach(ing => {
+        const cnt = saveData.stock?.[ing.id] ?? 0;
+        const isOut = cnt <= 0;
+        const btn = els.ingredientsZone.querySelector(`[data-ing="${ing.id}"]`);
+        const pill = els.ingredientsZone.querySelector(`[data-stock-pill="${ing.id}"]`);
+        if (btn) btn.classList.toggle('sold-out', isOut);
+        if (pill) {
+          pill.textContent = isOut ? '售罄' : `×${cnt}`;
+          pill.className = `stock-pill ${isOut ? 'empty' : cnt <= 3 ? 'low' : ''}`;
+        }
+      });
     }
 
     function renderHud() {
@@ -3690,13 +3828,27 @@
       if (!griddle) return;
       const panEl = els.griddlesRow.querySelector(`[data-griddle="${state.selectedGriddle}"] .griddle-pan`);
 
+      // 实时库存严格判定
       if (griddle.items.length === 0) {
+        if ((saveData.stock.batter || 0) <= 0) {
+          SoundFX.wrong();
+          showToast('面糊已售罄，无法继续摊饼！');
+          return;
+        }
+        if (ingId !== 'batter' && (saveData.stock[ingId] || 0) <= 0) {
+          SoundFX.wrong();
+          showToast(`${INGREDIENT_MAP[ingId].name}已售罄，明天早市多备点货！`);
+          return;
+        }
+        saveData.stock.batter -= 1;
         griddle.items.push('batter');
         SoundFX.addIngredient(true);
         if (ingId !== 'batter') {
+          saveData.stock[ingId] -= 1;
           griddle.items.push(ingId);
           setTimeout(() => SoundFX.addIngredient(false), 60);
         }
+        persistSave(saveData);
         if (panEl) {
           const pos = getRelativePos(panEl);
           ParticleFX.steam(pos.x, pos.y);
@@ -3707,13 +3859,21 @@
           SoundFX.wrong();
           return;
         }
+        if ((saveData.stock[ingId] || 0) <= 0) {
+          SoundFX.wrong();
+          showToast(`${INGREDIENT_MAP[ingId].name}已售罄，明天早市多备点货！`);
+          return;
+        }
+        saveData.stock[ingId] -= 1;
         griddle.items.push(ingId);
+        persistSave(saveData);
         SoundFX.addIngredient(false);
         if (panEl) {
           const pos = getRelativePos(panEl);
           ParticleFX.burst(pos.x, pos.y, ['#ffe47a', '#ff9f1c', '#fff'], 6, 65);
         }
       }
+      updateStockBadges();
       renderGriddles();
       renderCustomers();
     }
@@ -3734,7 +3894,7 @@
       saveData.monthWasteCount = (saveData.monthWasteCount || 0) + 1;
       persistSave(saveData);
       SoundFX.trash();
-      showToast('已扔掉重做！（食材损耗 +¥8）');
+      showToast('已扔掉重做！（食材已损耗）');
       renderGriddles();
       renderCustomers();
     }
@@ -3771,11 +3931,16 @@
       state.comboTimer = state.comboDuration;
       state.servedCount += 1;
 
-      const comboMultiplier = 1 + Math.min(state.combo - 1, 5) * 0.2;
-      const speedBonus = (customer.patience / customer.maxPatience) > 0.65 ? 3 : 0;
-      const rewardCoins = Math.round(customer.price * comboMultiplier) + speedBonus;
+      // 克制小费制（取消 2 倍夸张倍率）：快速出餐 +¥1，连击 3+ 额外 +¥1，连击 6+ 封顶 +¥2，加摊车小费
+      const orderRev = customer.price;
+      const speedTip = (customer.patience / customer.maxPatience) > 0.65 ? 1 : 0;
+      const comboTip = state.combo >= 6 ? 2 : state.combo >= 3 ? 1 : 0;
+      const orderTip = speedTip + comboTip + getCartTier().tipBonus;
+      const rewardCoins = orderRev + orderTip;
       const rewardScore = rewardCoins * 10;
 
+      state.dayRevenue += orderRev;
+      state.dayTips += orderTip;
       state.earnedCoins += rewardCoins;
       state.score += rewardScore;
       saveData.coins += rewardCoins;
@@ -3783,9 +3948,9 @@
 
       if (bubbleEl) {
         const pos = getRelativePos(bubbleEl);
-        ParticleFX.burst(pos.x, pos.y, ['#ffd84d', '#ff6b00', '#2ecc71', '#fff5b8'], 18, 150);
-        flyCoinsToHud(pos.x, pos.y, Math.min(6, 3 + Math.floor(state.combo / 2)));
-        const label = state.combo >= 2 ? `💛 +¥${rewardCoins} 连击x${state.combo}!` : `💛 +¥${rewardCoins}`;
+        ParticleFX.burst(pos.x, pos.y, ['#ffd84d', '#ff6b00', '#2ecc71', '#fff5b8'], 16, 140);
+        flyCoinsToHud(pos.x, pos.y, Math.min(4, 2 + orderTip));
+        const label = orderTip > 0 ? `💛 +¥${orderRev} (小费+¥${orderTip})` : `💛 +¥${orderRev}`;
         spawnFloatingText(pos.x, pos.y - 10, label);
       }
 
@@ -3799,6 +3964,15 @@
       renderHud();
       renderCombo();
       renderGriddles();
+
+      // 若面糊已全部售罄且铁板均空，自动提示提前售罄打烊
+      const allGriddlesEmpty = state.griddles.every(g => g.items.length === 0);
+      if ((saveData.stock.batter || 0) <= 0 && allGriddlesEmpty) {
+        showToast('🎉 今日面糊全部售罄，提前收摊大吉！');
+        setTimeout(() => {
+          if (state.phase === 'playing') finishDay(true);
+        }, 750);
+      }
     }
 
     function handleCustomerTimeout(slotIdx) {
@@ -3833,10 +4007,18 @@
     function openMorningMarket() {
       SoundFX.unlock();
       state.phase = 'market';
+      state.dayPurchaseSpend = 0;
 
       // 随机抽取一条早市行情
       const ev = MARKET_EVENTS[Math.floor(Math.random() * MARKET_EVENTS.length)];
       state.todayMarketEvent = ev;
+
+      renderMorningMarket();
+      showScreen('market');
+    }
+
+    function renderMorningMarket() {
+      const ev = state.todayMarketEvent || MARKET_EVENTS[MARKET_EVENTS.length - 1];
 
       document.getElementById('market-ribbon').textContent =
         `🧺 第${saveData.month}月第${saveData.dayInMonth}天 · 老婆早市采购`;
@@ -3848,98 +4030,116 @@
       tagEl.className = `market-news-tag ${ev.trend}`;
       document.getElementById('market-news-text').textContent = ev.text;
 
-      // 渲染 6 种核心原料行情
+      // 渲染 6 种核心食材采购清单（显示成本单价、当前库存、+5份 与 +10份 85折批发）
       const gridEl = document.getElementById('market-grid');
-      gridEl.innerHTML = RAW_MATERIALS.map(item => {
-        const mult = ev.mods[item.key] || 1;
-        const curPrice = (item.base * mult).toFixed(1);
+      gridEl.innerHTML = INGREDIENTS.map(ing => {
+        const mult = ev.mods[ing.id] || 1;
+        const unitCost = getTodayUnitCost(ing.id);
+        const curStock = saveData.stock[ing.id] || 0;
+        const cost5 = getBatchCost(ing.id, 5);
+        const cost10 = getBatchCost(ing.id, 10);
         const cls = mult > 1.01 ? 'up' : mult < 0.99 ? 'down' : 'flat';
         const pct = Math.round((mult - 1) * 100);
-        const badge = cls === 'up' ? `↑ +${pct}%` : cls === 'down' ? `↓ ${pct}%` : '— 平稳';
+        const badge = cls === 'up' ? `↑+${pct}%` : cls === 'down' ? `↓${pct}%` : '平稳';
+        const freshHtml = ing.perishable
+          ? `<span class="fresh-tag">生鲜耗50%</span>`
+          : `<span class="fresh-tag keep">可隔夜</span>`;
         return `
-          <div class="market-cell">
-            <div class="market-cell-name">${item.name}</div>
-            <div class="market-cell-price">¥${curPrice}</div>
-            <div class="market-delta ${cls}">${badge}</div>
+          <div class="market-buy-row">
+            <div class="market-buy-info">
+              <div class="market-buy-top">
+                <span>${ing.name}</span>
+                ${freshHtml}
+                <span class="market-delta ${cls}">${badge}</span>
+              </div>
+              <div class="market-buy-sub">
+                进价 <b>¥${unitCost.toFixed(1)}</b>/份 · 售价 ¥${ing.sellPrice} · 库存 <b>${curStock}</b> 份
+              </div>
+            </div>
+            <div class="market-buy-btns">
+              <button class="mbuy-btn" data-buy-ing="${ing.id}" data-buy-qty="5" ${saveData.coins >= cost5 ? '' : 'disabled'}>+5份<br/>¥${cost5}</button>
+              <button class="mbuy-btn bulk" data-buy-ing="${ing.id}" data-buy-qty="10" ${saveData.coins >= cost10 ? '' : 'disabled'}>+10(85折)<br/>¥${cost10}</button>
+            </div>
           </div>
         `;
       }).join('');
 
-      const rawSell = getRawBasePrice();
-      const baseCost = 6;
-      const realCost = Math.max(3, baseCost - ev.unitMarginDelta);
-      const estProfit = Math.max(4, rawSell - realCost);
+      const estServings = saveData.stock.batter || 0;
+      const lowItems = INGREDIENTS.filter(i => (saveData.stock[i.id] || 0) < 4).map(i => i.name);
+      const lowHint = lowItems.length > 0 ? `（偏少：${lowItems.join('、')}）` : '（备料充足）';
 
       document.getElementById('market-profit-bar').innerHTML =
-        `今日早市批量进货约 <b>¥${ev.purchaseCost}</b>（计入月末小账本）<br/>` +
-        `单份煎饼参考成本 <b>¥${realCost}</b> · 原价 <b>¥${rawSell}</b> · 预计毛利 <b>¥${estProfit}</b>`;
+        `🪙 当前金币 <b>¥${saveData.coins}</b> · 今日已采购 <b>¥${state.dayPurchaseSpend}</b><br/>` +
+        `🥞 预计可摊煎饼 <b>约 ${estServings} 份</b> ${lowHint}`;
+
+      // 防死锁：若金币不足且面糊 < 5，弹出老婆应急垫付 ¥40
+      const advBtn = document.getElementById('btn-wife-advance');
+      advBtn.style.display = (saveData.coins < 15 && estServings < 5) ? 'block' : 'none';
 
       const groupEl = document.getElementById('market-strategy-group');
-      if (ev.trend === 'up') {
+      const noBatter = estServings <= 0;
+      if (noBatter) {
+        groupEl.innerHTML = `
+          <button class="strategy-btn hold" disabled style="opacity:0.55;cursor:not-allowed;" type="button">
+            <b>⚠️ 请先采购「面糊」再开摊</b>
+            <small>没有面糊无法摊煎饼，点上方 +5份 或 +10份 补货</small>
+          </button>
+        `;
+      } else if (ev.trend === 'up') {
         groupEl.innerHTML = `
           <button class="strategy-btn hold" data-strategy="hold" type="button">
             <b>💪 硬扛不涨价（保口碑客流）</b>
-            <small>顾客耐心 +8%，回头客满满 · 单份毛利变动 ${ev.unitMarginDelta} 金币</small>
+            <small>顾客耐心 +8%，基础煎饼维持 ¥${8 + getRecipeBonus()}</small>
           </button>
           <button class="strategy-btn raise" data-strategy="raise" type="button">
-            <b>🏷️ 临时涨价 +1 金币（保利润）</b>
-            <small>单份售价 +¥1 补齐成本 · 顾客耐心 -10%、客流略缓</small>
+            <b>🏷️ 临时涨价 +¥1（保毛利）</b>
+            <small>每份售价 +¥1 · 顾客耐心 -10%、客流略缓</small>
           </button>
         `;
       } else {
-        const desc = ev.trend === 'down'
-          ? `原料大降价！每份煎饼净赚 +¥${ev.unitMarginDelta}，快趁行情好出摊！`
-          : '菜价稳稳当当，按标准售价与口碑开摊营业！';
         groupEl.innerHTML = `
           <button class="strategy-btn hold" data-strategy="normal" type="button">
-            <b>🔥 开心进货，立即开摊！</b>
-            <small>${desc}</small>
+            <b>🔥 备料完成，立即开摊！（预计可做 ${estServings} 份）</b>
+            <small>基础煎饼 ¥${8 + getRecipeBonus()} 起，满配最高 ¥${16 + getRecipeBonus()}</small>
           </button>
         `;
       }
+    }
 
-      showScreen('market');
+    function handleBuyStock(ingId, qty) {
+      const cost = getBatchCost(ingId, qty);
+      if (saveData.coins < cost) {
+        SoundFX.wrong();
+        showToast('金币不足！');
+        return;
+      }
+      saveData.coins -= cost;
+      saveData.stock[ingId] = (saveData.stock[ingId] || 0) + qty;
+      saveData.monthMarketCost = (saveData.monthMarketCost || 0) + cost;
+      state.dayPurchaseSpend += cost;
+      persistSave(saveData);
+
+      SoundFX.click();
+      renderMorningMarket();
+      renderHud();
+      const discText = qty >= 10 ? '（享8.5折）' : '';
+      showToast(`已采购 ${INGREDIENT_MAP[ingId].name} +${qty}份 -¥${cost}${discText}`);
     }
 
     function applyMarketStrategyAndStart(strategy) {
-      const ev = state.todayMarketEvent || MARKET_EVENTS[MARKET_EVENTS.length - 1];
-      const dayKey = `${saveData.month}-${saveData.dayInMonth}`;
-
-      // 同一天仅计入一次早市采购成本（避免失败重玩或加夜班重复记账）
-      if (saveData.lastMarketDayKey !== dayKey) {
-        saveData.monthMarketCost = (saveData.monthMarketCost || 0) + ev.purchaseCost;
-        saveData.lastMarketDayKey = dayKey;
-        persistSave(saveData);
+      if ((saveData.stock.batter || 0) <= 0) {
+        showToast('请先采购面糊再开摊！');
+        return;
       }
-
       if (strategy === 'hold') {
-        state.marketStrategy = {
-          priceDelta: 0,
-          marginDelta: ev.unitMarginDelta,
-          patienceMult: 1.08,
-          spawnMult: 0.96,
-          label: '硬扛不涨价'
-        };
+        state.marketStrategy = { priceDelta: 0, patienceMult: 1.08, spawnMult: 0.96, label: '硬扛不涨价' };
         showToast('老婆点赞：回头客最要紧，耐心 +8%！');
       } else if (strategy === 'raise') {
-        state.marketStrategy = {
-          priceDelta: 1,
-          marginDelta: ev.unitMarginDelta,
-          patienceMult: 0.9,
-          spawnMult: 1.1,
-          label: '临时涨价+¥1'
-        };
-        showToast('已临时涨价 +¥1，保住利润！');
+        state.marketStrategy = { priceDelta: 1, patienceMult: 0.9, spawnMult: 1.1, label: '临时涨价+¥1' };
+        showToast('已临时涨价 +¥1，保住毛利！');
       } else {
-        state.marketStrategy = {
-          priceDelta: 0,
-          marginDelta: ev.unitMarginDelta,
-          patienceMult: 1,
-          spawnMult: 1,
-          label: ev.trend === 'down' ? '低价红利' : ''
-        };
+        state.marketStrategy = { priceDelta: 0, patienceMult: 1, spawnMult: 1, label: '' };
       }
-
       startDayShift();
     }
 
@@ -3949,6 +4149,8 @@
       state.timeLeft = 60;
       state.hearts = state.maxHearts;
       state.score = 0;
+      state.dayRevenue = 0;
+      state.dayTips = 0;
       state.earnedCoins = 0;
       state.servedCount = 0;
       state.combo = 0;
@@ -3966,6 +4168,7 @@
       renderHud();
       renderCombo();
       renderGriddles();
+      updateStockBadges();
       renderCustomers();
       spawnCustomerInSlot(1);
     }
@@ -3973,6 +4176,22 @@
     function finishDay(cleared) {
       state.phase = 'result';
       state.lastDayCleared = cleared;
+
+      // 每日生鲜损耗机制：未用完的「面糊」和「生菜」按 50% 向下取整损耗，其余食材可跨天保留
+      const remBatter = saveData.stock.batter || 0;
+      const remLettuce = saveData.stock.lettuce || 0;
+      const lostBatter = Math.floor(remBatter * 0.5);
+      const lostLettuce = Math.floor(remLettuce * 0.5);
+      saveData.stock.batter = Math.max(0, remBatter - lostBatter);
+      saveData.stock.lettuce = Math.max(0, remLettuce - lostLettuce);
+
+      const freshWasteValue = Math.round(
+        lostBatter * getTodayUnitCost('batter') +
+        lostLettuce * getTodayUnitCost('lettuce')
+      );
+
+      // 当日净利润 = 总营业额 - 当日食材进货成本 - 生鲜损耗价值 + 顾客小费
+      const netProfit = state.dayRevenue - state.dayPurchaseSpend - freshWasteValue + state.dayTips;
 
       let isNewRecord = false;
       if (state.score > saveData.bestScore) {
@@ -3996,28 +4215,73 @@
       persistSave(saveData);
 
       document.getElementById('result-ribbon').textContent = cleared
-        ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官啦！` : `🎉 收摊大吉！`)
+        ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官啦！` : `🎉 第 ${saveData.month} 月第 ${Math.max(1, saveData.dayInMonth - (isMonthEnd ? 0 : 1))} 天收摊！`)
         : `😢 红心耗尽 · 提前收摊`;
       document.getElementById('result-subtitle').textContent = cleared
-        ? (isMonthEnd ? '月底到啦，快和老婆一起核对家庭小账本吧！' : '街坊邻居赞不绝口，攒好家用和房租冲鸭！')
-        : '赚到的金币已全部保留，升级摊车或招募伙计后再来！';
+        ? `共出餐 ${state.servedCount} 份 · 最高连击 x${state.maxCombo}（鸡蛋/火腿/薄脆/甜面酱已跨天留存）`
+        : '赚到的金币与耐储食材已保留，明天早市合理备货再战！';
 
-      document.getElementById('res-score').textContent = state.score;
-      document.getElementById('res-coins').textContent = `+${state.earnedCoins}`;
-      document.getElementById('res-served').textContent = `${state.servedCount} 份`;
-      document.getElementById('res-combo').textContent = `x${state.maxCombo}`;
+      // 透明化每日打烊收支明细单
+      const wasteNote = (lostBatter > 0 || lostLettuce > 0)
+        ? `面糊 -${lostBatter}份 · 生菜 -${lostLettuce}份（未用完生鲜损耗50%）`
+        : '面糊与生菜全卖光，零生鲜浪费！';
+
+      const pnlEl = document.getElementById('res-pnl-list');
+      pnlEl.innerHTML = `
+        <div class="ledger-row">
+          <div>
+            <div class="ledger-item-name">💰 总营业额（卖出 ${state.servedCount} 份）</div>
+            <div class="ledger-item-note">实打实摊饼收入（基础 ¥8 起）</div>
+          </div>
+          <div class="ledger-item-amt" style="color:#1b8a3c;">+¥${state.dayRevenue}</div>
+        </div>
+        <div class="ledger-row">
+          <div>
+            <div class="ledger-item-name">🧺 今日食材进货成本</div>
+            <div class="ledger-item-note">早市现付进货花费</div>
+          </div>
+          <div class="ledger-item-amt">-¥${state.dayPurchaseSpend}</div>
+        </div>
+        <div class="ledger-row">
+          <div>
+            <div class="ledger-item-name">🥬 生鲜损耗价值</div>
+            <div class="ledger-item-note">${wasteNote}</div>
+          </div>
+          <div class="ledger-item-amt">${freshWasteValue > 0 ? `-¥${freshWasteValue}` : '¥0'}</div>
+        </div>
+        <div class="ledger-row">
+          <div>
+            <div class="ledger-item-name">💛 顾客小费</div>
+            <div class="ledger-item-note">出餐快 / 连击 / 摊车外观奖励</div>
+          </div>
+          <div class="ledger-item-amt" style="color:#1b8a3c;">+¥${state.dayTips}</div>
+        </div>
+        <div class="ledger-total-row">
+          <span>📊 当日净利润</span>
+          <span style="color:${netProfit >= 0 ? '#15803d' : '#c62828'};">${netProfit >= 0 ? '+' : ''}¥${netProfit}</span>
+        </div>
+      `;
+
+      // 距离月底账单进度
+      const bill = getMonthlyBill();
+      const pct = Math.min(100, Math.round((saveData.coins / Math.max(1, bill.total)) * 100));
+      document.getElementById('res-bill-label').textContent = saveData.coins >= bill.total
+        ? `✅ 第 ${saveData.month} 月底账单已备齐！`
+        : `🏠 距第 ${saveData.month} 月底账单还差 ¥${bill.total - saveData.coins}`;
+      document.getElementById('res-bill-nums').textContent = `¥${saveData.coins} / ¥${bill.total}`;
+      document.getElementById('res-bill-fill').style.width = `${pct}%`;
+
       document.getElementById('res-record-badge').style.display = isNewRecord ? 'block' : 'none';
 
       const primaryBtn = document.getElementById('btn-result-primary');
       if (isMonthEnd) {
-        const bill = getMonthlyBill();
         primaryBtn.textContent = `📒 打开第 ${saveData.month} 月家庭小账本（¥${bill.total}）`;
         primaryBtn.dataset.action = 'rent';
       } else if (cleared) {
-        primaryBtn.textContent = `🔥 继续第 ${saveData.month} 月第 ${saveData.dayInMonth} 天`;
+        primaryBtn.textContent = `🔥 进入第 ${saveData.month} 月第 ${saveData.dayInMonth} 天早市`;
         primaryBtn.dataset.action = 'play';
       } else {
-        primaryBtn.textContent = '🔄 重新挑战今天';
+        primaryBtn.textContent = '🔄 重新去早市备货开摊';
         primaryBtn.dataset.action = 'play';
       }
 
@@ -4309,6 +4573,21 @@
       document.getElementById('btn-home-shop').addEventListener('click', openShopScreen);
       document.getElementById('btn-home-helpers').addEventListener('click', openHelpersScreen);
       document.getElementById('btn-replay-opening').addEventListener('click', openOpeningStory);
+
+      // 早市采购按钮（+5份 / +10份 85折）与老婆应急垫付
+      document.getElementById('market-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-buy-ing]');
+        if (!btn || btn.disabled) return;
+        handleBuyStock(btn.dataset.buyIng, Number(btn.dataset.buyQty));
+      });
+      document.getElementById('btn-wife-advance').addEventListener('click', () => {
+        saveData.coins += 40;
+        persistSave(saveData);
+        SoundFX.upgrade();
+        renderMorningMarket();
+        renderHud();
+        showToast('💛 老婆塞给你 ¥40 应急本钱：加油干！');
+      });
 
       // 早市采购策略选择
       document.getElementById('market-strategy-group').addEventListener('click', e => {
