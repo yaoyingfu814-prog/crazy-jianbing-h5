@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=20" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=20" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=20" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=21" />
+  <link rel="preload" as="image" href="./assets/loading_title_frame.webp?v=21" />
+  <link rel="preload" as="image" href="./assets/loading_uncle.webp?v=21" />
+  <link rel="preload" as="image" href="./assets/loading_jianbing_icon.webp?v=21" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=21" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1117,7 +1119,7 @@
       max-width: 295px;
       height: 40px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v20');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v21');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1225,7 +1227,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v20');
+      background-image: url('./assets/ui_settle_panel.webp?v=v21');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1244,7 +1246,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v20');
+      background-image: url('./assets/ui_banner_reward.webp?v=v21');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1329,7 +1331,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v20');
+      background-image: url('./assets/ui_progress_track.webp?v=v21');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1436,7 +1438,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v20');
+      background-image: url('./assets/ui_btn_primary.webp?v=v21');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1463,7 +1465,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v20');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v21');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1489,7 +1491,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v20');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v21');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1744,7 +1746,7 @@
     }
     #damage-flash.show { opacity: 1; }
 
-    /* ===== 0. 开场加载页（秒开暖棕国风渐变 + 专属大叔/木招牌/滑动小煎饼进度条） ===== */
+    /* ===== 0. 开场加载页（零重排 GPU 合成动画 + 固定宽高比防跳动 + 60fps 平滑进度条） ===== */
     #screen-loading {
       position: absolute;
       inset: 0;
@@ -1755,7 +1757,8 @@
       align-items: center;
       justify-content: space-between;
       padding: calc(var(--safe-top) + 34px) 18px calc(var(--safe-bottom) + 34px);
-      transition: opacity 0.42s ease, visibility 0.42s ease;
+      will-change: opacity;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
     }
     #screen-loading.fade-out {
       opacity: 0;
@@ -1775,16 +1778,21 @@
       z-index: 2;
       width: 84%;
       max-width: 310px;
+      aspect-ratio: 16 / 9;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .loading-title-frame {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: contain;
       display: block;
+      opacity: 0;
+      transition: opacity 0.28s ease;
       filter: drop-shadow(0 6px 14px rgba(24, 8, 2, 0.48));
     }
+    .loading-title-frame.loaded { opacity: 1; }
     .loading-title-text {
       position: absolute;
       inset: 0;
@@ -1808,18 +1816,23 @@
       z-index: 2;
       width: 72%;
       max-width: 268px;
+      aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
       justify-content: center;
+      will-change: transform;
       animation: uncleFloat 2.4s ease-in-out infinite;
     }
     .loading-uncle-img {
       width: 100%;
-      height: auto;
+      height: 100%;
       display: block;
       object-fit: contain;
+      opacity: 0;
+      transition: opacity 0.32s ease;
       filter: drop-shadow(0 10px 18px rgba(28, 10, 2, 0.5));
     }
+    .loading-uncle-img.loaded { opacity: 1; }
     .loading-progress-area {
       position: relative;
       z-index: 2;
@@ -1842,19 +1855,21 @@
     }
     .loading-bar-fill {
       height: 100%;
-      width: 6%;
+      width: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #f39c12 0%, #ffd24c 65%, #fff099 100%);
-      transition: width 0.22s ease-out;
+      transform-origin: left center;
+      transform: scaleX(0.06);
+      will-change: transform;
     }
     .loading-jianbing-rider {
       position: absolute;
       top: 50%;
-      left: 6%;
+      left: 0;
       width: 44px;
       height: 44px;
-      transform: translate(-50%, -56%);
-      transition: left 0.22s ease-out;
+      transform: translate3d(0, -56%, 0);
+      will-change: transform;
       pointer-events: none;
       filter: drop-shadow(0 3px 5px rgba(24, 8, 2, 0.55));
     }
@@ -1869,10 +1884,11 @@
       color: #fff2c6;
       text-shadow: 0 2px 4px rgba(32, 12, 2, 0.75);
       letter-spacing: 0.5px;
+      font-variant-numeric: tabular-nums;
     }
     @keyframes uncleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -7px, 0); }
     }
 
     /* ===== 全屏层基类 ===== */
@@ -2863,7 +2879,7 @@
       width: 54%;
       max-width: 215px;
       aspect-ratio: 1 / 1;
-      background-image: url('./assets/ui_sticky_note.webp?v=v20');
+      background-image: url('./assets/ui_sticky_note.webp?v=v21');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -3054,7 +3070,7 @@
       <!-- 加夜班凌晨冷蓝夜色遮罩 + 摊位角落夜宵袋图标 -->
       <div id="nightshift-tint" aria-hidden="true"></div>
       <div id="nightshift-bag-prop" aria-hidden="true">
-        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v20" alt="妻子夜宵备料袋" draggable="false" />
+        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v21" alt="妻子夜宵备料袋" draggable="false" />
       </div>
 
       <!-- Day 18 晚高峰温柔浮现的真结局触发按钮 -->
@@ -3219,13 +3235,13 @@
         </div>
         <!-- 后期「人间温暖」熟客祝福便利贴合集（ui_warm_note.webp） -->
         <div class="result-warm-notes-stage" id="result-warm-notes-stage">
-          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v20" alt="熟客祝福便利贴" draggable="false" />
+          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v21" alt="熟客祝福便利贴" draggable="false" />
         </div>
         <div class="storybook-dock">
           <!-- 第 2 层：云纹横幅（ui_banner_reward.webp） -->
           <div class="sb-banner">
             <div class="sb-banner-left">
-              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v20" alt="" draggable="false" />
+              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v21" alt="" draggable="false" />
               <span class="sb-banner-title" id="result-ribbon">收摊大吉！</span>
             </div>
             <span class="sb-net-pill" id="res-net-pill">净利 +¥0</span>
@@ -3236,7 +3252,7 @@
             <div class="sb-pnl-strip" id="res-pnl-list"></div>
             <div class="sb-hidden-med-line" id="res-hidden-med-line">
               <span class="sb-med-left">
-                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v20" alt="" draggable="false" />
+                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v21" alt="" draggable="false" />
                 <span id="res-med-label">药店</span>
               </span>
               <span id="res-med-amt">-¥38</span>
@@ -3343,7 +3359,7 @@
           <!-- 第 3 层：手绘小发明图标 + 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v20" alt="小发明" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v21" alt="小发明" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub" id="gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc" id="gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -3362,7 +3378,7 @@
         <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
         <div class="surgery-form-stage">
           <div class="consent-board">
-            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v20" alt="手术同意书" draggable="false" />
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v21" alt="手术同意书" draggable="false" />
             <div class="consent-title">手术同意书</div>
             <div class="consent-meta">
               <span>家属关系：配偶</span>
@@ -3477,7 +3493,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v20';
+    const ASSET_VER = 'v21';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -4450,7 +4466,16 @@
         }
       }
 
+      let hasDrawn = false;
       function updateAndDraw(dt) {
+        if (particles.length === 0) {
+          if (hasDrawn) {
+            ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+            hasDrawn = false;
+          }
+          return;
+        }
+        hasDrawn = true;
         const w = canvas.clientWidth;
         const h = canvas.clientHeight;
         ctx.clearRect(0, 0, w, h);
@@ -7200,23 +7225,36 @@
       const frameImg = document.getElementById('loading-title-frame');
       const uncleImg = document.getElementById('loading-uncle-img');
       const iconImg = document.getElementById('loading-jianbing-icon');
+      const trackEl = document.querySelector('.loading-bar-track');
       const barFill = document.getElementById('loading-bar-fill');
       const rider = document.getElementById('loading-jianbing-rider');
       const tipText = document.getElementById('loading-tip-text');
 
-      // 立即挂载加载页 4 张专属图（同时底层保留暖棕 CSS 渐变兜底）
+      // 优先挂载加载页自身 4 张图，加载完毕柔和淡入（固定宽高比零跳动）
+      const bindSmoothImg = (imgEl, url) => {
+        if (!imgEl || !url) return;
+        const markLoaded = () => imgEl.classList.add('loaded');
+        imgEl.onload = markLoaded;
+        imgEl.onerror = markLoaded;
+        imgEl.src = resolveAssetUrl(url);
+        if (imgEl.complete) markLoaded();
+      };
       if (ASSETS.loadingBg) bgLayer.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.loadingBg)}')`;
-      if (ASSETS.loadingTitleFrame) frameImg.src = resolveAssetUrl(ASSETS.loadingTitleFrame);
-      if (ASSETS.loadingUncle) uncleImg.src = resolveAssetUrl(ASSETS.loadingUncle);
+      bindSmoothImg(frameImg, ASSETS.loadingTitleFrame);
+      bindSmoothImg(uncleImg, ASSETS.loadingUncle);
       if (ASSETS.loadingJianbingIcon) iconImg.src = resolveAssetUrl(ASSETS.loadingJianbingIcon);
 
-      // 首屏核心必载图片队列
+      // 精简首屏真正必需的 5 张核心图（提速 2~3 倍）
       const coreList = [
         ASSETS.homeBg,
-        ASSETS.bg || ASSETS.background,
         ASSETS.openingComic,
+        ASSETS.bg || ASSETS.background,
         ASSETS.wifeAvatar,
-        ASSETS.dogAvatar,
+        ASSETS.dogAvatar
+      ].filter(Boolean);
+
+      // 其余游玩与剧情资源：等加载页完全淡出后，低优先级分批静默加载（不卡主线程、不抢淡出帧率）
+      const lazyList = [
         ASSETS.batterStates.raw,
         ASSETS.batterStates.golden,
         ASSETS.batterStates.burnt,
@@ -7225,11 +7263,7 @@
         ASSETS.ingredients.crispy.trayIcon,
         ASSETS.ingredients.ham.trayIcon,
         ASSETS.ingredients.lettuce.trayIcon,
-        ASSETS.ingredients.sauce.trayIcon
-      ].filter(Boolean);
-
-      // 次要资源：进入主界面后后台静默懒加载
-      const lazyList = [
+        ASSETS.ingredients.sauce.trayIcon,
         ASSETS.settleDay1,
         ASSETS.settleDay1Wife,
         ASSETS.settleDay5Wife,
@@ -7278,53 +7312,107 @@
       ].filter(Boolean);
 
       let loaded = 0;
+      let coreReady = false;
       let finished = false;
+      let displayPct = 6;
+      let targetPct = 18;
+      let lastShownInt = -1;
       const total = Math.max(1, coreList.length);
 
-      function updateProgress(pct) {
-        const clamped = Math.max(4, Math.min(100, Math.round(pct)));
-        barFill.style.width = `${clamped}%`;
-        rider.style.left = `${clamped}%`;
-        tipText.textContent = clamped >= 100
-          ? '煎饼摊支好啦，马上开张！100%'
-          : `正在支起煎饼摊… ${clamped}%`;
+      function paintProgress(pct) {
+        const clamped = Math.max(4, Math.min(100, pct));
+        const ratio = clamped / 100;
+        barFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        const trackW = trackEl ? trackEl.clientWidth : 260;
+        const riderX = Math.max(14, Math.min(trackW - 14, trackW * ratio));
+        rider.style.transform = `translate3d(${(riderX - 22).toFixed(1)}px, -56%, 0)`;
+
+        const rounded = Math.round(clamped);
+        if (rounded !== lastShownInt) {
+          lastShownInt = rounded;
+          tipText.textContent = rounded >= 100
+            ? '煎饼摊支好啦，马上开张！100%'
+            : `正在支起煎饼摊… ${rounded}%`;
+        }
+      }
+
+      // 分批后台静默懒加载（每批 2 张，间隔 160ms，绝不阻塞淡出与主界面渲染）
+      function startThrottledLazyLoad() {
+        let cursor = 0;
+        const nextBatch = () => {
+          if (cursor >= lazyList.length) return;
+          const batch = lazyList.slice(cursor, cursor + 2);
+          cursor += 2;
+          batch.forEach(u => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = resolveAssetUrl(u);
+          });
+          if (cursor < lazyList.length) setTimeout(nextBatch, 160);
+        };
+        nextBatch();
       }
 
       function finishLoading() {
         if (finished) return;
         finished = true;
         clearTimeout(timeoutId);
-        updateProgress(100);
+        paintProgress(100);
         onReady();
-        setTimeout(() => {
-          loadingScreen.classList.add('fade-out');
-          setTimeout(() => { loadingScreen.style.display = 'none'; }, 440);
-        }, 180);
-
-        // 后台静默懒加载次要图片
-        setTimeout(() => {
-          lazyList.forEach(u => {
-            const img = new Image();
-            img.src = resolveAssetUrl(u);
-          });
-        }, 350);
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            loadingScreen.classList.add('fade-out');
+            setTimeout(() => {
+              loadingScreen.style.display = 'none';
+              startThrottledLazyLoad();
+            }, 480);
+          }, 140);
+        });
       }
 
-      // 6 秒兜底超时，避免极端弱网永久卡在加载页
-      const timeoutId = setTimeout(finishLoading, 6000);
+      // 60fps 丝滑插值进度循环（消除离散跳格）
+      function tickProgress() {
+        if (finished) return;
+        if (!coreReady && targetPct < 92) {
+          targetPct = Math.min(92, targetPct + 0.35);
+        }
+        const diff = targetPct - displayPct;
+        displayPct += diff * (coreReady ? 0.22 : 0.12);
+        if (coreReady && displayPct >= 99.2) {
+          finishLoading();
+          return;
+        }
+        paintProgress(displayPct);
+        requestAnimationFrame(tickProgress);
+      }
 
-      updateProgress(6);
-      coreList.forEach(url => {
-        const img = new Image();
-        const onOne = () => {
-          loaded += 1;
-          updateProgress((loaded / total) * 100);
-          if (loaded >= total) finishLoading();
-        };
-        img.onload = onOne;
-        img.onerror = onOne;
-        img.src = resolveAssetUrl(url);
-      });
+      // 5.5 秒兜底超时，避免极端弱网永久卡在加载页
+      const timeoutId = setTimeout(() => {
+        coreReady = true;
+        targetPct = 100;
+      }, 5500);
+
+      paintProgress(displayPct);
+      requestAnimationFrame(tickProgress);
+
+      // 延迟 90ms 再拉取 coreList，确保加载页自身 4 张图先独占首帧带宽秒出
+      setTimeout(() => {
+        coreList.forEach(url => {
+          const img = new Image();
+          img.decoding = 'async';
+          const onOne = () => {
+            loaded += 1;
+            targetPct = Math.max(targetPct, 20 + (loaded / total) * 80);
+            if (loaded >= total) {
+              coreReady = true;
+              targetPct = 100;
+            }
+          };
+          img.onload = onOne;
+          img.onerror = onOne;
+          img.src = resolveAssetUrl(url);
+        });
+      }, 90);
     }
 
     /**
