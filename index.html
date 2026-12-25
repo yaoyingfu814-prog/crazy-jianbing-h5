@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=9" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=9" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=9" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=10" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=10" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=10" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1105,7 +1105,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v9');
+      background-image: url('./assets/ui_settle_panel.webp?v=v10');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1124,7 +1124,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v9');
+      background-image: url('./assets/ui_banner_reward.webp?v=v10');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1209,7 +1209,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v9');
+      background-image: url('./assets/ui_progress_track.webp?v=v10');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1264,7 +1264,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v9');
+      background-image: url('./assets/ui_btn_primary.webp?v=v10');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1291,7 +1291,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v9');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v10');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1317,7 +1317,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v9');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v10');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1366,6 +1366,132 @@
       line-height: 1.38;
       text-align: center;
       padding: 0 4px;
+    }
+
+    /* Day 14 画面中上方：《手术同意书》手绘夹板表单（ui_consent_form.webp） */
+    .surgery-form-stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--safe-top) + 10px) 16px 6px;
+      min-height: 0;
+    }
+    .consent-board {
+      position: relative;
+      height: min(58dvh, 415px);
+      max-width: 84%;
+      aspect-ratio: 619 / 861;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
+    }
+    .consent-board-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    .consent-title {
+      position: absolute;
+      top: 19.8%;
+      left: 13%;
+      right: 22%;
+      text-align: center;
+      font-family: "KaiTi", "STKaiti", "FangSong", "Songti SC", Georgia, serif;
+      font-size: clamp(16px, 4.4vw, 20px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #4a2c16;
+      pointer-events: none;
+    }
+    .consent-meta {
+      position: absolute;
+      top: 28.8%;
+      left: 15%;
+      right: 23%;
+      font-size: clamp(8.5px, 2.2vw, 10px);
+      font-weight: 700;
+      color: #6b482c;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .consent-body {
+      position: absolute;
+      top: 37%;
+      left: 15%;
+      right: 23%;
+      font-family: "KaiTi", "STKaiti", "PingFang SC", serif;
+      font-size: clamp(10.5px, 2.8vw, 12.5px);
+      font-weight: 700;
+      line-height: 1.72;
+      color: #462a16;
+      text-align: left;
+      pointer-events: none;
+    }
+    .consent-body .consent-clause {
+      font-size: clamp(9px, 2.3vw, 10.5px);
+      color: #6e4f36;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+    /* 右下角空白签字横线上的同步笔迹动画 */
+    .consent-sig-wrap {
+      position: absolute;
+      left: 41%;
+      top: 81.5%;
+      width: 31%;
+      height: 9.5%;
+      pointer-events: none;
+    }
+    .consent-sig-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .consent-sig-path {
+      fill: none;
+      stroke: #1b365d;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+    }
+    /* 圆圈红章轻落效果 */
+    .consent-stamp {
+      position: absolute;
+      left: 53.5%;
+      top: 71.5%;
+      width: 17%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 2px solid rgba(185, 36, 30, 0.85);
+      color: rgba(185, 36, 30, 0.88);
+      font-family: "KaiTi", "STKaiti", serif;
+      font-size: clamp(8px, 2.1vw, 10px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.1;
+      transform: rotate(-14deg) scale(1.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.2, 1.35, 0.4, 1), opacity 0.3s ease;
+    }
+    .consent-stamp.stamped {
+      transform: rotate(-14deg) scale(1);
+      opacity: 0.9;
+    }
+    .surgery-started-banner {
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+    .surgery-started-banner.show {
+      opacity: 1;
     }
 
     /* 装备掉落页第 3 层：手绘 icon_buzzer_v1.webp 图标 + 说明 */
@@ -2891,7 +3017,7 @@
           <!-- 第 3 层：手绘蜂鸣器图标（icon_buzzer_v1.webp）+ 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v9" alt="铁板火候提醒器 v1.0" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v10" alt="铁板火候提醒器 v1.0" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -2905,17 +3031,40 @@
         </div>
       </div>
 
-      <!-- ===== 9. Day 14 强制特殊关卡：「手术签字日」（全屏医院走廊 + 贴底 32vh 签字确认栏，无任何 KPI） ===== -->
+      <!-- ===== 9. Day 14 强制特殊关卡：「手术签字日」（全屏医院走廊 + 中上方夹板表单 + 贴底 32vh 签字确认栏，无任何 KPI） ===== -->
       <div class="overlay-screen" id="screen-surgery" style="z-index:76;">
+        <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
+        <div class="surgery-form-stage">
+          <div class="consent-board">
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v10" alt="手术同意书" draggable="false" />
+            <div class="consent-title">手术同意书</div>
+            <div class="consent-meta">
+              <span>家属关系：配偶</span>
+              <span>第 14 天 · 急诊</span>
+            </div>
+            <div class="consent-body">
+              <div class="consent-clause">本人已充分了解手术风险与治疗方案，自愿签字同意实施手术。</div>
+              <div id="consent-monologue">“写了一辈子代码，以为拼命赚点钱就能扛住一切……签下名字的这一刻，我才知道差点弄丢了谁。”</div>
+            </div>
+            <div class="consent-stamp" id="consent-stamp">同意<br/>手术</div>
+            <div class="consent-sig-wrap">
+              <svg class="consent-sig-svg" viewBox="0 0 180 46" aria-hidden="true">
+                <path class="consent-sig-path" id="consent-sig-path"
+                  d="M10,30 C20,10 30,36 42,22 C52,10 56,34 68,26 C80,18 90,12 96,28 C104,36 116,14 128,24 C140,34 152,18 170,22" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <!-- 底部 32vh 区域：安静的签字交互栏 -->
         <div class="storybook-dock">
           <div class="sb-banner centered">
             <span class="sb-banner-title" id="surgery-banner-title">📋 《手术同意书》· 家属签字</span>
           </div>
           <div class="sb-mid-block">
-            <div class="sb-quote" id="surgery-monologue">
-              “写了一辈子代码，以为拼命赚点钱就能扛住一切……签下名字的这一刻，我才知道差点弄丢了谁。”
-            </div>
             <div class="sb-surgery-note" id="surgery-branch-note"></div>
+            <div class="sb-quote surgery-started-banner" id="surgery-started-tip" style="display:none;">
+              🔴 手术已开始 — 走廊灯静静亮着，已进入阶段三预备状态
+            </div>
           </div>
           <div class="sb-actions">
             <button class="sb-img-btn sb-hold-btn" id="btn-surgery-hold" type="button">
@@ -2939,7 +3088,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v9';
+    const ASSET_VER = 'v10';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -2961,14 +3110,15 @@
       settleInventor: './assets/bg_settle_inventor.webp',
       settleAbsent: './assets/bg_settle_absent.webp',
       settleSurgery: './assets/bg_settle_surgery.webp',
-      // 结算与装备掉落 6 张 UI 美术组件
+      // 结算、装备掉落与手术同意书 UI 美术组件
       ui: {
         settlePanel: './assets/ui_settle_panel.webp',
         btnPrimary: './assets/ui_btn_primary.webp',
         btnSecondary: './assets/ui_btn_secondary.webp',
         bannerReward: './assets/ui_banner_reward.webp',
         progressTrack: './assets/ui_progress_track.webp',
-        buzzerIcon: './assets/icon_buzzer_v1.webp'
+        buzzerIcon: './assets/icon_buzzer_v1.webp',
+        consentForm: './assets/ui_consent_form.webp'
       },
       // 剧情/主页/伙计角色头像
       wifeAvatar: './assets/wife_avatar.webp',
@@ -5037,13 +5187,25 @@
       if (ASSETS.settleSurgery) {
         els.screens.surgery.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.settleSurgery)}')`;
       }
+      const boardImg = document.getElementById('consent-board-img');
+      if (boardImg && ASSETS.ui?.consentForm) {
+        boardImg.src = resolveAssetUrl(ASSETS.ui.consentForm);
+      }
       const earlyFound = (saveData.careCount || 0) >= 2;
       document.getElementById('surgery-banner-title').textContent = '📋 《手术同意书》· 家属签字';
-      document.getElementById('surgery-monologue').textContent =
-        '“写了一辈子代码，以为拼命赚点钱就能扛住一切……签下名字的这一刻，我才知道差点弄丢了谁。”';
       document.getElementById('surgery-branch-note').textContent = earlyFound
         ? '医生轻声道：“还好前几天你早早带她做了检查，发现得及时，手术与恢复压力都轻很多。”'
         : '医生神色凝重：“拖得有点久，必须立刻手术，后续住院和护理开销会比较重。”';
+
+      const sigPath = document.getElementById('consent-sig-path');
+      if (sigPath) sigPath.style.strokeDashoffset = '260';
+      const stampEl = document.getElementById('consent-stamp');
+      if (stampEl) stampEl.classList.remove('stamped');
+      const startedTip = document.getElementById('surgery-started-tip');
+      if (startedTip) {
+        startedTip.style.display = 'none';
+        startedTip.classList.remove('show');
+      }
 
       const holdBtn = document.getElementById('btn-surgery-hold');
       const doneBtn = document.getElementById('btn-surgery-done');
@@ -5065,6 +5227,8 @@
       if (state.phase === 'surgery' && !saveData.surgerySigned) {
         document.getElementById('surgery-hold-fill').style.width = '0%';
         document.getElementById('surgery-hold-label').textContent = '✍️ 长按签字确认手术（1.5秒）';
+        const sigPath = document.getElementById('consent-sig-path');
+        if (sigPath) sigPath.style.strokeDashoffset = '260';
       }
     }
 
@@ -5083,12 +5247,20 @@
       persistSave(saveData);
 
       SoundFX.upgrade();
+      const sigPath = document.getElementById('consent-sig-path');
+      if (sigPath) sigPath.style.strokeDashoffset = '0';
+      const stampEl = document.getElementById('consent-stamp');
+      if (stampEl) stampEl.classList.add('stamped');
+
       document.getElementById('surgery-banner-title').textContent = '🔴 手术已开始 · 走廊守候';
-      document.getElementById('surgery-monologue').textContent =
-        '手术室红灯亮起。笔尖落下的那一刻，大叔暗暗发誓：一定要把她平平安安接回家。';
       document.getElementById('surgery-branch-note').textContent = earlyFound
-        ? '✅ 已触发「提前检查」分支：医疗压力大幅减轻（阶段三预备就绪）'
-        : '⚠️ 病情拖重：后续需筹措高额住院开销（阶段三预备就绪）';
+        ? '✅ 已触发「提前检查」分支：医疗压力大幅减轻'
+        : '⚠️ 病情拖重：后续需筹措高额住院开销';
+      const startedTip = document.getElementById('surgery-started-tip');
+      if (startedTip) {
+        startedTip.style.display = 'block';
+        requestAnimationFrame(() => startedTip.classList.add('show'));
+      }
       document.getElementById('btn-surgery-hold').style.display = 'none';
       document.getElementById('btn-surgery-done').style.display = 'flex';
       showToast('🩺 手术已开始，已进入阶段三预备状态');
@@ -5551,11 +5723,14 @@
         surgeryHoldStart = performance.now();
         const fillEl = document.getElementById('surgery-hold-fill');
         const labelEl = document.getElementById('surgery-hold-label');
+        const sigPath = document.getElementById('consent-sig-path');
         const step = now => {
           const elapsed = now - surgeryHoldStart;
-          const pct = Math.min(100, Math.round((elapsed / SURGERY_HOLD_MS) * 100));
+          const ratio = Math.min(1, elapsed / SURGERY_HOLD_MS);
+          const pct = Math.round(ratio * 100);
           fillEl.style.width = `${pct}%`;
           labelEl.textContent = `✍️ 正在签字确认… ${pct}%`;
+          if (sigPath) sigPath.style.strokeDashoffset = String(Math.round(260 * (1 - ratio)));
           if (elapsed >= SURGERY_HOLD_MS) {
             completeSurgerySign();
             return;
@@ -5658,6 +5833,7 @@
         ASSETS.ui.bannerReward,
         ASSETS.ui.progressTrack,
         ASSETS.ui.buzzerIcon,
+        ASSETS.ui.consentForm,
         ...ASSETS.customers,
         ASSETS.helperAvatar,
         ASSETS.props.scallions,
