@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=11" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=11" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=11" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=12" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=12" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=12" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1117,7 +1117,7 @@
       max-width: 295px;
       height: 40px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v11');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v12');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1177,7 +1177,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v11');
+      background-image: url('./assets/ui_settle_panel.webp?v=v12');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1196,7 +1196,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v11');
+      background-image: url('./assets/ui_banner_reward.webp?v=v12');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1281,7 +1281,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v11');
+      background-image: url('./assets/ui_progress_track.webp?v=v12');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1336,7 +1336,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v11');
+      background-image: url('./assets/ui_btn_primary.webp?v=v12');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1363,7 +1363,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v11');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v12');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1389,7 +1389,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v11');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v12');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -3096,7 +3096,7 @@
           <!-- 第 3 层：手绘蜂鸣器图标（icon_buzzer_v1.webp）+ 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v11" alt="铁板火候提醒器 v1.0" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v12" alt="铁板火候提醒器 v1.0" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -3115,7 +3115,7 @@
         <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
         <div class="surgery-form-stage">
           <div class="consent-board">
-            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v11" alt="手术同意书" draggable="false" />
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v12" alt="手术同意书" draggable="false" />
             <div class="consent-title">手术同意书</div>
             <div class="consent-meta">
               <span>家属关系：配偶</span>
@@ -3186,7 +3186,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v11';
+    const ASSET_VER = 'v12';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -4234,7 +4234,8 @@
       const spawnMult = state.marketStrategy?.spawnMult || 1;
       const isHospitalFatigue = dayNum >= 15 && dayNum <= 17;
       const isDay18Rush = dayNum >= 18;
-      const basePatience = Math.max(12.5, 21 - (dayNum - 1) * 1.1) * (isHospitalFatigue ? 0.9 : 1);
+      const isOvertime = Boolean(saveData.rentPending);
+      const basePatience = (Math.max(12.5, 21 - (dayNum - 1) * 1.1) + (isOvertime ? 3 : 0)) * (isHospitalFatigue ? 0.9 : 1);
       const spawnMin = isDay18Rush ? 1.25 : Math.max(1.8, (3.5 - (dayNum - 1) * 0.2) * spawnMult);
       const spawnMax = isDay18Rush ? 1.85 : Math.max(2.7, (5.0 - (dayNum - 1) * 0.24) * spawnMult);
       return { minIng, maxIng, basePatience: basePatience * getPatienceMultiplier(), spawnMin, spawnMax };
@@ -4852,7 +4853,8 @@
       const orderRev = customer.price;
       const speedTip = (customer.patience / customer.maxPatience) > 0.65 ? 1 : 0;
       const comboTip = state.combo >= 6 ? 2 : state.combo >= 3 ? 1 : 0;
-      const orderTip = speedTip + comboTip + getCartTier().tipBonus;
+      const overtimeTip = saveData.rentPending ? 1 : 0;
+      const orderTip = speedTip + comboTip + getCartTier().tipBonus + overtimeTip;
       const rewardCoins = orderRev + orderTip;
       const rewardScore = rewardCoins * 10;
 
@@ -4936,6 +4938,11 @@
       // Day 14 强制触发特殊关卡：「手术签字日」（跳过常规早市与摆摊流程）
       if (saveData.totalDays === 14 && !saveData.surgerySigned) {
         openSurgeryDayScreen();
+        return;
+      }
+      // 月底加夜班托底局：直接跳过早市采购，由妻子免费备好夜宵料
+      if (saveData.rentPending) {
+        startOvertimeShift();
         return;
       }
       state.phase = 'market';
@@ -5075,6 +5082,22 @@
       startDayShift();
     }
 
+    // 妻子托底夜宵加夜班：免早市采购、免费补齐夜宵应急库存、锁定水电账单、免隔夜损耗、耐心+3s、金黄出餐额外+¥1深夜小费
+    function startOvertimeShift() {
+      SoundFX.unlock();
+      state.dayPurchaseSpend = 0;
+      state.marketStrategy = { priceDelta: 0, patienceMult: 1, spawnMult: 0.94, label: '夜宵托底档' };
+
+      const emergencyStock = { batter: 12, egg: 12, crispy: 8, ham: 8, lettuce: 8, sauce: 8 };
+      INGREDIENTS.forEach(ing => {
+        saveData.stock[ing.id] = Math.max(saveData.stock[ing.id] || 0, emergencyStock[ing.id]);
+      });
+      persistSave(saveData);
+
+      startDayShift();
+      showToast('💛 妻子递来备好的夜宵袋，一分钱没让你多花。');
+    }
+
     function startDayShift() {
       SoundFX.unlock();
       state.phase = 'playing';
@@ -5194,15 +5217,16 @@
       const effectiveCleared = (isDay1FirstRun || isHospitalArc || isDay18Arc) ? true : cleared;
       state.lastDayCleared = effectiveCleared;
 
-      // 每日生鲜损耗机制：未用完的「面糊」和「生菜」按 50% 向下取整损耗，其余食材可跨天保留
+      // 每日生鲜损耗机制：常规营业日剩余「面糊/生菜」按 50% 损耗；加夜班（rentPending）免隔夜损耗
+      const isOvertime = Boolean(saveData.rentPending);
       const remBatter = saveData.stock.batter || 0;
       const remLettuce = saveData.stock.lettuce || 0;
-      const lostBatter = Math.floor(remBatter * 0.5);
-      const lostLettuce = Math.floor(remLettuce * 0.5);
+      const lostBatter = isOvertime ? 0 : Math.floor(remBatter * 0.5);
+      const lostLettuce = isOvertime ? 0 : Math.floor(remLettuce * 0.5);
       saveData.stock.batter = Math.max(0, remBatter - lostBatter);
       saveData.stock.lettuce = Math.max(0, remLettuce - lostLettuce);
 
-      const freshWasteValue = Math.round(
+      const freshWasteValue = isOvertime ? 0 : Math.round(
         lostBatter * getTodayUnitCost('batter') +
         lostLettuce * getTodayUnitCost('lettuce')
       );
@@ -5235,7 +5259,10 @@
 
       if (effectiveCleared) {
         SoundFX.levelClear();
-        saveData.monthDaysCleared = (saveData.monthDaysCleared || 0) + 1;
+        // 加夜班打烊时锁定水电账单，不累加 monthDaysCleared
+        if (!isOvertime) {
+          saveData.monthDaysCleared = (saveData.monthDaysCleared || 0) + 1;
+        }
         if (!isMonthEnd && !isDay18Arc) {
           saveData.dayInMonth = (saveData.dayInMonth % DAYS_PER_MONTH) + 1;
           if (saveData.dayInMonth === 1) saveData.month += 1;
@@ -5540,11 +5567,17 @@
         SoundFX.upgrade();
         dogBox.style.display = 'flex';
         const nextMonthNotice = saveData.month === 4 && (saveData.upgrades?.cart || 1) < 3
-          ? '（第 4 月起咱们搬到夜市主街黄金位，摊位房租换挡至 ¥500 封顶！）'
+          ? '（第 4 月起咱们搬到夜市主街黄金位，摊位房租换挡至 ¥300 封顶！）'
           : '';
         document.getElementById('rent-ribbon').textContent = `🎉 第 ${finishedMonth} 月账本结清！`;
-        document.getElementById('rent-message').textContent =
-          `“房租、早市菜钱、水电家用和旺财的狗粮全都结清啦！老婆笑着端出热腾腾的夜宵，旺财开心得尾巴摇成了小风扇～ 剩余 ¥${saveData.coins}${nextMonthNotice}”`;
+        if (finishedMonth === 1) {
+          document.getElementById('rent-message').textContent =
+            `“第一个月的房租交齐啦！有她在，再难的日子好像也没那么怕了。”（剩余 ¥${saveData.coins}）`;
+          showToast('💛 第一个月的房租交齐啦！有她在，再难的日子好像也没那么怕了。');
+        } else {
+          document.getElementById('rent-message').textContent =
+            `“房租、早市菜钱、水电家用和旺财的狗粮全都结清啦！老婆笑着端出热腾腾的夜宵，旺财开心得尾巴摇成了小风扇～ 剩余 ¥${saveData.coins}${nextMonthNotice}”`;
+        }
         document.getElementById('rent-have-val').textContent = `余 ¥${saveData.coins}`;
         btnPrimary.textContent = `🔥 开启第 ${saveData.month} 月`;
         btnPrimary.dataset.action = 'home';
@@ -5554,10 +5587,10 @@
         persistSave(saveData);
 
         dogBox.style.display = 'none';
-        document.getElementById('rent-ribbon').textContent = '💛 老婆的温柔鼓励';
+        document.getElementById('rent-ribbon').textContent = '💛 她早就预料到了';
         document.getElementById('rent-message').textContent =
-          `“小账本还差 ¥${diff} 就凑齐啦，要不要今晚加个夜班补齐？所有金币和摊车升级都好好留着呢，有我和旺财陪你一起！”`;
-        btnPrimary.textContent = '🌙 加夜班补齐（重玩当天）';
+          `“早料到前三天肯定凑不够啦，刚出摊谁不是这样？别皱着眉头了，我白天帮你多备了一点夜宵的料，今晚加个小夜班，准能补齐。”（还差 ¥${diff}）`;
+        btnPrimary.textContent = '🌙 和她一起加夜班（妻子已备料）';
         btnPrimary.dataset.action = 'overtime';
       }
 
@@ -6000,7 +6033,7 @@
       // 房租结算弹窗
       document.getElementById('btn-rent-primary').addEventListener('click', e => {
         const action = e.currentTarget.dataset.action;
-        if (action === 'overtime') openMorningMarket();
+        if (action === 'overtime') startOvertimeShift();
         else openHomeScreen();
       });
       document.getElementById('btn-rent-home').addEventListener('click', openHomeScreen);
