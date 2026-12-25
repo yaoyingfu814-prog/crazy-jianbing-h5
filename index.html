@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=14" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=14" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=14" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=15" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=15" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=15" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1117,7 +1117,7 @@
       max-width: 295px;
       height: 40px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v14');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v15');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1177,7 +1177,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v14');
+      background-image: url('./assets/ui_settle_panel.webp?v=v15');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1196,7 +1196,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v14');
+      background-image: url('./assets/ui_banner_reward.webp?v=v15');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1281,7 +1281,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v14');
+      background-image: url('./assets/ui_progress_track.webp?v=v15');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1388,7 +1388,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v14');
+      background-image: url('./assets/ui_btn_primary.webp?v=v15');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1415,7 +1415,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v14');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v15');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1441,7 +1441,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v14');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v15');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -2815,7 +2815,7 @@
       width: 54%;
       max-width: 215px;
       aspect-ratio: 1 / 1;
-      background-image: url('./assets/ui_sticky_note.webp?v=v14');
+      background-image: url('./assets/ui_sticky_note.webp?v=v15');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -2834,6 +2834,31 @@
       color: #4a2d18;
       text-align: left;
     }
+
+    /* 全局右上角极简静音/开启喇叭按钮（覆盖主页/结算/手术/结局等全屏页，游玩时由 HUD 接管避免重叠） */
+    #btn-global-sound {
+      position: absolute;
+      top: calc(var(--safe-top) + 10px);
+      right: 12px;
+      z-index: 95;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(28, 14, 8, 0.56);
+      border: 1.5px solid rgba(255, 218, 128, 0.55);
+      color: #fff3cc;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+    #btn-global-sound:active { transform: scale(0.92); }
+    #btn-global-sound.hidden { display: none; }
 
     /* 飞行金币与飘字 */
     .fly-coin {
@@ -2943,6 +2968,7 @@
       <div id="damage-flash"></div>
       <div id="toast-msg"></div>
       <div id="uncle-monologue-bar"></div>
+      <button id="btn-global-sound" title="开关声音" aria-label="开关声音">🔊</button>
 
       <!-- ===== 游玩界面：顶部 HUD ===== -->
       <header class="hud-top">
@@ -2980,7 +3006,7 @@
       <!-- 加夜班凌晨冷蓝夜色遮罩 + 摊位角落夜宵袋图标 -->
       <div id="nightshift-tint" aria-hidden="true"></div>
       <div id="nightshift-bag-prop" aria-hidden="true">
-        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v14" alt="妻子夜宵备料袋" draggable="false" />
+        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v15" alt="妻子夜宵备料袋" draggable="false" />
       </div>
 
       <!-- Day 18 晚高峰温柔浮现的真结局触发按钮 -->
@@ -3145,13 +3171,13 @@
         </div>
         <!-- 后期「人间温暖」熟客祝福便利贴合集（ui_warm_note.webp） -->
         <div class="result-warm-notes-stage" id="result-warm-notes-stage">
-          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v14" alt="熟客祝福便利贴" draggable="false" />
+          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v15" alt="熟客祝福便利贴" draggable="false" />
         </div>
         <div class="storybook-dock">
           <!-- 第 2 层：云纹横幅（ui_banner_reward.webp） -->
           <div class="sb-banner">
             <div class="sb-banner-left">
-              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v14" alt="" draggable="false" />
+              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v15" alt="" draggable="false" />
               <span class="sb-banner-title" id="result-ribbon">收摊大吉！</span>
             </div>
             <span class="sb-net-pill" id="res-net-pill">净利 +¥0</span>
@@ -3162,7 +3188,7 @@
             <div class="sb-pnl-strip" id="res-pnl-list"></div>
             <div class="sb-hidden-med-line" id="res-hidden-med-line">
               <span class="sb-med-left">
-                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v14" alt="" draggable="false" />
+                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v15" alt="" draggable="false" />
                 <span id="res-med-label">药店</span>
               </span>
               <span id="res-med-amt">-¥38</span>
@@ -3269,7 +3295,7 @@
           <!-- 第 3 层：手绘蜂鸣器图标（icon_buzzer_v1.webp）+ 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v14" alt="铁板火候提醒器 v1.0" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v15" alt="铁板火候提醒器 v1.0" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -3288,7 +3314,7 @@
         <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
         <div class="surgery-form-stage">
           <div class="consent-board">
-            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v14" alt="手术同意书" draggable="false" />
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v15" alt="手术同意书" draggable="false" />
             <div class="consent-title">手术同意书</div>
             <div class="consent-meta">
               <span>家属关系：配偶</span>
@@ -3359,7 +3385,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v14';
+    const ASSET_VER = 'v15';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -3857,24 +3883,91 @@
 
     /**
      * =====================================================================
-     * Web Audio API 合成音效引擎
+     * 音频全局可调参数（直接改这里即可微调音量、速度 BPM 与淡入淡出时长）
+     * =====================================================================
+     */
+    const AUDIO_CONFIG = {
+      masterVolume: 0.9,   // 总音量（0.0 ~ 1.0）
+      bgmVolume: 0.22,     // 背景音乐默认偏轻音量（建议 0.14 ~ 0.35）
+      sfxVolume: 0.65,     // 音效音量（建议 0.40 ~ 0.85）
+      fadeSeconds: 1.5,    // 不同阶段切换 BGM 的淡入淡出时长（秒）
+      tracks: {
+        daily:   { bpm: 88, gain: 1.0 },  // 前期日常（Day 1~6 & 正常摆摊：85~92 BPM，C大调电钢分解和弦+轻八音盒）
+        quiet:   { bpm: 60, gain: 0.95 }, // 中期暗流与手术签字（Day 7~14：58~64 BPM，A小调单音钢琴+柔弦留白）
+        healing: { bpm: 70, gain: 1.0 }   // 后期人间温暖与真结局（Day 15+ & 病房收尾：68~72 BPM，温暖八音盒+长音垫底）
+      }
+    };
+
+    /**
+     * =====================================================================
+     * Web Audio API 原创合成音效 + 三段循环 BGM 引擎（零外部音频文件，无版权风险）
      * =====================================================================
      */
     const SoundFX = (() => {
       let ctx = null;
-      function ensureCtx() {
-        if (!saveData.soundOn) return null;
+      let masterGain = null;
+      let bgmMasterGain = null;
+      let sfxMasterGain = null;
+      let pinkNoiseBuffer = null;
+
+      let currentTrack = null;
+      let trackGainNode = null;
+      let trackTimer = null;
+      let trackStep = 0;
+
+      // 音名转频率辅助表（Hz）
+      const NOTE = {
+        E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
+        C6: 1046.50, D6: 1174.66, E6: 1318.51
+      };
+
+      function ensureCtx(forceCreate = false) {
+        if (!saveData.soundOn && !forceCreate) return null;
         if (!ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return null;
           ctx = new AudioCtx();
+          masterGain = ctx.createGain();
+          bgmMasterGain = ctx.createGain();
+          sfxMasterGain = ctx.createGain();
+          masterGain.gain.value = saveData.soundOn ? AUDIO_CONFIG.masterVolume : 0;
+          bgmMasterGain.gain.value = AUDIO_CONFIG.bgmVolume;
+          sfxMasterGain.gain.value = AUDIO_CONFIG.sfxVolume;
+          bgmMasterGain.connect(masterGain);
+          sfxMasterGain.connect(masterGain);
+          masterGain.connect(ctx.destination);
         }
         if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         return ctx;
       }
+
+      // 预生成 1 秒粉红噪声缓冲（Paul Kellet 经典滤波），模拟热铁板“滋——”声
+      function getPinkNoiseBuffer(ac) {
+        if (pinkNoiseBuffer && pinkNoiseBuffer.sampleRate === ac.sampleRate) return pinkNoiseBuffer;
+        const len = Math.floor(ac.sampleRate * 1.0);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const out = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+          b6 = white * 0.115926;
+        }
+        pinkNoiseBuffer = buf;
+        return buf;
+      }
+
       function playTone(freq, type, duration, gainVal, delay = 0, endFreq = null) {
         const ac = ensureCtx();
-        if (!ac) return;
+        if (!ac || !sfxMasterGain) return;
         const now = ac.currentTime + delay;
         const osc = ac.createOscillator();
         const gain = ac.createGain();
@@ -3882,65 +3975,297 @@
         osc.frequency.setValueAtTime(freq, now);
         if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.linearRampToValueAtTime(gainVal, now + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
         osc.connect(gain);
-        gain.connect(ac.destination);
+        gain.connect(sfxMasterGain);
         osc.start(now);
-        osc.stop(now + duration + 0.02);
+        osc.stop(now + duration + 0.03);
+      }
+
+      // 柔和乐器音色：电钢/木吉他、八音盒、柔弦长音垫底
+      function playBgmNote(dest, freq, opts = {}) {
+        if (!ctx || !dest || !freq) return;
+        const now = ctx.currentTime + (opts.delay || 0);
+        const dur = opts.dur || 0.8;
+        const vol = opts.vol || 0.14;
+        const attack = opts.attack || 0.02;
+        const type = opts.type || 'triangle';
+
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (opts.detune) osc.detune.setValueAtTime(opts.detune, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(opts.cutoff || 1400, now);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(vol, now + attack);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(dest);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      }
+
+      function playPadChord(dest, freqs, dur, vol = 0.055) {
+        freqs.forEach((f, idx) => {
+          playBgmNote(dest, f, {
+            type: 'triangle',
+            dur,
+            vol,
+            attack: Math.min(1.1, dur * 0.3),
+            cutoff: 780,
+            detune: idx % 2 === 0 ? -4 : 4
+          });
+        });
+      }
+
+      // 三段原创循环 BGM 编排
+      const DAILY_ARP = [
+        // C - Am - F - G 温柔分解和弦（每小节 8 个八分音符）
+        NOTE.C4, NOTE.E4, NOTE.G4, NOTE.B4, NOTE.G4, NOTE.E4, NOTE.C5, NOTE.G4,
+        NOTE.A3, NOTE.E4, NOTE.A4, NOTE.C5, NOTE.A4, NOTE.E4, NOTE.B4, NOTE.E4,
+        NOTE.F3, NOTE.C4, NOTE.F4, NOTE.A4, NOTE.F4, NOTE.C4, NOTE.G4, NOTE.C4,
+        NOTE.G3, NOTE.D4, NOTE.G4, NOTE.B4, NOTE.G4, NOTE.D4, NOTE.A4, NOTE.D4
+      ];
+      const DAILY_BELL = {
+        0: NOTE.E5, 4: NOTE.G5, 8: NOTE.C5, 12: NOTE.E5,
+        16: NOTE.A5, 20: NOTE.G5, 24: NOTE.D5, 28: NOTE.G5
+      };
+
+      const QUIET_MELODY = [
+        // A 小调稀疏单音钢琴（大量留白）
+        NOTE.E4, null, null, NOTE.C5, null, null, NOTE.B4, null,
+        NOTE.A4, null, null, null, NOTE.E4, null, null, null,
+        NOTE.F4, null, null, NOTE.A4, null, null, NOTE.G4, null,
+        NOTE.E4, null, null, null, null, null, null, null
+      ];
+      const QUIET_PADS = {
+        0:  [NOTE.A3, NOTE.C4, NOTE.E4],
+        8:  [NOTE.F3, NOTE.A3, NOTE.C4],
+        16: [NOTE.D4 / 2, NOTE.F3, NOTE.A3],
+        24: [NOTE.E3, NOTE.A3, NOTE.B3]
+      };
+
+      const HEALING_MELODY = [
+        // 温暖八音盒清澈高音旋律
+        NOTE.G5, null, NOTE.E5, NOTE.G5, NOTE.A5, null, NOTE.G5, null,
+        NOTE.F5, null, NOTE.E5, NOTE.D5, NOTE.C5, null, null, null,
+        NOTE.E5, null, NOTE.G5, NOTE.C6, NOTE.B5, null, NOTE.A5, null,
+        NOTE.G5, null, NOTE.E5, NOTE.D5, NOTE.C5, null, null, null
+      ];
+      const HEALING_PADS = {
+        0:  [NOTE.C4, NOTE.E4, NOTE.G4, NOTE.B4],
+        8:  [NOTE.F3, NOTE.A3, NOTE.C4, NOTE.E4],
+        16: [NOTE.A3, NOTE.C4, NOTE.E4, NOTE.G4],
+        24: [NOTE.G3, NOTE.B3, NOTE.D4, NOTE.E4]
+      };
+
+      function scheduleTrackStep(name, dest, step, stepSec) {
+        const idx = step % 32;
+        if (name === 'daily') {
+          playBgmNote(dest, DAILY_ARP[idx], { type: 'triangle', dur: stepSec * 1.9, vol: 0.14, attack: 0.015, cutoff: 1350 });
+          if (DAILY_BELL[idx]) {
+            playBgmNote(dest, DAILY_BELL[idx], { type: 'sine', dur: stepSec * 2.4, vol: 0.065, attack: 0.008, cutoff: 2600 });
+          }
+          if (idx % 8 === 0) {
+            const roots = [NOTE.C4 / 2, NOTE.A3 / 2, NOTE.F3, NOTE.G3];
+            playBgmNote(dest, roots[idx / 8], { type: 'sine', dur: stepSec * 6.5, vol: 0.08, attack: 0.05, cutoff: 500 });
+          }
+        } else if (name === 'quiet') {
+          if (QUIET_PADS[idx]) playPadChord(dest, QUIET_PADS[idx], stepSec * 7.8, 0.05);
+          if (QUIET_MELODY[idx]) {
+            playBgmNote(dest, QUIET_MELODY[idx], { type: 'sine', dur: stepSec * 3.6, vol: 0.13, attack: 0.03, cutoff: 1000 });
+          }
+        } else if (name === 'healing') {
+          if (HEALING_PADS[idx]) playPadChord(dest, HEALING_PADS[idx], stepSec * 7.8, 0.055);
+          if (HEALING_MELODY[idx]) {
+            // 温暖八音盒主音 + 极轻泛音
+            playBgmNote(dest, HEALING_MELODY[idx], { type: 'sine', dur: stepSec * 3.0, vol: 0.11, attack: 0.008, cutoff: 3000 });
+            playBgmNote(dest, HEALING_MELODY[idx] * 2, { type: 'sine', dur: stepSec * 1.3, vol: 0.022, attack: 0.005, cutoff: 3600 });
+          }
+        }
+      }
+
+      function stopOldTrack(oldGain, oldTimer) {
+        if (oldTimer) clearInterval(oldTimer);
+        if (!oldGain || !ctx) return;
+        const fade = AUDIO_CONFIG.fadeSeconds || 1.5;
+        const now = ctx.currentTime;
+        try {
+          oldGain.gain.cancelScheduledValues(now);
+          oldGain.gain.setValueAtTime(Math.max(0.0001, oldGain.gain.value), now);
+          oldGain.gain.linearRampToValueAtTime(0.0001, now + fade);
+          setTimeout(() => { try { oldGain.disconnect(); } catch (e) {} }, Math.round((fade + 0.15) * 1000));
+        } catch (e) {}
+      }
+
+      function setBgmTrack(name) {
+        if (!AUDIO_CONFIG.tracks[name]) return;
+        if (currentTrack === name && trackTimer) return;
+        currentTrack = name;
+        const ac = ensureCtx(false);
+        if (!ac || !bgmMasterGain) return;
+
+        // 柔和交叉淡入淡出（1.5 秒）
+        stopOldTrack(trackGainNode, trackTimer);
+
+        const cfg = AUDIO_CONFIG.tracks[name];
+        const fade = AUDIO_CONFIG.fadeSeconds || 1.5;
+        const newGain = ac.createGain();
+        const now = ac.currentTime;
+        newGain.gain.setValueAtTime(0.0001, now);
+        newGain.gain.linearRampToValueAtTime(cfg.gain || 1.0, now + fade);
+        newGain.connect(bgmMasterGain);
+
+        trackGainNode = newGain;
+        trackStep = 0;
+
+        // 每步为八分音符：stepSec = 60 / bpm / 2
+        const stepSec = 60 / Math.max(40, cfg.bpm) / 2;
+        scheduleTrackStep(name, newGain, trackStep++, stepSec);
+        trackTimer = setInterval(() => {
+          if (!saveData.soundOn || !ctx || ctx.state !== 'running') return;
+          scheduleTrackStep(name, newGain, trackStep++, stepSec);
+        }, Math.round(stepSec * 1000));
+      }
+
+      function setMuted(muted) {
+        if (!ctx || !masterGain) return;
+        const now = ctx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.linearRampToValueAtTime(muted ? 0.0001 : AUDIO_CONFIG.masterVolume, now + 0.12);
+        if (!muted && currentTrack && !trackTimer) {
+          const wanted = currentTrack;
+          currentTrack = null;
+          setBgmTrack(wanted);
+        }
       }
 
       return {
-        unlock() { ensureCtx(); },
-        click() { playTone(460, 'sine', 0.06, 0.09, 0, 580); },
-        addIngredient(isBatter) {
-          if (isBatter) playTone(260, 'triangle', 0.14, 0.16, 0, 420);
-          else playTone(520, 'sine', 0.09, 0.14, 0, 740);
+        unlock() {
+          const ac = ensureCtx(false);
+          if (ac && currentTrack && !trackTimer) {
+            const wanted = currentTrack;
+            currentTrack = null;
+            setBgmTrack(wanted);
+          }
         },
-        selectGriddle() { playTone(380, 'sine', 0.06, 0.08, 0, 460); },
+        setBgmTrack,
+        setMuted,
+        click() { playTone(480, 'sine', 0.055, 0.08, 0, 580); },
+        // 摊面糊/翻面：0.4 秒粉红噪声模拟热铁板“滋——”声
+        addIngredient(isBatter) {
+          if (isBatter) {
+            const ac = ensureCtx();
+            if (!ac || !sfxMasterGain) return;
+            const now = ac.currentTime;
+            const src = ac.createBufferSource();
+            src.buffer = getPinkNoiseBuffer(ac);
+            const bp = ac.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(1650, now);
+            bp.Q.setValueAtTime(0.85, now);
+            const g = ac.createGain();
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.32, now + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+            src.connect(bp);
+            bp.connect(g);
+            g.connect(sfxMasterGain);
+            src.start(now);
+            src.stop(now + 0.44);
+            // 极轻木勺触板底音
+            playTone(210, 'triangle', 0.08, 0.08, 0, 150);
+          } else {
+            playTone(540, 'sine', 0.085, 0.12, 0, 740);
+          }
+        },
+        selectGriddle() { playTone(400, 'sine', 0.055, 0.07, 0, 480); },
+        // 出餐/收钱：轻快清脆双音上行提示音（叮咚）
         serveSuccess(combo) {
-          const boost = Math.min(combo - 1, 6) * 45;
-          playTone(784 + boost, 'sine', 0.14, 0.18, 0);
-          playTone(1046 + boost, 'sine', 0.24, 0.2, 0.08);
-          playTone(1568 + boost, 'triangle', 0.18, 0.09, 0.14);
+          const boost = Math.min(Math.max(0, combo - 1), 6) * 35;
+          playTone(784 + boost, 'sine', 0.13, 0.18, 0);
+          playTone(1046.5 + boost, 'sine', 0.26, 0.20, 0.085);
+          playTone(2093 + boost * 2, 'sine', 0.14, 0.04, 0.09);
         },
         helperServe() {
-          playTone(659, 'triangle', 0.11, 0.16, 0);
-          playTone(880, 'triangle', 0.13, 0.18, 0.07);
-          playTone(1318, 'sine', 0.22, 0.16, 0.14);
+          playTone(659.25, 'triangle', 0.11, 0.15, 0);
+          playTone(880, 'triangle', 0.13, 0.16, 0.07);
+          playTone(1318.5, 'sine', 0.22, 0.14, 0.14);
         },
-        trash() { playTone(320, 'sawtooth', 0.14, 0.09, 0, 120); },
+        trash() { playTone(300, 'sawtooth', 0.13, 0.07, 0, 120); },
         wrong() {
-          playTone(210, 'square', 0.12, 0.1, 0, 160);
-          playTone(170, 'square', 0.14, 0.1, 0.11, 130);
+          playTone(220, 'triangle', 0.11, 0.1, 0, 175);
+          playTone(180, 'triangle', 0.13, 0.1, 0.11, 145);
         },
         heartLost() {
-          playTone(300, 'sawtooth', 0.18, 0.14, 0, 140);
-          playTone(190, 'sawtooth', 0.26, 0.14, 0.14, 95);
+          playTone(280, 'triangle', 0.18, 0.13, 0, 145);
+          playTone(195, 'triangle', 0.25, 0.13, 0.14, 110);
         },
         upgrade() {
-          playTone(523, 'triangle', 0.1, 0.16, 0);
-          playTone(659, 'triangle', 0.1, 0.16, 0.08);
-          playTone(784, 'triangle', 0.12, 0.18, 0.16);
-          playTone(1046, 'sine', 0.25, 0.2, 0.24);
+          playTone(523.25, 'triangle', 0.1, 0.14, 0);
+          playTone(659.25, 'triangle', 0.1, 0.14, 0.08);
+          playTone(783.99, 'triangle', 0.12, 0.16, 0.16);
+          playTone(1046.5, 'sine', 0.24, 0.18, 0.24);
         },
         levelClear() {
-          [523, 587, 659, 784, 1046].forEach((f, idx) => playTone(f, 'triangle', 0.2, 0.16, idx * 0.08));
+          [523.25, 587.33, 659.25, 783.99, 1046.5].forEach((f, idx) => playTone(f, 'triangle', 0.2, 0.14, idx * 0.08));
         },
         levelFail() {
-          [392, 349, 311, 261].forEach((f, idx) => playTone(f, 'sine', 0.22, 0.15, idx * 0.11));
+          [392, 349.23, 311.13, 261.63].forEach((f, idx) => playTone(f, 'sine', 0.22, 0.13, idx * 0.11));
         },
-        // Day 2+ 「铁板火候提醒器 v1.0」蜂鸣提示音（金黄单滴 / 焦糊预警急促双滴）
+        // 火候提醒器 v1.0：清脆柔和的 DIY 电子蜂鸣“滴”声
         heatBeep(isUrgent) {
           if (!isUrgent) {
-            playTone(1180, 'sine', 0.11, 0.14, 0, 1260);
+            playTone(1318.5, 'sine', 0.12, 0.15, 0);
+            playTone(2637, 'triangle', 0.06, 0.03, 0);
           } else {
-            playTone(960, 'square', 0.07, 0.09, 0);
-            playTone(1120, 'square', 0.07, 0.09, 0.09);
+            playTone(1046.5, 'sine', 0.075, 0.13, 0);
+            playTone(1046.5, 'sine', 0.075, 0.13, 0.105);
           }
         }
       };
     })();
+
+    // 根据当前剧情阶段自动切换对应 BGM（1.5 秒柔和淡入淡出）
+    function syncBgmForState() {
+      let target = 'daily';
+      if (state.phase === 'ending' || saveData.totalDays >= 15) {
+        target = 'healing';
+      } else if (state.phase === 'surgery' || (saveData.totalDays >= 7 && saveData.totalDays <= 14)) {
+        target = 'quiet';
+      }
+      SoundFX.setBgmTrack(target);
+    }
+
+    function syncSoundButtons() {
+      const icon = saveData.soundOn ? '🔊' : '🔇';
+      if (els.btnSound) els.btnSound.textContent = icon;
+      const gBtn = document.getElementById('btn-global-sound');
+      if (gBtn) gBtn.textContent = icon;
+      const hBtn = document.getElementById('btn-home-sound');
+      if (hBtn) hBtn.textContent = `🔊 音效：${saveData.soundOn ? '开' : '关'}`;
+    }
+
+    function toggleGlobalSound() {
+      saveData.soundOn = !saveData.soundOn;
+      persistSave(saveData);
+      SoundFX.setMuted(!saveData.soundOn);
+      if (saveData.soundOn) {
+        SoundFX.unlock();
+        syncBgmForState();
+        SoundFX.click();
+      }
+      syncSoundButtons();
+    }
 
     /**
      * =====================================================================
@@ -4252,6 +4577,11 @@
       Object.entries(els.screens).forEach(([k, el]) => {
         el.classList.toggle('active', k === name);
       });
+      // 游玩态（name === null）由顶部 HUD 喇叭按钮接管，开场页避开跳过按钮，其余界面显示全局右上角喇叭
+      const gBtn = document.getElementById('btn-global-sound');
+      if (gBtn) gBtn.classList.toggle('hidden', name === null || name === 'opening');
+      syncSoundButtons();
+      syncBgmForState();
     }
 
     /**
@@ -6129,13 +6459,18 @@
         if (!btn) return;
         applyMarketStrategyAndStart(btn.dataset.strategy);
       });
-      document.getElementById('btn-home-sound').addEventListener('click', () => {
-        saveData.soundOn = !saveData.soundOn;
-        persistSave(saveData);
-        renderHomeScreen();
-        renderHud();
-        if (saveData.soundOn) SoundFX.click();
-      });
+      // 移动端（微信 / iOS）首次任意点击自动唤醒 AudioContext 并启动当前阶段 BGM
+      const firstUnlock = () => {
+        if (saveData.soundOn) {
+          SoundFX.unlock();
+          syncBgmForState();
+        }
+      };
+      document.addEventListener('pointerdown', firstUnlock, { once: true, capture: true });
+      document.addEventListener('touchstart', firstUnlock, { once: true, capture: true, passive: true });
+
+      document.getElementById('btn-global-sound').addEventListener('click', toggleGlobalSound);
+      document.getElementById('btn-home-sound').addEventListener('click', toggleGlobalSound);
 
       let resetArmTimer = null;
       const resetBtn = document.getElementById('btn-reset-save');
@@ -6179,12 +6514,7 @@
       });
       els.btnTrash.addEventListener('click', handleTrashGriddle);
 
-      els.btnSound.addEventListener('click', () => {
-        saveData.soundOn = !saveData.soundOn;
-        persistSave(saveData);
-        renderHud();
-        if (saveData.soundOn) SoundFX.selectGriddle();
-      });
+      els.btnSound.addEventListener('click', toggleGlobalSound);
 
       // 暂停菜单
       els.btnPause.addEventListener('click', () => {
