@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=21" />
-  <link rel="preload" as="image" href="./assets/loading_title_frame.webp?v=21" />
-  <link rel="preload" as="image" href="./assets/loading_uncle.webp?v=21" />
-  <link rel="preload" as="image" href="./assets/loading_jianbing_icon.webp?v=21" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=21" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=22" />
+  <link rel="preload" as="image" href="./assets/loading_title_frame.webp?v=22" />
+  <link rel="preload" as="image" href="./assets/loading_uncle.webp?v=22" />
+  <link rel="preload" as="image" href="./assets/loading_jianbing_icon.webp?v=22" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=22" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1119,7 +1119,7 @@
       max-width: 295px;
       height: 40px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v21');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v22');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1219,6 +1219,145 @@
     }
     .memory-swipe-label { position: relative; z-index: 2; }
 
+    /* ===== 4 个陪伴事件透明叠图动效层（纯 transform/opacity GPU 合成） ===== */
+    #memory-fx-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #memory-fx-img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    #memory-fx-img.fx-leaves-drift {
+      animation: leavesDrift 4.2s ease-in-out infinite alternate;
+    }
+    @keyframes leavesDrift {
+      0% { transform: translate3d(0, 0, 0); opacity: 0.82; }
+      100% { transform: translate3d(-10px, 26px, 0); opacity: 1; }
+    }
+
+    #memory-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    #memory-vignette.mode-dim {
+      background: radial-gradient(circle at 50% 42%, rgba(12, 8, 6, 0.08) 25%, rgba(8, 5, 4, 0.56) 100%);
+      opacity: 1;
+    }
+    #memory-vignette.mode-warm {
+      background: radial-gradient(circle at 46% 24%, rgba(255, 214, 128, 0.26) 0%, rgba(255, 196, 92, 0.08) 45%, transparent 80%);
+      opacity: 1;
+    }
+    #memory-vignette.mode-bag-focus {
+      background: radial-gradient(circle at 38% 58%, rgba(255, 232, 180, 0.04) 14%, rgba(8, 6, 12, 0.62) 66%);
+      opacity: 1;
+    }
+
+    #memory-guide-stage {
+      position: absolute;
+      inset: 0 0 32dvh 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .mem-guide-pill {
+      position: absolute;
+      left: 50%;
+      top: 34%;
+      transform: translateX(-50%);
+      background: rgba(255, 245, 218, 0.9);
+      color: #4a230b;
+      border: 2px solid #d49638;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .mem-guide-pill.show { display: inline-flex; }
+    .mem-guide-pill.swipe-anim { animation: swipeCue 1.6s ease-in-out infinite; }
+    .mem-guide-pill.tap-anim { top: 28%; animation: tapCue 1.3s ease-in-out infinite; pointer-events: auto; cursor: pointer; }
+    @keyframes swipeCue {
+      0%, 100% { transform: translateX(-50%) translate3d(-12px, 0, 0); }
+      50% { transform: translateX(-50%) translate3d(12px, 0, 0); }
+    }
+    @keyframes tapCue {
+      0%, 100% { transform: translateX(-50%) translate3d(0, 0, 0); }
+      50% { transform: translateX(-50%) translate3d(0, 8px, 0); }
+    }
+
+    /* walk 按钮呼吸光圈 */
+    .mem-btn-breathe {
+      animation: btnBreathe 2s ease-in-out infinite;
+    }
+    @keyframes btnBreathe {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 216, 120, 0.45)); }
+      50% { filter: drop-shadow(0 0 14px rgba(255, 224, 130, 0.92)); }
+    }
+
+    /* porridge 炖盅圆形长按进度环 */
+    #guide-porridge {
+      position: absolute;
+      left: 53%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      width: 96px;
+      height: 96px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      cursor: pointer;
+      touch-action: none;
+    }
+    #guide-porridge.show { display: flex; }
+    .porridge-ring-svg {
+      width: 86px;
+      height: 86px;
+      transform: rotate(-90deg);
+      filter: drop-shadow(0 0 8px rgba(255, 200, 72, 0.72));
+    }
+    .porridge-ring-bg {
+      fill: rgba(255, 226, 152, 0.12);
+      stroke: rgba(255, 232, 178, 0.35);
+      stroke-width: 5;
+    }
+    .porridge-ring-fg {
+      fill: none;
+      stroke: #ffd24c;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 226;
+      stroke-dashoffset: 226;
+    }
+    .porridge-ring-tag {
+      margin-top: 2px;
+      background: rgba(34, 16, 6, 0.82);
+      color: #ffeab0;
+      border: 1px solid rgba(255, 210, 110, 0.6);
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
     /* 第 1 层：木纹金边底板（ui_settle_panel.webp），严格锁在底部 32vh */
     .storybook-dock {
       position: relative;
@@ -1227,7 +1366,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v21');
+      background-image: url('./assets/ui_settle_panel.webp?v=v22');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1246,7 +1385,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v21');
+      background-image: url('./assets/ui_banner_reward.webp?v=v22');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1331,7 +1470,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v21');
+      background-image: url('./assets/ui_progress_track.webp?v=v22');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1438,7 +1577,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v21');
+      background-image: url('./assets/ui_btn_primary.webp?v=v22');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1465,7 +1604,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v21');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v22');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1491,7 +1630,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v21');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v22');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -2879,7 +3018,7 @@
       width: 54%;
       max-width: 215px;
       aspect-ratio: 1 / 1;
-      background-image: url('./assets/ui_sticky_note.webp?v=v21');
+      background-image: url('./assets/ui_sticky_note.webp?v=v22');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -3070,7 +3209,7 @@
       <!-- 加夜班凌晨冷蓝夜色遮罩 + 摊位角落夜宵袋图标 -->
       <div id="nightshift-tint" aria-hidden="true"></div>
       <div id="nightshift-bag-prop" aria-hidden="true">
-        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v21" alt="妻子夜宵备料袋" draggable="false" />
+        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v22" alt="妻子夜宵备料袋" draggable="false" />
       </div>
 
       <!-- Day 18 晚高峰温柔浮现的真结局触发按钮 -->
@@ -3235,13 +3374,13 @@
         </div>
         <!-- 后期「人间温暖」熟客祝福便利贴合集（ui_warm_note.webp） -->
         <div class="result-warm-notes-stage" id="result-warm-notes-stage">
-          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v21" alt="熟客祝福便利贴" draggable="false" />
+          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v22" alt="熟客祝福便利贴" draggable="false" />
         </div>
         <div class="storybook-dock">
           <!-- 第 2 层：云纹横幅（ui_banner_reward.webp） -->
           <div class="sb-banner">
             <div class="sb-banner-left">
-              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v21" alt="" draggable="false" />
+              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v22" alt="" draggable="false" />
               <span class="sb-banner-title" id="result-ribbon">收摊大吉！</span>
             </div>
             <span class="sb-net-pill" id="res-net-pill">净利 +¥0</span>
@@ -3252,7 +3391,7 @@
             <div class="sb-pnl-strip" id="res-pnl-list"></div>
             <div class="sb-hidden-med-line" id="res-hidden-med-line">
               <span class="sb-med-left">
-                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v21" alt="" draggable="false" />
+                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v22" alt="" draggable="false" />
                 <span id="res-med-label">药店</span>
               </span>
               <span id="res-med-amt">-¥38</span>
@@ -3359,7 +3498,7 @@
           <!-- 第 3 层：手绘小发明图标 + 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v21" alt="小发明" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v22" alt="小发明" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub" id="gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc" id="gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -3378,7 +3517,7 @@
         <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
         <div class="surgery-form-stage">
           <div class="consent-board">
-            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v21" alt="手术同意书" draggable="false" />
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v22" alt="手术同意书" draggable="false" />
             <div class="consent-title">手术同意书</div>
             <div class="consent-meta">
               <span>家属关系：配偶</span>
@@ -3460,9 +3599,24 @@
         </div>
       </div>
 
-      <!-- ===== 12. 轻互动「有意义的陪伴」小事件（hair / walk / coat / porridge） ===== -->
+      <!-- ===== 12. 轻互动「有意义的陪伴」小事件（hair / walk / coat / porridge + 透明动效叠图） ===== -->
       <div class="overlay-screen" id="screen-memory" style="z-index:77;">
-        <div class="storybook-dock">
+        <div id="memory-fx-layer">
+          <img id="memory-fx-img" alt="" draggable="false" />
+        </div>
+        <div id="memory-vignette"></div>
+        <div id="memory-guide-stage">
+          <div class="mem-guide-pill swipe-anim" id="guide-hair">← 👆 左右滑动 3 下吹干头发 →</div>
+          <div class="mem-guide-pill tap-anim" id="guide-coat">👇 轻点「轻轻盖上外套」</div>
+          <div id="guide-porridge" role="button" aria-label="长按2秒温粥">
+            <svg class="porridge-ring-svg" viewBox="0 0 84 84">
+              <circle class="porridge-ring-bg" cx="42" cy="42" r="36" />
+              <circle class="porridge-ring-fg" id="porridge-ring-fg" cx="42" cy="42" r="36" />
+            </svg>
+            <span class="porridge-ring-tag" id="porridge-ring-tag">长按 2 秒温粥</span>
+          </div>
+        </div>
+        <div class="storybook-dock" style="position:relative;z-index:5;">
           <div class="sb-banner centered">
             <span class="sb-banner-title" id="memory-title">💛 今晚的陪伴</span>
           </div>
@@ -3493,7 +3647,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v21';
+    const ASSET_VER = 'v22';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -3524,11 +3678,15 @@
       settleSurgery: './assets/bg_settle_surgery.webp',
       settleWarmth: './assets/bg_settle_warmth.webp',
       endingWard: './assets/bg_ending_ward.webp',
-      // 4 个「有意义的陪伴」轻互动专属 9:16 绘本背景图
+      // 4 个「有意义的陪伴」轻互动专属 9:16 绘本背景图 + 透明动效叠图层
       companionHair: './assets/bg_companion_hair.webp',
       companionWalk: './assets/bg_companion_walk.webp',
       companionCoat: './assets/bg_companion_coat.webp',
       companionPorridge: './assets/bg_companion_porridge.webp',
+      fxHairWind: './assets/fx_hair_wind.webp',
+      fxWalkLeaves: './assets/fx_walk_leaves.webp',
+      fxCoatDraped: './assets/fx_coat_draped.webp',
+      fxPorridgeSteam: './assets/fx_porridge_steam.webp',
       // 结算、装备掉落、夜宵袋、便签纸、药费收据、祝福便利贴与手术同意书 UI 美术组件
       ui: {
         settlePanel: './assets/ui_settle_panel.webp',
@@ -4301,6 +4459,27 @@
         },
         setMuted,
         click() { playTone(480, 'sine', 0.055, 0.08, 0, 580); },
+        // 陪伴事件 hair：轻柔暖风嗡鸣声
+        warmWind() {
+          const ac = ensureCtx();
+          if (!ac || !sfxMasterGain) return;
+          const now = ac.currentTime;
+          const src = ac.createBufferSource();
+          src.buffer = getPinkNoiseBuffer(ac);
+          const lp = ac.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(520, now);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.18, now + 0.06);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+          src.connect(lp);
+          lp.connect(g);
+          g.connect(sfxMasterGain);
+          src.start(now);
+          src.stop(now + 0.38);
+          playTone(175, 'sine', 0.3, 0.04, 0, 195);
+        },
         // 摊面糊/翻面：0.4 秒粉红噪声模拟热铁板“滋——”声
         addIngredient(isBatter) {
           if (isBatter) {
@@ -6273,40 +6452,44 @@
         id: 'hair',
         title: '💨 帮她吹干头发',
         bgKey: 'companionHair',
+        fxKey: 'fxHairWind',
         mode: 'swipe',
-        prompt: '她刚洗完澡坐在灯下，头发还滴着水。拿过吹风机，慢慢帮她吹干吧。',
+        prompt: '她刚洗完澡坐在灯下，头发还滴着水。左右滑动 3 下，慢慢帮她吹干吧。',
         actionLabel: '👆 左右滑动 3 下帮她吹干头发（0/3）',
-        result: '暖风吹过发梢，你注意到梳齿上缠着的掉发比前阵子多了不少。她察觉到你的目光，笑着把落发悄悄攥进了手心。',
+        result: '“梳齿上好像缠着比平时多一点的头发，她很快伸手抓走，攥进了手心。”',
         recall: '帮她吹干头发时的暖风'
       },
       {
         id: 'walk',
         title: '🌙 江边石凳吹风',
         bgKey: 'companionWalk',
+        fxKey: 'fxWalkLeaves',
         mode: 'tap2',
         prompt: '收摊后路灯拉长了两个人的影子，她轻轻挽着你的胳膊，步伐比平时慢了些。',
-        actionLabel: '🚶 点击「走慢一点」陪她散步（0/2）',
-        result: '夜风很柔，她在路边石凳上悄悄歇了两次。嘴上笑着说“新鞋有点磨脚”，可转身时，你看见她的手轻轻按在了胸口。',
+        actionLabel: '🚶 走慢一点（0/2）',
+        result: '“她在石凳上歇了两次，笑着说‘新买的布鞋有点磨脚’，但我明明看见她手按在胸口喘了口气。”',
         recall: '石凳旁放慢脚步的散步'
       },
       {
         id: 'coat',
         title: '🧥 轻轻盖上外套',
         bgKey: 'companionCoat',
+        fxKey: 'fxCoatDraped',
         mode: 'tap1',
-        prompt: '夜风转凉，她在沙发上不知不觉靠着睡着了，手边放着那个熟悉的帆布包。',
-        actionLabel: '🧥 点击「轻轻盖上外套」',
-        result: '你把外套轻轻披在她肩上，顺手合上帆布包时，指尖摸到了几张带着折痕的医院收据。你假装什么也没看见，心里默默决定：明天早点收摊。',
+        prompt: '夜风转凉，她在客厅沙发上不知不觉靠着睡着了，脚边放着那个熟悉的帆布包。',
+        actionLabel: '🧥 轻轻盖上外套',
+        result: '“合上帆布包时，摸到了那张带着折痕的医院收据。她没跟我说……我假装没看见，明天起，早点收摊。”',
         recall: '披在肩上的那件外套'
       },
       {
         id: 'porridge',
-        title: '🥣 静音炖盅温一碗粥',
+        title: '🥣 静音热粥炖盅',
         bgKey: 'companionPorridge',
+        fxKey: 'fxPorridgeSteam',
         mode: 'hold2',
-        prompt: '她胃口不好，睡得又浅。拿出你手搓的静音热粥炖盅，安安静静温一碗热粥吧。',
-        actionLabel: '🥣 长按 2 秒用静音热粥炖盅温粥',
-        result: '微弱的暖黄指示灯亮起，热气轻轻升腾。她捧着温热的碗轻笑：“这个破铁皮罐子，终于被你整出个好用的东西了。”',
+        prompt: '她胃口不好，睡得又浅。长按炖盅或下方按钮 2 秒，安安静静温一碗热粥吧。',
+        actionLabel: '🥣 长按 2 秒温粥',
+        result: '“她捧着碗小口喝着，抬头笑说：‘你这个破铁皮罐子，终于整出个好用的东西了。’”',
         recall: '铁皮炖盅里温着的热粥'
       }
     ];
@@ -6391,6 +6574,40 @@
       document.getElementById('memory-title').textContent = mem.title;
       document.getElementById('memory-desc').textContent = mem.prompt;
 
+      // 初始化透明动效叠图层与氛围蒙版
+      const fxImg = document.getElementById('memory-fx-img');
+      const vignette = document.getElementById('memory-vignette');
+      const gHair = document.getElementById('guide-hair');
+      const gCoat = document.getElementById('guide-coat');
+      const gPorridge = document.getElementById('guide-porridge');
+      const ringFg = document.getElementById('porridge-ring-fg');
+      const ringTag = document.getElementById('porridge-ring-tag');
+
+      vignette.className = '';
+      fxImg.className = '';
+      if (mem.fxKey && ASSETS[mem.fxKey]) {
+        fxImg.src = resolveAssetUrl(ASSETS[mem.fxKey]);
+      }
+      if (mem.id === 'hair') {
+        fxImg.style.opacity = '0.72';
+        fxImg.style.transform = 'translate3d(0, 0, 0)';
+      } else if (mem.id === 'walk') {
+        fxImg.style.opacity = '0.75';
+        fxImg.style.transform = 'translate3d(0, 0, 0)';
+      } else if (mem.id === 'coat') {
+        fxImg.style.opacity = '0.32';
+        fxImg.style.transform = 'translate3d(0, -24px, 0)';
+      } else if (mem.id === 'porridge') {
+        fxImg.style.opacity = '0.24';
+        fxImg.style.transform = 'translate3d(0, 6px, 0) scale(0.96)';
+      }
+
+      gHair.classList.toggle('show', mem.id === 'hair');
+      gCoat.classList.toggle('show', mem.id === 'coat');
+      gPorridge.classList.toggle('show', mem.id === 'porridge');
+      if (ringFg) ringFg.style.strokeDashoffset = '226';
+      if (ringTag) ringTag.textContent = '长按 2 秒温粥';
+
       const swipePad = document.getElementById('memory-swipe-pad');
       const swipeFill = document.getElementById('memory-swipe-fill');
       const swipeLabel = document.getElementById('memory-swipe-label');
@@ -6402,6 +6619,7 @@
       doneBtn.style.display = 'none';
       holdFill.style.width = '0%';
       swipeFill.style.width = '0%';
+      interactBtn.classList.toggle('mem-btn-breathe', mem.id === 'walk');
 
       if (mem.mode === 'swipe') {
         swipePad.style.display = 'flex';
@@ -6418,7 +6636,8 @@
 
     function completeCompanionMemory() {
       const mem = state.activeMemory;
-      if (!mem) return;
+      if (!mem || state.memoryCompleting) return;
+      state.memoryCompleting = true;
       if (memoryHoldRaf) { cancelAnimationFrame(memoryHoldRaf); memoryHoldRaf = null; }
       if (!Array.isArray(saveData.unlockedMemories)) saveData.unlockedMemories = [];
       if (!saveData.unlockedMemories.includes(mem.id)) {
@@ -6429,11 +6648,44 @@
       if (saveData.careCount >= 2) saveData.earlyCheckupTriggered = true;
       persistSave(saveData);
 
-      SoundFX.upgrade();
-      document.getElementById('memory-desc').textContent = mem.result;
+      const fxImg = document.getElementById('memory-fx-img');
+      const vignette = document.getElementById('memory-vignette');
+      document.getElementById('guide-hair').classList.remove('show');
+      document.getElementById('guide-coat').classList.remove('show');
+      document.getElementById('guide-porridge').classList.remove('show');
       document.getElementById('memory-swipe-pad').style.display = 'none';
       document.getElementById('btn-memory-interact').style.display = 'none';
-      document.getElementById('btn-memory-done').style.display = 'flex';
+
+      const revealFinalText = () => {
+        SoundFX.upgrade();
+        document.getElementById('memory-desc').textContent = mem.result;
+        document.getElementById('btn-memory-done').style.display = 'flex';
+        showToast('💛 陪伴回忆 +1');
+        state.memoryCompleting = false;
+      };
+
+      if (mem.id === 'hair') {
+        fxImg.style.opacity = '0';
+        vignette.className = 'mode-dim';
+        revealFinalText();
+      } else if (mem.id === 'walk') {
+        fxImg.classList.add('fx-leaves-drift');
+        vignette.className = 'mode-warm';
+        revealFinalText();
+      } else if (mem.id === 'coat') {
+        // 外套顺滑下移并变为不透明，停顿 0.8 秒后聚焦帆布包并浮现暗线文案
+        fxImg.style.transform = 'translate3d(0, 0, 0)';
+        fxImg.style.opacity = '1';
+        setTimeout(() => {
+          vignette.className = 'mode-bag-focus';
+          revealFinalText();
+        }, 800);
+      } else {
+        fxImg.style.opacity = '1';
+        fxImg.style.transform = 'translate3d(0, -10px, 0) scale(1.06)';
+        vignette.className = 'mode-warm';
+        revealFinalText();
+      }
     }
 
     // ===== Day 18 反套路真结局：「关掉火，收摊回家陪她」（动态回收陪伴回忆） =====
@@ -7111,11 +7363,23 @@
       document.getElementById('btn-choice-gig').addEventListener('click', handleEveningGigChoice);
       document.getElementById('btn-choice-companion').addEventListener('click', openCompanionMemoryScreen);
 
-      // 轻互动陪伴事件：滑动（hair）/ 点击（walk, coat）/ 长按2秒（porridge）
+      // 轻互动陪伴事件：滑动（hair）/ 点击（walk, coat）/ 长按2秒（porridge）+ 透明叠图动效联动
       const swipePad = document.getElementById('memory-swipe-pad');
-      const advanceHairSwipe = () => {
+      const advanceHairSwipe = (dir = 1) => {
+        if (state.memoryCompleting) return;
         memorySwipeCount += 1;
-        SoundFX.click();
+        SoundFX.warmWind();
+        const fxImg = document.getElementById('memory-fx-img');
+        if (fxImg) {
+          fxImg.style.transform = `translate3d(${dir * 12}px, 0, 0)`;
+          fxImg.style.opacity = '0.96';
+          setTimeout(() => {
+            if (state.activeMemory?.id === 'hair' && !state.memoryCompleting) {
+              fxImg.style.transform = 'translate3d(0, 0, 0)';
+              fxImg.style.opacity = '0.72';
+            }
+          }, 260);
+        }
         const pct = Math.min(100, Math.round((memorySwipeCount / 3) * 100));
         document.getElementById('memory-swipe-fill').style.width = `${pct}%`;
         document.getElementById('memory-swipe-label').textContent = `👆 左右滑动帮她吹干头发（${Math.min(3, memorySwipeCount)}/3）`;
@@ -7124,61 +7388,102 @@
       swipePad.addEventListener('pointerdown', e => { memorySwipeLastX = e.clientX; });
       swipePad.addEventListener('pointermove', e => {
         if (memorySwipeLastX === null || state.activeMemory?.mode !== 'swipe') return;
-        if (Math.abs(e.clientX - memorySwipeLastX) >= 28) {
+        const dx = e.clientX - memorySwipeLastX;
+        if (Math.abs(dx) >= 28) {
           memorySwipeLastX = e.clientX;
-          advanceHairSwipe();
+          advanceHairSwipe(dx >= 0 ? 1 : -1);
         }
       });
       swipePad.addEventListener('pointerup', () => { memorySwipeLastX = null; });
       swipePad.addEventListener('click', () => {
-        if (state.activeMemory?.mode === 'swipe' && memorySwipeCount < 3) advanceHairSwipe();
+        if (state.activeMemory?.mode === 'swipe' && memorySwipeCount < 3) advanceHairSwipe(memorySwipeCount % 2 === 0 ? 1 : -1);
       });
 
-      const memInteractBtn = document.getElementById('btn-memory-interact');
-      memInteractBtn.addEventListener('click', () => {
+      const handleMemTap = () => {
         const mem = state.activeMemory;
-        if (!mem || mem.mode === 'hold2') return;
+        if (!mem || mem.mode === 'hold2' || state.memoryCompleting) return;
         SoundFX.click();
         memoryTapCount += 1;
-        if (mem.mode === 'tap1' || (mem.mode === 'tap2' && memoryTapCount >= 2)) {
+        if (mem.mode === 'tap1') {
           completeCompanionMemory();
         } else if (mem.mode === 'tap2') {
-          document.getElementById('memory-interact-label').textContent = `🚶 点击「走慢一点」陪她散步（${memoryTapCount}/2）`;
+          const fxImg = document.getElementById('memory-fx-img');
+          const vignette = document.getElementById('memory-vignette');
+          if (memoryTapCount === 1) {
+            if (fxImg) fxImg.classList.add('fx-leaves-drift');
+            if (vignette) vignette.className = 'mode-warm';
+            document.getElementById('memory-interact-label').textContent = `🚶 走慢一点（1/2）`;
+          } else {
+            completeCompanionMemory();
+          }
         }
-      });
-      memInteractBtn.addEventListener('pointerdown', e => {
+      };
+
+      const memInteractBtn = document.getElementById('btn-memory-interact');
+      memInteractBtn.addEventListener('click', handleMemTap);
+      document.getElementById('guide-coat').addEventListener('click', handleMemTap);
+
+      const startPorridgeHold = e => {
         const mem = state.activeMemory;
-        if (!mem || mem.mode !== 'hold2' || memoryHoldRaf) return;
+        if (!mem || mem.mode !== 'hold2' || memoryHoldRaf || state.memoryCompleting) return;
         e.preventDefault();
+        SoundFX.unlock();
+        if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) {}
         memoryHoldStart = performance.now();
         const fillEl = document.getElementById('memory-hold-fill');
         const labelEl = document.getElementById('memory-interact-label');
+        const ringFg = document.getElementById('porridge-ring-fg');
+        const ringTag = document.getElementById('porridge-ring-tag');
+        const fxImg = document.getElementById('memory-fx-img');
         const step = now => {
           const elapsed = now - memoryHoldStart;
-          const pct = Math.min(100, Math.round((elapsed / 2000) * 100));
+          const ratio = Math.min(1, elapsed / 2000);
+          const pct = Math.round(ratio * 100);
           fillEl.style.width = `${pct}%`;
           labelEl.textContent = `🥣 正在静音温粥… ${pct}%`;
+          if (ringFg) ringFg.style.strokeDashoffset = String(Math.round(226 * (1 - ratio)));
+          if (ringTag) ringTag.textContent = `温粥中 ${pct}%`;
+          if (fxImg) {
+            fxImg.style.opacity = (0.24 + ratio * 0.76).toFixed(2);
+            fxImg.style.transform = `translate3d(0, ${(6 - ratio * 16).toFixed(1)}px, 0) scale(${(0.96 + ratio * 0.1).toFixed(3)})`;
+          }
           if (elapsed >= 2000) {
+            if (navigator.vibrate) try { navigator.vibrate(25); } catch (err) {}
             completeCompanionMemory();
             return;
           }
           memoryHoldRaf = requestAnimationFrame(step);
         };
         memoryHoldRaf = requestAnimationFrame(step);
-      });
+      };
       const cancelMemHold = () => {
         if (memoryHoldRaf) {
           cancelAnimationFrame(memoryHoldRaf);
           memoryHoldRaf = null;
-          if (state.activeMemory?.mode === 'hold2') {
+          if (state.activeMemory?.mode === 'hold2' && !state.memoryCompleting) {
             document.getElementById('memory-hold-fill').style.width = '0%';
             document.getElementById('memory-interact-label').textContent = state.activeMemory.actionLabel;
+            const ringFg = document.getElementById('porridge-ring-fg');
+            const ringTag = document.getElementById('porridge-ring-tag');
+            const fxImg = document.getElementById('memory-fx-img');
+            if (ringFg) ringFg.style.strokeDashoffset = '226';
+            if (ringTag) ringTag.textContent = '长按 2 秒温粥';
+            if (fxImg) {
+              fxImg.style.opacity = '0.24';
+              fxImg.style.transform = 'translate3d(0, 6px, 0) scale(0.96)';
+            }
           }
         }
       };
-      memInteractBtn.addEventListener('pointerup', cancelMemHold);
-      memInteractBtn.addEventListener('pointerleave', cancelMemHold);
-      memInteractBtn.addEventListener('pointercancel', cancelMemHold);
+
+      const guidePorridge = document.getElementById('guide-porridge');
+      [memInteractBtn, guidePorridge].forEach(el => {
+        if (!el) return;
+        el.addEventListener('pointerdown', startPorridgeHold);
+        el.addEventListener('pointerup', cancelMemHold);
+        el.addEventListener('pointerleave', cancelMemHold);
+        el.addEventListener('pointercancel', cancelMemHold);
+      });
 
       document.getElementById('btn-memory-done').addEventListener('click', () => {
         const ctx = state.eveningCtx || {};
@@ -7281,6 +7586,10 @@
         ASSETS.companionWalk,
         ASSETS.companionCoat,
         ASSETS.companionPorridge,
+        ASSETS.fxHairWind,
+        ASSETS.fxWalkLeaves,
+        ASSETS.fxCoatDraped,
+        ASSETS.fxPorridgeSteam,
         ASSETS.ui.settlePanel,
         ASSETS.ui.btnPrimary,
         ASSETS.ui.btnSecondary,
