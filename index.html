@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=7" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=7" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=7" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=8" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=8" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=8" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1104,33 +1104,33 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v7');
+      background-image: url('./assets/ui_settle_panel.webp?v=v8');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
       border: none;
       border-radius: 0;
-      padding: 12px 16px calc(var(--safe-bottom) + 8px);
+      padding: 10px 14px calc(var(--safe-bottom) + 7px);
       color: #fff6dc;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 4px;
+      gap: 3px;
       overflow: hidden;
     }
 
     /* 第 2 层：顶部云纹金边横幅（ui_banner_reward.webp） */
     .sb-banner {
       width: 100%;
-      min-height: 36px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v7');
+      min-height: 32px;
+      background-image: url('./assets/ui_banner_reward.webp?v=v8');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 18px;
+      padding: 4px 18px;
       gap: 8px;
       flex-shrink: 0;
     }
@@ -1199,27 +1199,36 @@
     .sb-bill-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-size: 10px;
       font-weight: 800;
       color: #ffe4a8;
     }
     .sb-bill-track {
       flex: 1;
-      height: 5px;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(255, 210, 120, 0.32);
-      border-radius: 99px;
+      height: 15px;
+      background-color: transparent;
+      background-image: url('./assets/ui_progress_track.webp?v=v8');
+      background-position: center;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      border: none;
+      border-radius: 0;
+      padding: 3.5px 6px;
+      display: flex;
+      align-items: center;
       overflow: hidden;
     }
     .sb-bill-fill {
       height: 100%;
-      background: linear-gradient(90deg, #f39c12, #2ecc71);
+      min-width: 0;
+      background: linear-gradient(180deg, #fff2a6 0%, #ffbe3b 48%, #d97c10 100%);
       border-radius: 99px;
-      transition: width 0.3s ease;
+      box-shadow: 0 0 6px rgba(255, 206, 84, 0.72);
+      transition: width 0.35s ease;
     }
 
-    /* 第 4 层：底部立体金黄主按钮（ui_btn_primary.webp）+ 轻量文字辅助链 */
+    /* 第 4 层：底部立体金黄主按钮（ui_btn_primary.webp）+ 次级青灰按钮（ui_btn_secondary.webp） */
     .sb-actions {
       display: flex;
       flex-direction: column;
@@ -1229,16 +1238,16 @@
     }
     .sb-img-btn {
       width: 100%;
-      height: 44px;
+      height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v7');
+      background-image: url('./assets/ui_btn_primary.webp?v=v8');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
       border: none;
       box-shadow: none;
       color: #4a1c04;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
       letter-spacing: 0.5px;
       text-shadow: 0 1px 0 rgba(255, 245, 200, 0.78);
@@ -1253,23 +1262,34 @@
       filter: brightness(0.95);
     }
     .sb-sub-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       width: 100%;
     }
     .sb-sub-link {
-      background: transparent;
+      height: 29px;
+      background-color: transparent;
+      background-image: url('./assets/ui_btn_secondary.webp?v=v8');
+      background-position: center;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
       border: none;
-      padding: 2px 6px;
+      padding: 0 8px;
       font-size: 11px;
       font-weight: 800;
-      color: #ffe3a3;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+      color: #f6efe0;
+      text-shadow: 0 1px 2px rgba(18, 28, 30, 0.8);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, filter 0.1s ease;
     }
-    .sb-sub-link:active { opacity: 0.7; }
+    .sb-sub-link:active {
+      transform: scale(0.96);
+      filter: brightness(0.92);
+    }
 
     /* 装备掉落页第 3 层：手绘 icon_buzzer_v1.webp 图标 + 说明 */
     .sb-gadget-row {
@@ -2787,7 +2807,7 @@
           <!-- 第 3 层：手绘蜂鸣器图标（icon_buzzer_v1.webp）+ 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v7" alt="铁板火候提醒器 v1.0" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v8" alt="铁板火候提醒器 v1.0" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -2811,7 +2831,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v7';
+    const ASSET_VER = 'v8';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -2831,11 +2851,13 @@
       // 绘本风结算全屏背景图（Day 1 温暖夜宵 / 深夜改装与常规晚间）
       settleDay1: './assets/bg_settle_day1.webp',
       settleInventor: './assets/bg_settle_inventor.webp',
-      // 结算与装备掉落 4 层 UI 美术组件
+      // 结算与装备掉落 6 张 UI 美术组件
       ui: {
         settlePanel: './assets/ui_settle_panel.webp',
         btnPrimary: './assets/ui_btn_primary.webp',
+        btnSecondary: './assets/ui_btn_secondary.webp',
         bannerReward: './assets/ui_banner_reward.webp',
+        progressTrack: './assets/ui_progress_track.webp',
         buzzerIcon: './assets/icon_buzzer_v1.webp'
       },
       // 剧情/主页/伙计角色头像
@@ -5334,7 +5356,9 @@
         ASSETS.settleInventor,
         ASSETS.ui.settlePanel,
         ASSETS.ui.btnPrimary,
+        ASSETS.ui.btnSecondary,
         ASSETS.ui.bannerReward,
+        ASSETS.ui.progressTrack,
         ASSETS.ui.buzzerIcon,
         ...ASSETS.customers,
         ASSETS.helperAvatar,
