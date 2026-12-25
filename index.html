@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=25" />
-  <link rel="preload" as="image" href="./assets/loading_title_frame.webp?v=25" />
-  <link rel="preload" as="image" href="./assets/loading_uncle.webp?v=25" />
-  <link rel="preload" as="image" href="./assets/loading_jianbing_icon.webp?v=25" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=25" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=27" />
+  <link rel="preload" as="image" href="./assets/loading_title_frame.webp?v=27" />
+  <link rel="preload" as="image" href="./assets/loading_uncle.webp?v=27" />
+  <link rel="preload" as="image" href="./assets/loading_jianbing_icon.webp?v=27" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=27" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1119,7 +1119,7 @@
       max-width: 295px;
       height: 40px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v25');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v27');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1366,7 +1366,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v25');
+      background-image: url('./assets/ui_settle_panel.webp?v=v27');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1385,7 +1385,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v25');
+      background-image: url('./assets/ui_banner_reward.webp?v=v27');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1470,7 +1470,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v25');
+      background-image: url('./assets/ui_progress_track.webp?v=v27');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1577,7 +1577,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v25');
+      background-image: url('./assets/ui_btn_primary.webp?v=v27');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1604,7 +1604,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v25');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v27');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1630,7 +1630,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v25');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v27');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -3018,7 +3018,7 @@
       width: 54%;
       max-width: 215px;
       aspect-ratio: 1 / 1;
-      background-image: url('./assets/ui_sticky_note.webp?v=v25');
+      background-image: url('./assets/ui_sticky_note.webp?v=v27');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -3185,11 +3185,10 @@
     }
     #tut-live-skip.show { display: block; }
 
-    /* ===== CBD 搏命篇（手术倒计时 3 天 / 目标 10 万）样式 ===== */
-    #screen-cbd-choice,
-    #screen-cbd-outcome {
+    /* ===== 后段收束：透支急诊 + 老街熟客上门凑钱 4 位熟客逐句谢幕（保留 32vh 底部面板） ===== */
+    #screen-end-bridge {
       padding: 0;
-      background-color: #141a22;
+      background-color: #14181e;
       background-size: 100% 100%;
       background-position: center top;
       background-repeat: no-repeat;
@@ -3197,97 +3196,45 @@
       -webkit-backdrop-filter: none;
       justify-content: flex-end;
       align-items: stretch;
+      transition: opacity 0.55s ease;
     }
-    .cbd-showcase-stage {
-      flex: 1;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding: calc(var(--safe-top) + 14px) 14px 10px;
+    #screen-end-bridge.is-switching { opacity: 0.25; }
+    .neighbors-curtain-row {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      pointer-events: none;
+      align-items: end;
+      justify-items: center;
+      padding: 0 2px;
     }
-    .cbd-cart-preview {
-      width: 62%;
-      max-width: 235px;
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
-    }
-    .cbd-pkg-strip {
-      width: 82%;
-      max-width: 295px;
-      background: rgba(20, 26, 36, 0.72);
-      border: 1.5px solid rgba(255, 214, 120, 0.55);
-      border-radius: 14px;
-      padding: 5px 8px;
-      text-align: center;
-    }
-    .cbd-pkg-strip img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: contain;
-    }
-    .cbd-pkg-caption {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #ffe8a8;
-      margin-top: 2px;
-    }
-    .cbd-order-tag {
+    .neighbors-curtain-row.show { display: grid; }
+    .neighbor-portrait {
+      width: 50px;
+      height: 54px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 8.5px;
-      font-weight: 900;
-      color: #5e2408;
-      background: rgba(255, 224, 130, 0.45);
-      border-radius: 6px;
-      padding: 1px 4px;
-      margin-bottom: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .cbd-order-tag img {
-      width: 16px;
-      height: 16px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-    #cbd-cart-corner-prop {
-      position: absolute;
-      right: 2.5%;
-      top: 40.5%;
-      width: 68px;
-      height: 68px;
-      z-index: 11;
-      pointer-events: none;
-      display: none;
-      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
-    }
-    #cbd-cart-corner-prop.active { display: block; }
-    #cbd-cart-corner-prop img { width: 100%; height: 100%; object-fit: contain; }
-    .cbd-disaster-npc-stage {
-      flex: 1;
-      width: 100%;
-      display: none;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 6px;
-      pointer-events: none;
+      opacity: 0.45;
+      transform: scale(0.9);
+      transition: transform 0.28s ease, opacity 0.28s ease, filter 0.28s ease;
+      filter: drop-shadow(0 0 3px rgba(255, 232, 185, 0.35));
     }
-    .cbd-disaster-npc-stage.show { display: flex; }
-    .cbd-disaster-npc-stage img {
-      height: min(44dvh, 300px);
-      width: auto;
+    .neighbor-portrait.active {
+      opacity: 1;
+      transform: scale(1.12);
+      filter: drop-shadow(0 0 6px rgba(255, 224, 130, 0.92)) drop-shadow(0 0 2px rgba(255, 248, 220, 0.85));
+    }
+    .neighbor-portrait img {
+      max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.65));
-      animation: warmNotePop 0.5s ease both;
+    }
+    .end-envelope-meta {
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffd87a;
+      text-align: center;
+      letter-spacing: 0.3px;
     }
 
     /* 飞行金币与飘字 */
@@ -3436,11 +3383,7 @@
       <!-- 加夜班凌晨冷蓝夜色遮罩 + 摊位角落夜宵袋图标 -->
       <div id="nightshift-tint" aria-hidden="true"></div>
       <div id="nightshift-bag-prop" aria-hidden="true">
-        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v25" alt="妻子夜宵备料袋" draggable="false" />
-      </div>
-      <!-- CBD 模式网红餐车角标 -->
-      <div id="cbd-cart-corner-prop" aria-hidden="true">
-        <img id="cbd-cart-corner-img" src="./assets/prop_cart_cbd.webp?v=v25" alt="CBD网红餐车" draggable="false" />
+        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v27" alt="妻子夜宵备料袋" draggable="false" />
       </div>
 
       <!-- Day 18 晚高峰温柔浮现的真结局触发按钮 -->
@@ -3450,8 +3393,8 @@
       <div id="tut-live-layer" aria-hidden="true">
         <div id="tut-pointer-group">
           <div class="tut-live-pill" id="tut-live-pill">1. 先点「面糊」摊饼</div>
-          <img class="tut-live-arrow" id="tut-live-arrow" src="./assets/ui_tut_arrow.webp?v=v25" alt="" draggable="false" />
-          <img class="tut-live-hand" id="tut-live-hand" src="./assets/ui_tut_hand_tap.webp?v=v25" alt="" draggable="false" />
+          <img class="tut-live-arrow" id="tut-live-arrow" src="./assets/ui_tut_arrow.webp?v=v27" alt="" draggable="false" />
+          <img class="tut-live-hand" id="tut-live-hand" src="./assets/ui_tut_hand_tap.webp?v=v27" alt="" draggable="false" />
         </div>
       </div>
       <button id="tut-live-skip" type="button">跳过指引 ⏭</button>
@@ -3615,13 +3558,13 @@
         </div>
         <!-- 后期「人间温暖」熟客祝福便利贴合集（ui_warm_note.webp） -->
         <div class="result-warm-notes-stage" id="result-warm-notes-stage">
-          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v25" alt="熟客祝福便利贴" draggable="false" />
+          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v27" alt="熟客祝福便利贴" draggable="false" />
         </div>
         <div class="storybook-dock">
           <!-- 第 2 层：云纹横幅（ui_banner_reward.webp） -->
           <div class="sb-banner">
             <div class="sb-banner-left">
-              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v25" alt="" draggable="false" />
+              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v27" alt="" draggable="false" />
               <span class="sb-banner-title" id="result-ribbon">收摊大吉！</span>
             </div>
             <span class="sb-net-pill" id="res-net-pill">净利 +¥0</span>
@@ -3632,7 +3575,7 @@
             <div class="sb-pnl-strip" id="res-pnl-list"></div>
             <div class="sb-hidden-med-line" id="res-hidden-med-line">
               <span class="sb-med-left">
-                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v25" alt="" draggable="false" />
+                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v27" alt="" draggable="false" />
                 <span id="res-med-label">药店</span>
               </span>
               <span id="res-med-amt">-¥38</span>
@@ -3739,7 +3682,7 @@
           <!-- 第 3 层：手绘小发明图标 + 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v25" alt="小发明" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v27" alt="小发明" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub" id="gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc" id="gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -3758,7 +3701,7 @@
         <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
         <div class="surgery-form-stage">
           <div class="consent-board">
-            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v25" alt="手术同意书" draggable="false" />
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v27" alt="手术同意书" draggable="false" />
             <div class="consent-title">手术同意书</div>
             <div class="consent-meta">
               <span>家属关系：配偶</span>
@@ -3884,10 +3827,10 @@
           <button class="tut-skip-top" id="btn-tut-skip" type="button">跳过 ⏭</button>
           <div class="panel-ribbon" style="margin-bottom:2px;">🥞 3 秒看懂怎么摊煎饼</div>
           <div class="tut-img-box">
-            <img id="tut-steps-img" src="./assets/ui_tut_griddle_steps.webp?v=v25" alt="摊煎饼4步图解" draggable="false" />
+            <img id="tut-steps-img" src="./assets/ui_tut_griddle_steps.webp?v=v27" alt="摊煎饼4步图解" draggable="false" />
           </div>
           <div class="tut-img-box">
-            <img id="tut-flame-img" src="./assets/ui_tut_flame_tips.webp?v=v25" alt="生金黄烤焦火候对照" draggable="false" />
+            <img id="tut-flame-img" src="./assets/ui_tut_flame_tips.webp?v=v27" alt="生金黄烤焦火候对照" draggable="false" />
           </div>
           <div class="tut-plain-tip">
             看顾客要啥料 → 浇面糊铺料 → 变金黄立刻出餐 → 别烤焦！
@@ -3896,50 +3839,25 @@
         </div>
       </div>
 
-      <!-- ===== 14. 手术倒计时 3 天二选一：留在老街 vs 闯进 CBD 写字楼（目标 ¥100,000） ===== -->
-      <div class="overlay-screen" id="screen-cbd-choice" style="z-index:76;">
-        <div class="cbd-showcase-stage">
-          <img class="cbd-cart-preview" id="cbd-choice-cart-img" src="./assets/prop_cart_cbd.webp?v=v25" alt="CBD网红包装餐车" draggable="false" />
-          <div class="cbd-pkg-strip">
-            <img id="cbd-choice-pkg-img" src="./assets/icon_cbd_packages.webp?v=v25" alt="CBD高价包装煎饼" draggable="false" />
-            <div class="cbd-pkg-caption">轻卡谷物 ¥48 · 农场直采 ¥68 · 黑椒回血 ¥98</div>
-          </div>
-        </div>
+      <!-- ===== 14. 后段收束：透支急诊代价结算 → 老街熟客上门凑钱与 4 位熟客逐句谢幕 ===== -->
+      <div class="overlay-screen" id="screen-end-bridge" style="z-index:77;">
         <div class="storybook-dock">
-          <div class="sb-banner centered">
-            <span class="sb-banner-title">⏱️ 手术倒计时 3 天 · 目标 ¥100,000</span>
+          <div class="sb-banner">
+            <span class="sb-banner-title" id="end-bridge-title">🏥 透支急诊 · 代价结算</span>
+            <span class="sb-net-pill neg" id="end-bridge-badge">急诊 -¥320</span>
           </div>
           <div class="sb-mid-block">
-            <div class="sb-quote">
-              “手术与治疗费一共要 ¥100,000，只剩 3 天。去 CBD 换上网红包装搏一把（每局 120 秒），还是留在老街稳稳守着她？”
+            <div class="neighbors-curtain-row" id="neighbors-curtain-row">
+              <div class="neighbor-portrait" data-nb="0"><img src="./assets/npc_neighbor_0.webp?v=v27" alt="外卖小哥" draggable="false" /></div>
+              <div class="neighbor-portrait" data-nb="1"><img src="./assets/npc_neighbor_1.webp?v=v27" alt="包子铺老板" draggable="false" /></div>
+              <div class="neighbor-portrait" data-nb="2"><img src="./assets/npc_neighbor_2.webp?v=v27" alt="老主顾阿姨" draggable="false" /></div>
+              <div class="neighbor-portrait" data-nb="3"><img src="./assets/npc_neighbor_3.webp?v=v27" alt="眼镜程序员" draggable="false" /></div>
             </div>
+            <div class="end-envelope-meta" id="end-bridge-meta"></div>
+            <div class="sb-quote" id="end-bridge-desc"></div>
           </div>
           <div class="sb-actions">
-            <div class="sb-primary-row">
-              <button class="sb-img-btn-sec-main show" id="btn-stay-oldstreet" type="button">🏠 留在老街守着她</button>
-              <button class="sb-img-btn" id="btn-go-cbd" type="button">🏙️ 闯进 CBD 拼 10 万！</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== 15. CBD 第 3 天意外事件 & 老街熟客温情托底收束 ===== -->
-      <div class="overlay-screen" id="screen-cbd-outcome" style="z-index:77;">
-        <div class="cbd-disaster-npc-stage" id="cbd-disaster-npc-stage">
-          <img id="cbd-disaster-npc-img" alt="" draggable="false" />
-        </div>
-        <div class="result-warm-notes-stage" id="cbd-warm-notes-stage">
-          <img class="warm-note-cluster" id="cbd-warm-notes-img" src="./assets/ui_warm_note.webp?v=v25" alt="老街熟客祝福便利贴" draggable="false" />
-        </div>
-        <div class="storybook-dock">
-          <div class="sb-banner centered">
-            <span class="sb-banner-title" id="cbd-outcome-title">⚠️ CBD 突发意外</span>
-          </div>
-          <div class="sb-mid-block">
-            <div class="sb-quote" id="cbd-outcome-desc"></div>
-          </div>
-          <div class="sb-actions">
-            <button class="sb-img-btn" id="btn-cbd-outcome-next" type="button">推车回到老街家里…</button>
+            <button class="sb-img-btn" id="btn-end-bridge-next" type="button">🚪 推着车，回到老街门口…</button>
           </div>
         </div>
       </div>
@@ -3954,7 +3872,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v25';
+    const ASSET_VER = 'v27';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -3984,6 +3902,15 @@
       settleIllnessForeshadow: './assets/bg_settle_illness_foreshadow.webp',
       settleSurgery: './assets/bg_settle_surgery.webp',
       settleWarmth: './assets/bg_settle_warmth.webp',
+      endCollapse: './assets/bg_end_collapse.webp',
+      endNeighborsDoor: './assets/bg_end_neighbors_door.webp',
+      neighborsStrip: './assets/npc_neighbors_strip.webp',
+      neighbors: [
+        './assets/npc_neighbor_0.webp',
+        './assets/npc_neighbor_1.webp',
+        './assets/npc_neighbor_2.webp',
+        './assets/npc_neighbor_3.webp'
+      ],
       endingWard: './assets/bg_ending_ward.webp',
       // 4 个「有意义的陪伴」轻互动专属 9:16 绘本背景图 + 透明动效叠图层
       companionHair: './assets/bg_companion_hair.webp',
@@ -3994,19 +3921,6 @@
       fxWalkLeaves: './assets/fx_walk_leaves.webp',
       fxCoatDraped: './assets/fx_coat_draped.webp',
       fxPorridgeSteam: './assets/fx_porridge_steam.webp',
-      // CBD 搏命篇专属素材（写字楼广场背景、网红餐车、3种高价包装、4位白领NPC）
-      cbdPlaza: './assets/bg_cbd_plaza.webp',
-      cbdCart: './assets/prop_cart_cbd.webp',
-      cbdPackagesSheet: './assets/icon_cbd_packages.webp',
-      cbdNpcGroup: './assets/npc_cbd_group.webp',
-      cbdNpcGroup2: './assets/npc_cbd_group_2.webp',
-      cbdPackages: ['./assets/cbd_pkg_0.webp', './assets/cbd_pkg_1.webp', './assets/cbd_pkg_2.webp'],
-      cbdCustomers: [
-        './assets/npc_cbd_0.webp', './assets/npc_cbd_1.webp', './assets/npc_cbd_2.webp',
-        './assets/npc_cbd_3.webp', './assets/npc_cbd_4.webp', './assets/npc_cbd_5.webp'
-      ],
-      cbdSecurity: './assets/npc_cbd_security.webp',
-      cbdRival: './assets/npc_cbd_rival.webp',
       // 结算、装备掉落、夜宵袋、便签纸、药费收据、祝福便利贴与手术同意书 UI 美术组件
       ui: {
         settlePanel: './assets/ui_settle_panel.webp',
@@ -4415,11 +4329,6 @@
         rentDebt: 0, // 宽限欠款（现金不足交租时自动记账，至少保留 ¥15 次日进货金，绝不卡死）
         wifeOvertimeUsed: false, // 第 1 月是否已用过 1 次妻子备料加夜班
         surgerySigned: false, // Day 14 手术同意书是否已签字
-        cbdChoiceMade: false, // 是否已完成手术倒计时 3 天「老街 vs CBD」二选一
-        cbdMode: false,       // 是否正处于 CBD 搏命篇（3天 / 120秒 / 目标10万）
-        cbdDay: 0,            // CBD 搏命篇第 1~3 天
-        cbdCash: 0,           // CBD 搏命篇目标 ¥100,000 现金计数
-        cbdFinished: false,   // CBD 搏命篇已收束回流老街温情
         earlyCheckupTriggered: false,
         medicalDebt: 0, // 阶段三预备医疗压力（提前检查大幅减轻）
         coins: 80, // 初始启动本金，供早市进货周转
@@ -4476,11 +4385,6 @@
           rentDebt: Math.max(0, Number(p.rentDebt) || 0),
           wifeOvertimeUsed: Boolean(p.wifeOvertimeUsed),
           surgerySigned: Boolean(p.surgerySigned),
-          cbdChoiceMade: Boolean(p.cbdChoiceMade),
-          cbdMode: Boolean(p.cbdMode),
-          cbdDay: Math.max(0, Number(p.cbdDay) || 0),
-          cbdCash: Math.max(0, Number(p.cbdCash) || 0),
-          cbdFinished: Boolean(p.cbdFinished),
           earlyCheckupTriggered: Boolean(p.earlyCheckupTriggered),
           medicalDebt: Math.max(0, Number(p.medicalDebt) || 0),
           coins: Math.max(0, Number(p.coins ?? 80)),
@@ -5101,8 +5005,7 @@
         eveningChoice: document.getElementById('screen-evening-choice'),
         memory: document.getElementById('screen-memory'),
         tutorial: document.getElementById('screen-tutorial'),
-        cbdChoice: document.getElementById('screen-cbd-choice'),
-        cbdOutcome: document.getElementById('screen-cbd-outcome')
+        endBridge: document.getElementById('screen-end-bridge')
       }
     };
 
@@ -5121,40 +5024,8 @@
     function getBasePrice() {
       return 8 + getRecipeBonus() + (state.marketStrategy?.priceDelta || 0);
     }
-    // CBD 搏命篇：3 种高价噱头包装 + 4 位写字楼白领 + 3 大必亏意外
-    const CBD_PACKAGES = [
-      { name: '轻卡谷物·黄金能量卷', price: 48, imgIdx: 0 },
-      { name: '农场直采·酥脆膳食纤维', price: 68, imgIdx: 1 },
-      { name: '黑椒烟熏·职场回血套餐', price: 98, imgIdx: 2 }
-    ];
-    const CBD_NPC_NAMES = ['焦虑总监', '精致白领', '熬夜码农', '赶会主管', '健身女白领', '网红探店博主'];
-    const CBD_DISASTERS = [
-      {
-        title: '🚫 意外：物业清退 · 天价违约金',
-        npcKey: 'cbdSecurity',
-        desc: '物业保安队长拿着对讲机和夹板突然带队清退：押金不退、天价违约金重罚，满车定制网红包装盒全砸在手里。拼命三天，兜里反倒空了大半。'
-      },
-      {
-        title: '📋 意外：同行恶意举报 · 食安查封停业',
-        npcKey: 'cbdRival',
-        desc: '隔壁竞品轻食店老板抱臂冷笑恶意举报，虽然咱食材干干净净，但查封核查期间营业额全部冻结。大叔只能拆下灯串，垂头丧气推车回家。'
-      },
-      {
-        title: '🚑 意外：连熬两天累倒 · 急诊医药费倒贴',
-        npcKey: null,
-        desc: '连续两天两夜没合眼，第 3 天下午大叔眼前一黑昏倒在写字楼广场前。醒来已经在急诊挂水，十万没凑够，反倒先贴进去一笔急诊医药费。'
-      }
-    ];
-
-    function getCbdPackageForOrder(orderItems) {
-      if (orderItems.length >= 5) return CBD_PACKAGES[2];
-      if (orderItems.length >= 4) return CBD_PACKAGES[1];
-      return CBD_PACKAGES[0];
-    }
-
-    // 按订单实际配料计算精准售价（老街 ¥8~16；CBD 噱头包装 ¥48 / ¥68 / ¥98）
+    // 按订单实际配料计算精准售价（基础面糊+鸡蛋 ¥8，薄脆+2/生菜+2/火腿+3/甜面酱+1，满配最高 ¥16 + 少量口碑/涨价调整）
     function calcOrderPrice(orderItems) {
-      if (saveData.cbdMode) return getCbdPackageForOrder(orderItems).price;
       let sum = orderItems.reduce((acc, id) => acc + (INGREDIENT_MAP[id]?.sellPrice || 0), 0);
       sum = Math.min(16, sum) + getRecipeBonus() + (state.marketStrategy?.priceDelta || 0);
       return Math.max(6, sum);
@@ -5443,17 +5314,6 @@
      * =====================================================================
      */
     function getLevelConfig(dayNum) {
-      if (saveData.cbdMode) {
-        // CBD 搏命篇：第 1 天~第 2 天前半段疯狂爆单，第 2 天后半段~第 3 天热度骤降客流稀疏
-        const isBoom = saveData.cbdDay === 1 || (saveData.cbdDay === 2 && state.timeLeft > 60);
-        return {
-          minIng: 2,
-          maxIng: 5,
-          basePatience: isBoom ? 18 : 13.5,
-          spawnMin: isBoom ? 1.0 : 4.2,
-          spawnMax: isBoom ? 1.7 : 6.4
-        };
-      }
       let minIng = 2, maxIng = 3;
       if (dayNum === 2) { minIng = 3; maxIng = 4; }
       else if (dayNum === 3) { minIng = 4; maxIng = 4; }
@@ -5495,35 +5355,14 @@
     }
 
     function spawnCustomerInSlot(slotIdx) {
-      // 若面糊彻底售罄，不再来新客（CBD 模式下自动补足食材，专注搏命曲线）
-      if (!saveData.cbdMode && (saveData.stock.batter || 0) <= 0) return;
+      // 若面糊彻底售罄，不再来新客
+      if ((saveData.stock.batter || 0) <= 0) return;
 
       const cfg = getLevelConfig(saveData.totalDays);
-      const isCbd = Boolean(saveData.cbdMode);
-      const isCbdBoom = isCbd && (saveData.cbdDay === 1 || (saveData.cbdDay === 2 && state.timeLeft > 60));
-      let profileIdx = 0;
-      if (isCbd) {
-        // 网红探店博主（idx=5）仅在第 1 天 ~ 第 2 天前半段出现，触发热度暴涨加速
-        const maxPool = isCbdBoom ? 6 : 5;
-        profileIdx = Math.floor(Math.random() * maxPool);
-      } else {
-        profileIdx = Math.floor(Math.random() * CUSTOMER_PROFILES.length);
-      }
-      const profile = isCbd
-        ? { name: CBD_NPC_NAMES[profileIdx], emoji: '🧑‍💼' }
-        : CUSTOMER_PROFILES[profileIdx];
-      let order = generateOrder(saveData.totalDays);
-      // 健身女白领（idx=4）高频点单「轻卡谷物·黄金能量卷」（¥48，2~3种料）
-      if (isCbd && profileIdx === 4 && Math.random() < 0.8) {
-        order = ['batter', 'egg', 'lettuce'];
-      }
-      // 网红探店博主（idx=5）到场触发“热度暴涨”客流加速
-      if (isCbd && profileIdx === 5) {
-        state.spawnCooldown = Math.min(state.spawnCooldown, 0.75);
-        showToast('📱 网红探店博主开直播！热度暴涨，客流加速！');
-      }
+      const profileIdx = Math.floor(Math.random() * CUSTOMER_PROFILES.length);
+      const profile = CUSTOMER_PROFILES[profileIdx];
+      const order = generateOrder(saveData.totalDays);
       const price = calcOrderPrice(order);
-      const cbdPkg = isCbd ? getCbdPackageForOrder(order) : null;
 
       const enterDir = slotIdx === 0 ? 'left' : slotIdx === 2 ? 'right' : (Math.random() > 0.5 ? 'left' : 'right');
       const cid = state.nextCustomerId++;
@@ -5535,8 +5374,6 @@
         emoji: profile.emoji,
         order,
         price,
-        cbdPkg,
-        isCbd,
         patience: cfg.basePatience,
         maxPatience: cfg.basePatience,
         enterDir,
@@ -5648,14 +5485,11 @@
      * =====================================================================
      */
     function applyStaticAssets() {
-      const activeBg = saveData.cbdMode ? ASSETS.cbdPlaza : ASSETS.background;
-      applyBgWithFallback(els.bgLayer, activeBg, els.shell, 'has-bg-art');
+      applyBgWithFallback(els.bgLayer, ASSETS.background, els.shell, 'has-bg-art');
       const baffle = document.getElementById('counter-baffle-layer');
-      if (baffle && activeBg) {
-        baffle.style.backgroundImage = `url('${resolveAssetUrl(activeBg)}')`;
+      if (baffle && ASSETS.background) {
+        baffle.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.background)}')`;
       }
-      const cbdProp = document.getElementById('cbd-cart-corner-prop');
-      if (cbdProp) cbdProp.classList.toggle('active', Boolean(saveData.cbdMode));
     }
 
     function renderIngredientsBar() {
@@ -5701,25 +5535,21 @@
     }
 
     function renderHud() {
-      if (saveData.cbdMode) {
-        els.hudLevel.textContent = `🏙️ CBD 第${saveData.cbdDay}/3天`;
-      } else {
-        els.hudLevel.textContent = `第${saveData.month}月·第${saveData.dayInMonth}天`;
-      }
+      els.hudLevel.textContent = `第${saveData.month}月·第${saveData.dayInMonth}天`;
       const sec = Math.ceil(Math.max(0, state.timeLeft));
-      els.hudTimer.textContent = state.tutorialLive ? '🎓 教学单' : `⏱ ${sec}s`;
-      els.hudTimer.classList.toggle('urgent', !state.tutorialLive && sec <= 10 && state.phase === 'playing');
+      els.hudTimer.textContent = `⏱ ${sec}s`;
+      els.hudTimer.classList.toggle('urgent', sec <= 10 && state.phase === 'playing');
 
       let heartsHtml = '';
       for (let i = 0; i < state.maxHearts; i++) {
         heartsHtml += `<span class="heart-icon ${i >= state.hearts ? 'lost' : ''}">❤️</span>`;
       }
       els.hudHearts.innerHTML = heartsHtml;
-      els.coinNum.textContent = saveData.cbdMode ? `${saveData.cbdCash.toLocaleString()}/10万` : saveData.coins;
+      els.coinNum.textContent = saveData.coins;
 
       const cart = getCartTier();
-      els.stallCartName.textContent = saveData.cbdMode ? 'CBD 网红餐车' : cart.name;
-      els.stallPriceHint.textContent = saveData.cbdMode ? '¥48~98' : `¥${getBasePrice()}`;
+      els.stallCartName.textContent = cart.name;
+      els.stallPriceHint.textContent = `¥${getBasePrice()}`;
 
       const hCount = getActiveHelperCount();
       els.helperLivePill.classList.toggle('active', hCount > 0);
@@ -5850,10 +5680,8 @@
         const moodCls = getCustomerMoodClass(ratio);
         const isMatch = !c.leaving && isGriddleMatchOrder(currentItems, c.order);
 
-        const moodOverride = !c.isCbd ? ASSETS.customerMoods?.[c.profileIdx] : null;
-        let avatarAsset = c.isCbd
-          ? (ASSETS.cbdCustomers[c.profileIdx] || ASSETS.cbdCustomers[0])
-          : (ASSETS.customers[c.profileIdx] || '');
+        const moodOverride = ASSETS.customerMoods?.[c.profileIdx];
+        let avatarAsset = ASSETS.customers[c.profileIdx] || '';
         if (c.leaving === 'happy' && moodOverride?.happy) avatarAsset = moodOverride.happy;
         else if (moodCls === 'mood-urgent' && moodOverride?.urgent) avatarAsset = moodOverride.urgent;
 
@@ -5878,19 +5706,14 @@
 
         const countCls = c.order.length >= 4 ? 'count-many' : c.order.length === 3 ? 'count-3' : '';
 
-        const cbdTagHtml = (c.isCbd && c.cbdPkg)
-          ? `<div class="cbd-order-tag"><img src="${resolveAssetUrl(ASSETS.cbdPackages[c.cbdPkg.imgIdx])}" alt="" draggable="false" /><span>${c.cbdPkg.name}</span></div>`
-          : '';
-
         return `
           <div class="customer-slot" data-slot="${idx}">
             <div class="customer-card ${cardAnimCls}">
               <div class="order-bubble ${isMatch ? 'ready-match' : ''}" data-serve-slot="${idx}">
                 <div class="order-header-row">
-                  <span class="order-label-left">${isMatch ? '✅ 出餐!' : (c.isCbd ? 'CBD套餐' : '点单')}</span>
+                  <span class="order-label-left">${isMatch ? '✅ 出餐!' : '点单'}</span>
                   <span class="order-price-corner">¥${c.price}</span>
                 </div>
-                ${cbdTagHtml}
                 <div class="order-items ${countCls}">${chipsHtml}</div>
                 <div class="patience-wrap">
                   <div class="patience-bar ${moodCls}" data-patience-slot="${idx}" style="width:${(ratio * 100).toFixed(1)}%;"></div>
@@ -6122,30 +5945,15 @@
       const speedTip = (customer.patience / customer.maxPatience) > 0.65 ? 1 : 0;
       const comboTip = state.combo >= 6 ? 2 : state.combo >= 3 ? 1 : 0;
       const overtimeTip = saveData.rentPending ? 1 : 0;
-      let orderTip = speedTip + comboTip + getCartTier().tipBonus + overtimeTip;
-      let rewardCoins = orderRev + orderTip;
-
-      // CBD 搏命篇“先暴富、后必亏”曲线：Day 1 ~ Day 2 前半段随机爆单冲向 ¥50,000~¥70,000；后半段回归惨淡并被高额扣费反噬
-      if (saveData.cbdMode) {
-        const isBoom = saveData.cbdDay === 1 || (saveData.cbdDay === 2 && state.timeLeft > 60);
-        if (isBoom && saveData.cbdCash < 72000) {
-          const viralBonus = 1350 + Math.floor(Math.random() * 1450);
-          rewardCoins = orderRev + viralBonus;
-          orderTip = viralBonus;
-        } else {
-          rewardCoins = orderRev;
-          orderTip = 0;
-        }
-        saveData.cbdCash = Math.min(89000, (saveData.cbdCash || 0) + rewardCoins);
-      } else {
-        saveData.coins += rewardCoins;
-      }
-
+      const orderTip = speedTip + comboTip + getCartTier().tipBonus + overtimeTip;
+      const rewardCoins = orderRev + orderTip;
       const rewardScore = rewardCoins * 10;
+
       state.dayRevenue += orderRev;
       state.dayTips += orderTip;
       state.earnedCoins += rewardCoins;
       state.score += rewardScore;
+      saveData.coins += rewardCoins;
 
       // 预埋熟客隐藏好感计数（仅金黄成色且不缺料时 +1，无任何 UI 提示）
       const regKey = REGULAR_AFFINITY_MAP[customer.profileIdx];
@@ -6226,16 +6034,6 @@
       // Day 14 强制触发特殊关卡：「手术签字日」（跳过常规早市与摆摊流程）
       if (saveData.totalDays === 14 && !saveData.surgerySigned) {
         openSurgeryDayScreen();
-        return;
-      }
-      // 手术签字后（Day 15 起）：若尚未做过「老街 vs CBD 10万搏命」抉择，先弹出分支选择
-      if (saveData.surgerySigned && !saveData.cbdChoiceMade) {
-        openCbdChoiceScreen();
-        return;
-      }
-      // 处于 CBD 搏命篇时：跳过老街早市，直接保底供货进入 120 秒写字楼广场营业
-      if (saveData.cbdMode) {
-        startCbdShift();
         return;
       }
       // 月底加夜班托底局：直接跳过早市采购，由妻子免费备好夜宵料
@@ -6395,78 +6193,6 @@
 
       startDayShift();
       showToast('💛 妻子递来备好的夜宵袋，一分钱没让你多花。');
-    }
-
-    function openCbdChoiceScreen() {
-      state.phase = 'cbdChoice';
-      if (ASSETS.cbdPlaza) {
-        els.screens.cbdChoice.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.cbdPlaza)}')`;
-      }
-      showScreen('cbdChoice');
-    }
-
-    function startCbdShift() {
-      SoundFX.unlock();
-      state.dayPurchaseSpend = 0;
-      state.marketStrategy = { priceDelta: 0, patienceMult: 1, spawnMult: 1, label: 'CBD 搏命档' };
-      // CBD 备齐网红定制食材，保证 120 秒不断料
-      INGREDIENTS.forEach(ing => {
-        saveData.stock[ing.id] = Math.max(saveData.stock[ing.id] || 0, 28);
-      });
-      persistSave(saveData);
-      applyStaticAssets();
-      startDayShift();
-      state.timeLeft = 120; // CBD 单局时长 120 秒（2 分钟）
-      renderHud();
-      if (saveData.cbdDay === 1) {
-        showToast('🏙️ CBD 第 1 天：白领图新鲜疯狂排长队！（120秒）');
-      } else if (saveData.cbdDay === 2) {
-        showToast('🏙️ CBD 第 2 天：趁热度还在，冲刺 ¥100,000！');
-      } else {
-        showToast('🏙️ CBD 最后一天：热度骤降，物业与包装费压顶…');
-      }
-    }
-
-    function openCbdDisasterScreen() {
-      state.phase = 'cbdOutcome';
-      const disaster = CBD_DISASTERS[Math.floor(Math.random() * CBD_DISASTERS.length)];
-      state.cbdOutcomeStage = 'disaster';
-      if (ASSETS.cbdPlaza) {
-        els.screens.cbdOutcome.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.cbdPlaza)}')`;
-      }
-      document.getElementById('cbd-warm-notes-stage').classList.remove('show');
-      const npcStage = document.getElementById('cbd-disaster-npc-stage');
-      const npcImg = document.getElementById('cbd-disaster-npc-img');
-      if (disaster.npcKey && ASSETS[disaster.npcKey]) {
-        npcImg.src = resolveAssetUrl(ASSETS[disaster.npcKey]);
-        npcStage.classList.add('show');
-      } else {
-        npcStage.classList.remove('show');
-      }
-      document.getElementById('cbd-outcome-title').textContent = disaster.title;
-      document.getElementById('cbd-outcome-desc').textContent = disaster.desc;
-      document.getElementById('btn-cbd-outcome-next').textContent = '推着车，垂头丧气回到老街家里…';
-      SoundFX.levelFail();
-      showScreen('cbdOutcome');
-    }
-
-    function showCbdOldStreetRescue() {
-      state.cbdOutcomeStage = 'rescue';
-      document.getElementById('cbd-disaster-npc-stage').classList.remove('show');
-      if (ASSETS.settleWarmth) {
-        els.screens.cbdOutcome.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.settleWarmth)}')`;
-      }
-      document.getElementById('cbd-warm-notes-stage').classList.add('show');
-      document.getElementById('cbd-outcome-title').textContent = '🏮 回到老街 · 敲门声响个不停';
-      document.getElementById('cbd-outcome-desc').textContent =
-        '外卖小哥、老主顾阿姨、眼镜程序员、隔壁包子铺老板，把大家凑好的手术费信封和手写便签塞进大叔手里：“叔，CBD 靠不住，老街的烟火气永远托着你！”';
-      document.getElementById('btn-cbd-outcome-next').textContent = '🌙 带着大家的温暖，去病房陪她';
-      SoundFX.upgrade();
-      saveData.cbdMode = false;
-      saveData.cbdFinished = true;
-      saveData.totalDays = 18;
-      persistSave(saveData);
-      applyStaticAssets();
     }
 
     function startDayShift() {
@@ -6764,69 +6490,6 @@
       const effectiveCleared = (isDay1FirstRun || isHospitalArc || isDay18Arc) ? true : cleared;
       state.lastDayCleared = effectiveCleared;
 
-      // ===== CBD 搏命篇专属 3 天结账曲线（先暴富、后必亏，第 3 天触发 3 大意外 → 老街温情收束） =====
-      if (saveData.cbdMode) {
-        const curCbdDay = saveData.cbdDay || 1;
-        // Day 2~3 扣除高额物业场地费 + 网红高价包装耗材费 + 退单罚款，确保第 3 天绝不达 10 万
-        let cbdFees = 0;
-        let feeNote = '';
-        if (curCbdDay === 1) {
-          saveData.cbdCash = Math.max(saveData.cbdCash, 28000 + Math.floor(Math.random() * 11000));
-          cbdFees = 4800;
-          feeNote = 'CBD 网红摊位首日入场费与高价包装耗材 -¥4,800';
-        } else if (curCbdDay === 2) {
-          cbdFees = 16800;
-          feeNote = '物业加收场地费 + 包装积压 + 退单罚款 -¥16,800';
-        } else {
-          cbdFees = 28500;
-          feeNote = '物业违约扣款 + 包装全损 + 退单赔偿 -¥28,500';
-        }
-        saveData.cbdCash = Math.max(12000, Math.min(86000, saveData.cbdCash - cbdFees));
-
-        if (curCbdDay >= 3) {
-          persistSave(saveData);
-          openCbdDisasterScreen();
-          return;
-        }
-
-        saveData.cbdDay = curCbdDay + 1;
-        persistSave(saveData);
-
-        els.screens.result.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.cbdPlaza)}')`;
-        document.getElementById('result-sticky-stage').classList.remove('show');
-        document.getElementById('result-warm-notes-stage').classList.remove('show');
-        document.getElementById('res-banner-bag-icon').classList.remove('show');
-        document.getElementById('result-ribbon').textContent = `🏙️ CBD 第 ${curCbdDay}/3 天收摊`;
-        const netPill = document.getElementById('res-net-pill');
-        netPill.textContent = `距 10 万还差 ¥${(100000 - saveData.cbdCash).toLocaleString()}`;
-        netPill.classList.add('neg');
-        const subEl = document.getElementById('result-subtitle');
-        subEl.style.display = 'block';
-        subEl.textContent = curCbdDay === 1
-          ? `🔥 首日爆火！白领排队抢购网红煎饼，累计冲上 ¥${saveData.cbdCash.toLocaleString()}！（${feeNote}）`
-          : `⚠️ 下午热度骤降，退单和物业费开始反噬…（${feeNote}）`;
-        document.getElementById('res-pnl-list').innerHTML = `
-          <div class="sb-pnl-cell"><div class="sb-pnl-k">出餐数</div><div class="sb-pnl-v pos">${state.servedCount}份</div></div>
-          <div class="sb-pnl-cell"><div class="sb-pnl-k">CBD 营收</div><div class="sb-pnl-v pos">+¥${state.earnedCoins.toLocaleString()}</div></div>
-          <div class="sb-pnl-cell"><div class="sb-pnl-k">物业/包装</div><div class="sb-pnl-v neg">-¥${cbdFees.toLocaleString()}</div></div>
-          <div class="sb-pnl-cell"><div class="sb-pnl-k">累计筹款</div><div class="sb-pnl-v">¥${saveData.cbdCash.toLocaleString()}</div></div>
-        `;
-        document.getElementById('res-hidden-med-line').classList.remove('show');
-        document.getElementById('res-warmth-line').classList.remove('show');
-        const cbdPct = Math.min(92, Math.round((saveData.cbdCash / 100000) * 100));
-        document.getElementById('res-bill-label').textContent = '🎯 手术费目标';
-        document.getElementById('res-bill-nums').textContent = `¥${saveData.cbdCash.toLocaleString()}/¥100,000`;
-        document.getElementById('res-bill-fill').style.width = `${cbdPct}%`;
-        document.getElementById('res-record-badge').style.display = 'none';
-        document.getElementById('btn-care-wife').classList.remove('show');
-        document.getElementById('res-sub-links').style.display = 'none';
-        const primaryBtn = document.getElementById('btn-result-primary');
-        primaryBtn.textContent = `🏙️ 继续 CBD 第 ${saveData.cbdDay} 天搏命（120秒）`;
-        primaryBtn.dataset.action = 'play';
-        showScreen('result');
-        return;
-      }
-
       // 每日生鲜损耗机制：常规营业日剩余「面糊/生菜」按 50% 损耗；加夜班（rentPending）免隔夜损耗
       const isOvertime = Boolean(saveData.rentPending);
       const remBatter = saveData.stock.batter || 0;
@@ -7093,6 +6756,11 @@
         primaryBtn.dataset.action = 'evening_choice';
         primaryBtn.dataset.isRentShort = isMonthEnd ? '1' : '0';
         primaryBtn.dataset.afterChoice = isMonthEnd ? 'rent' : 'home';
+      } else if (completedDay === 17 && effectiveCleared) {
+        careBtn.classList.remove('show');
+        subLinks.style.display = 'none';
+        primaryBtn.textContent = '🌙 收摊回家，明天就是第 18 天…';
+        primaryBtn.dataset.action = 'end_bridge';
       } else if (isAbsentArc && effectiveCleared) {
         careBtn.classList.add('show');
         careBtn.dataset.nextAction = isMonthEnd ? 'rent' : (saveData.totalDays === 14 && !saveData.surgerySigned ? 'surgery' : 'home');
@@ -7365,6 +7033,93 @@
         fxImg.style.transform = 'translate3d(0, -10px, 0) scale(1.06)';
         vignette.className = 'mode-warm';
         revealFinalText();
+      }
+    }
+
+    // ===== 后段收束：透支急诊代价结算 → 老街熟客上门凑钱与 4 位熟客逐句谢幕 =====
+    const NEIGHBOR_CURTAIN_LINES = [
+      {
+        idx: 0,
+        badge: '信封 +¥800',
+        meta: '🛵 外卖小哥 · 站点兄弟一起凑的手术费',
+        line: '“叔，兄弟们天天吃您摊的饼，阿姨做手术这点心意您一定收下！”'
+      },
+      {
+        idx: 1,
+        badge: '信封 +¥1,200',
+        meta: '🥟 包子铺老板 · 老街摊主们一起凑的份子',
+        line: '“咱们一条街起早贪黑的老伙计，你修好我喇叭还没收钱呢，难关一起扛！”'
+      },
+      {
+        idx: 2,
+        badge: '信封 +¥600',
+        meta: '👵 老主顾阿姨 · 邻里爱心与热乎煮鸡蛋',
+        line: '“孩子别哭，这是大家凑的手术费和煮鸡蛋，阿姨准能平平安安出院！”'
+      },
+      {
+        idx: 3,
+        badge: '信封 +¥1,000',
+        meta: '💻 眼镜程序员 · 写字楼拼单群众筹红包',
+        line: '“前辈，不写代码也照样了不起。明天您安心陪阿姨，摊子咱们替您惦记着！”'
+      }
+    ];
+
+    function openEndCollapseScreen() {
+      state.phase = 'endBridge';
+      state.endBridgeStep = -1; // -1 = 透支急诊代价结算；0..3 = 4 位熟客逐句谢幕
+      const el = els.screens.endBridge;
+      el.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.endCollapse)}')`;
+      document.getElementById('neighbors-curtain-row').classList.remove('show');
+      document.getElementById('end-bridge-title').textContent = '🏥 透支急诊 · 代价结算';
+      const badge = document.getElementById('end-bridge-badge');
+      badge.textContent = '急诊 -¥320';
+      badge.classList.add('neg');
+      saveData.coins = Math.max(0, saveData.coins - 320);
+      persistSave(saveData);
+      document.getElementById('end-bridge-meta').textContent = '急诊挂水与医药费 -¥320 · 单靠硬撑终究扛不住无常';
+      document.getElementById('end-bridge-desc').textContent =
+        '连熬几天医院陪床又强撑出摊，眼前一黑倒在走廊里。看着空了的纸盒和守在脚边的旺财，大叔第一次红了眼眶。';
+      document.getElementById('btn-end-bridge-next').textContent = '🚪 推着车，回到老街门口…';
+      SoundFX.levelFail();
+      showScreen('endBridge');
+    }
+
+    function renderNeighborCurtainStep(stepIdx) {
+      state.endBridgeStep = stepIdx;
+      const item = NEIGHBOR_CURTAIN_LINES[stepIdx];
+      document.getElementById('neighbors-curtain-row').classList.add('show');
+      document.querySelectorAll('#neighbors-curtain-row .neighbor-portrait').forEach(p => {
+        p.classList.toggle('active', Number(p.dataset.nb) === stepIdx);
+      });
+      document.getElementById('end-bridge-title').textContent = '🏮 老街熟客上门 · 凑齐手术费信封';
+      const badge = document.getElementById('end-bridge-badge');
+      badge.textContent = item.badge;
+      badge.classList.remove('neg');
+      document.getElementById('end-bridge-meta').textContent = item.meta;
+      document.getElementById('end-bridge-desc').textContent = item.line;
+      document.getElementById('btn-end-bridge-next').textContent = stepIdx < NEIGHBOR_CURTAIN_LINES.length - 1
+        ? `💬 听下一位老街坊说（${stepIdx + 1}/4）▶`
+        : '🌙 带着大家的温暖，去病房陪她';
+      SoundFX.click();
+    }
+
+    function advanceEndBridge() {
+      const el = els.screens.endBridge;
+      if (state.endBridgeStep === -1) {
+        // 淡入转场至老街熟客上门凑钱
+        el.classList.add('is-switching');
+        setTimeout(() => {
+          el.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.endNeighborsDoor)}')`;
+          saveData.coins += 3600;
+          persistSave(saveData);
+          renderNeighborCurtainStep(0);
+          SoundFX.upgrade();
+          el.classList.remove('is-switching');
+        }, 320);
+      } else if (state.endBridgeStep < NEIGHBOR_CURTAIN_LINES.length - 1) {
+        renderNeighborCurtainStep(state.endBridgeStep + 1);
+      } else {
+        openTrueEndingScreen();
       }
     }
 
@@ -7944,6 +7699,7 @@
         const btn = e.currentTarget;
         const action = btn.dataset.action;
         if (action === 'gadget') openGadgetDropScreen(btn.dataset.gadgetId || 'buzzer', btn.dataset.afterGadget || 'home');
+        else if (action === 'end_bridge') openEndCollapseScreen();
         else if (action === 'evening_choice') openEveningChoiceScreen(btn.dataset.isRentShort === '1', btn.dataset.afterChoice || 'home');
         else if (action === 'overtime') startOvertimeShift();
         else if (action === 'surgery') openSurgeryDayScreen();
@@ -8016,34 +7772,7 @@
       holdBtn.addEventListener('pointercancel', cancelSurgeryHold);
 
       document.getElementById('btn-surgery-done').addEventListener('click', () => {
-        if (!saveData.cbdChoiceMade) openCbdChoiceScreen();
-        else openHomeScreen();
-      });
-
-      // CBD 搏命篇二选一 & 第 3 天意外/老街温情收束
-      document.getElementById('btn-stay-oldstreet').addEventListener('click', () => {
-        saveData.cbdChoiceMade = true;
-        saveData.cbdMode = false;
-        persistSave(saveData);
-        SoundFX.click();
-        showToast('🏠 留在老街，稳稳守着她');
         openHomeScreen();
-      });
-      document.getElementById('btn-go-cbd').addEventListener('click', () => {
-        saveData.cbdChoiceMade = true;
-        saveData.cbdMode = true;
-        saveData.cbdDay = 1;
-        saveData.cbdCash = Math.max(saveData.coins || 0, 1200);
-        persistSave(saveData);
-        SoundFX.upgrade();
-        startCbdShift();
-      });
-      document.getElementById('btn-cbd-outcome-next').addEventListener('click', () => {
-        if (state.cbdOutcomeStage === 'disaster') {
-          showCbdOldStreetRescue();
-        } else {
-          openTrueEndingScreen();
-        }
       });
       document.getElementById('btn-equip-gadget').addEventListener('click', () => {
         const gid = state.pendingGadgetId || 'buzzer';
@@ -8195,6 +7924,7 @@
         el.addEventListener('pointercancel', cancelMemHold);
       });
 
+      document.getElementById('btn-end-bridge-next').addEventListener('click', advanceEndBridge);
       document.getElementById('btn-tut-start').addEventListener('click', beginLiveTutorial);
       document.getElementById('btn-tut-skip').addEventListener('click', () => finishLiveTutorial(true));
       document.getElementById('tut-live-skip').addEventListener('click', () => finishLiveTutorial(true));
@@ -8295,6 +8025,10 @@
         ASSETS.settleIllnessForeshadow,
         ASSETS.settleSurgery,
         ASSETS.settleWarmth,
+        ASSETS.endCollapse,
+        ASSETS.endNeighborsDoor,
+        ASSETS.neighborsStrip,
+        ...ASSETS.neighbors,
         ASSETS.endingWard,
         ASSETS.companionHair,
         ASSETS.companionWalk,
@@ -8324,15 +8058,6 @@
         ASSETS.ui.tutArrow,
         ASSETS.ui.tutGriddleSteps,
         ASSETS.ui.tutFlameTips,
-        ASSETS.cbdPlaza,
-        ASSETS.cbdCart,
-        ASSETS.cbdPackagesSheet,
-        ASSETS.cbdNpcGroup,
-        ASSETS.cbdNpcGroup2,
-        ASSETS.cbdSecurity,
-        ASSETS.cbdRival,
-        ...ASSETS.cbdPackages,
-        ...ASSETS.cbdCustomers,
         ...ASSETS.customers,
         ASSETS.helperAvatar,
         ASSETS.props.scallions,
