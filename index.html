@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=5" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=5" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=5" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=6" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=6" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=6" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1081,6 +1081,172 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
+
+    /* ===== 绘本插图结算页与装备掉落页（全屏 9:16 插图 + 严格贴底 32%~35% 深色毛玻璃卡片） ===== */
+    #screen-result,
+    #screen-gadget {
+      padding: 0;
+      background-color: #1c100a;
+      background-size: 100% 100%;
+      background-position: center top;
+      background-repeat: no-repeat;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      justify-content: flex-end;
+      align-items: stretch;
+    }
+
+    .storybook-dock {
+      width: 100%;
+      max-height: 35%;
+      background: rgba(24, 12, 6, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 2px solid rgba(255, 206, 86, 0.78);
+      border-radius: 20px 20px 0 0;
+      padding: 10px 12px calc(var(--safe-bottom) + 10px);
+      color: #fff6dc;
+      box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    .sb-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .sb-title-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(180deg, #d92626, #9c1212);
+      color: #fff1b8;
+      border: 1.5px solid var(--gold-main);
+      border-radius: 99px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .sb-net-pill {
+      font-size: 13px;
+      font-weight: 900;
+      color: #7dffaa;
+      background: rgba(16, 66, 30, 0.78);
+      border: 1px solid rgba(125, 255, 170, 0.55);
+      border-radius: 99px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+    .sb-net-pill.neg {
+      color: #ff9e9e;
+      background: rgba(96, 18, 18, 0.78);
+      border-color: rgba(255, 130, 130, 0.55);
+    }
+
+    .sb-quote {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffe9b3;
+      line-height: 1.38;
+      text-align: left;
+    }
+
+    /* 4 列紧凑收支胶囊条 */
+    .sb-pnl-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .sb-pnl-cell {
+      background: rgba(255, 246, 224, 0.1);
+      border: 1px solid rgba(255, 214, 118, 0.28);
+      border-radius: 8px;
+      padding: 4px 3px;
+      text-align: center;
+    }
+    .sb-pnl-k { font-size: 9px; color: rgba(255, 232, 185, 0.78); font-weight: 700; }
+    .sb-pnl-v { font-size: 12px; font-weight: 900; margin-top: 1px; color: #fff3cc; }
+    .sb-pnl-v.pos { color: #7dffaa; }
+    .sb-pnl-v.neg { color: #ff9c8a; }
+
+    .sb-bill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffe4a8;
+    }
+    .sb-bill-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .sb-bill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f39c12, #2ecc71);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .sb-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 1px;
+    }
+    .sb-actions .primary-btn {
+      padding: 9px 12px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+    .sb-sub-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .sb-sub-btn {
+      border: 1.5px solid rgba(255, 216, 128, 0.65);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffefc2;
+      background: rgba(78, 34, 12, 0.72);
+      cursor: pointer;
+    }
+    .sb-sub-btn:active { transform: scale(0.96); }
+
+    /* 装备掉落页紧凑横向头栏 */
+    .sb-gadget-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .sb-gadget-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 35% 30%, #fff7cc 0%, #ffc426 62%, #d47a00 100%);
+      border: 2.5px solid #ffefc2;
+      box-shadow: 0 0 18px rgba(255, 200, 48, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      animation: gadgetDropPop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    .sb-gadget-title { font-size: 16px; font-weight: 900; color: #ffe37a; line-height: 1.2; }
+    .sb-gadget-sub { font-size: 10px; font-weight: 700; color: rgba(255, 232, 185, 0.85); margin-top: 2px; }
 
     /* PvZ 式通关掉落装备卡片 */
     .gadget-card-emblem {
@@ -2472,29 +2638,30 @@
         </div>
       </div>
 
-      <!-- ===== 4. 每日打烊透明结算界面 ===== -->
+      <!-- ===== 4. 每日打烊绘本结算界面（全屏插图 + 贴底 32%~35% 深色毛玻璃卡片） ===== -->
       <div class="overlay-screen" id="screen-result">
-        <div class="panel-card">
-          <div class="panel-ribbon" id="result-ribbon">收摊大吉！</div>
-          <div id="result-subtitle" style="font-size:12px;font-weight:800;color:#8c4212;margin-bottom:8px;">
-            今天顾客好评如潮！
+        <div class="storybook-dock">
+          <div class="sb-head-row">
+            <span class="sb-title-pill" id="result-ribbon">收摊大吉！</span>
+            <span class="sb-net-pill" id="res-net-pill">净利 +¥0</span>
           </div>
-          <div class="ledger-list" id="res-pnl-list"></div>
-          <div class="bill-progress-box" id="res-bill-progress">
-            <div class="bill-progress-head">
-              <span id="res-bill-label">🏠 距离月底账单</span>
-              <span id="res-bill-nums">¥0 / ¥278</span>
-            </div>
-            <div class="bill-progress-track">
-              <div class="bill-progress-fill" id="res-bill-fill" style="width:0%;"></div>
-            </div>
+          <div class="sb-quote" id="result-subtitle">今天顾客好评如潮！</div>
+          <div class="sb-pnl-strip" id="res-pnl-list"></div>
+          <div class="sb-bill-row" id="res-bill-progress">
+            <span id="res-bill-label">🏠 距月底账单</span>
+            <div class="sb-bill-track"><div class="sb-bill-fill" id="res-bill-fill" style="width:0%;"></div></div>
+            <span id="res-bill-nums">¥0/¥278</span>
           </div>
-          <div id="res-record-badge" style="display:none;margin-bottom:8px;color:#c82323;font-weight:900;font-size:12px;">
+          <div id="res-record-badge" style="display:none;color:#ffd84d;font-weight:900;font-size:11px;text-align:center;">
             🎉 刷新本地最高分纪录！
           </div>
-          <button class="primary-btn" id="btn-result-primary">🔥 继续下一天</button>
-          <button class="secondary-btn" id="btn-goto-shop">🛠️ 升级摊车</button>
-          <button class="secondary-btn" id="btn-result-home">🏠 返回主页面</button>
+          <div class="sb-actions">
+            <button class="primary-btn" id="btn-result-primary">🔥 继续下一天</button>
+            <div class="sb-sub-row">
+              <button class="sb-sub-btn" id="btn-goto-shop">🛠️ 升级摊车</button>
+              <button class="sb-sub-btn" id="btn-result-home">🏠 返回主页面</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2548,17 +2715,22 @@
         </div>
       </div>
 
-      <!-- ===== 8. PvZ 式通关掉落装备卡片（Day 1 专属掉落） ===== -->
+      <!-- ===== 8. PvZ 式通关掉落装备卡片（全屏深夜改装绘本 + 贴底毛玻璃卡片） ===== -->
       <div class="overlay-screen" id="screen-gadget" style="z-index:75;">
-        <div class="panel-card">
-          <div class="panel-ribbon">💡 夜间改装 · 获得新装备！</div>
-          <div class="gadget-card-emblem">⏱️🔔</div>
-          <div class="gadget-title">铁板火候提醒器 v1.0</div>
-          <div class="gadget-origin">大叔连夜用旧蜂鸣器 + 简单定时逻辑改装</div>
-          <div class="howto-strip" style="font-weight:800;text-align:center;">
+        <div class="storybook-dock">
+          <div class="sb-gadget-row">
+            <div class="sb-gadget-icon">⏱️🔔</div>
+            <div>
+              <div class="sb-gadget-title">铁板火候提醒器 v1.0</div>
+              <div class="sb-gadget-sub">💡 大叔连夜用旧蜂鸣器 + 简单定时逻辑改装</div>
+            </div>
+          </div>
+          <div class="sb-quote">
             “从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”
           </div>
-          <button class="primary-btn" id="btn-equip-gadget">✨ 装上铁板，迎接第 2 天！</button>
+          <div class="sb-actions">
+            <button class="primary-btn" id="btn-equip-gadget">✨ 装上铁板，迎接第 2 天！</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2572,7 +2744,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v5';
+    const ASSET_VER = 'v6';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -2589,6 +2761,9 @@
       openingComic: './assets/opening_comic.webp',
       // 主页面温暖小屋+三轮车背景图
       homeBg: './assets/home_bg.webp',
+      // 绘本风结算全屏背景图（Day 1 温暖夜宵 / 深夜改装与常规晚间）
+      settleDay1: './assets/bg_settle_day1.webp',
+      settleInventor: './assets/bg_settle_inventor.webp',
       // 剧情/主页/伙计角色头像
       wifeAvatar: './assets/wife_avatar.webp',
       dogAvatar: './assets/dog_avatar.webp',
@@ -4502,55 +4677,47 @@
       }
       persistSave(saveData);
 
+      // 挂载全屏绘本插图背景（Day 1 用温暖夜宵图，常规晚间用深夜改装图）
+      const resultScreen = els.screens.result;
+      const settleBgUrl = isDay1FirstRun ? ASSETS.settleDay1 : ASSETS.settleInventor;
+      if (settleBgUrl) {
+        resultScreen.style.backgroundImage = `url('${resolveAssetUrl(settleBgUrl)}')`;
+      }
+
       document.getElementById('result-ribbon').textContent = isDay1FirstRun
-        ? '🌙 第 1 天收摊啦！'
+        ? '🌙 第 1 天收摊'
         : effectiveCleared
-          ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官啦！` : `🎉 第 ${saveData.month} 月第 ${Math.max(1, saveData.dayInMonth - (isMonthEnd ? 0 : 1))} 天收摊！`)
-          : `😢 红心耗尽 · 提前收摊`;
+          ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官` : `🎉 第 ${saveData.month} 月第 ${Math.max(1, saveData.dayInMonth - (isMonthEnd ? 0 : 1))} 天`)
+          : `😢 提前收摊`;
+
+      const netPill = document.getElementById('res-net-pill');
+      netPill.textContent = `当日净利 ${netProfit >= 0 ? '+' : ''}¥${netProfit}`;
+      netPill.classList.toggle('neg', netProfit < 0);
+
       document.getElementById('result-subtitle').textContent = isDay1FirstRun
-        ? '💛 老婆轻声安慰：“焦一点也挺脆的呀，第一天已经很厉害了。”'
+        ? '💛 老婆：“焦一点也挺脆的呀，第一天已经很厉害了。”'
         : effectiveCleared
-          ? `共出餐 ${state.servedCount} 份 · 最高连击 x${state.maxCombo}（鸡蛋/火腿/薄脆/甜面酱已跨天留存）`
+          ? `卖出 ${state.servedCount} 份 · 连击 x${state.maxCombo}${lostBatter + lostLettuce > 0 ? ` · 生鲜损耗(糊-${lostBatter}/菜-${lostLettuce})` : ' · 零生鲜浪费！'}`
           : '赚到的金币与耐储食材已保留，明天早市合理备货再战！';
 
-      // 透明化每日打烊收支明细单
-      const wasteNote = (lostBatter > 0 || lostLettuce > 0)
-        ? `面糊 -${lostBatter}份 · 生菜 -${lostLettuce}份（未用完生鲜损耗50%）`
-        : '面糊与生菜全卖光，零生鲜浪费！';
-
+      // 紧凑 4 列收支条（严格收拢在底部 32%~35% 卡片内，绝不挡上方 2/3 绘本画面）
       const pnlEl = document.getElementById('res-pnl-list');
       pnlEl.innerHTML = `
-        <div class="ledger-row">
-          <div>
-            <div class="ledger-item-name">💰 总营业额（卖出 ${state.servedCount} 份）</div>
-            <div class="ledger-item-note">实打实摊饼收入（基础 ¥8 起）</div>
-          </div>
-          <div class="ledger-item-amt" style="color:#1b8a3c;">+¥${state.dayRevenue}</div>
+        <div class="sb-pnl-cell">
+          <div class="sb-pnl-k">营业额(${state.servedCount}份)</div>
+          <div class="sb-pnl-v pos">+¥${state.dayRevenue}</div>
         </div>
-        <div class="ledger-row">
-          <div>
-            <div class="ledger-item-name">🧺 今日食材进货成本</div>
-            <div class="ledger-item-note">早市现付进货花费</div>
-          </div>
-          <div class="ledger-item-amt">-¥${state.dayPurchaseSpend}</div>
+        <div class="sb-pnl-cell">
+          <div class="sb-pnl-k">早市进货</div>
+          <div class="sb-pnl-v neg">-¥${state.dayPurchaseSpend}</div>
         </div>
-        <div class="ledger-row">
-          <div>
-            <div class="ledger-item-name">🥬 生鲜损耗价值</div>
-            <div class="ledger-item-note">${wasteNote}</div>
-          </div>
-          <div class="ledger-item-amt">${freshWasteValue > 0 ? `-¥${freshWasteValue}` : '¥0'}</div>
+        <div class="sb-pnl-cell">
+          <div class="sb-pnl-k">生鲜损耗</div>
+          <div class="sb-pnl-v ${freshWasteValue > 0 ? 'neg' : ''}">${freshWasteValue > 0 ? `-¥${freshWasteValue}` : '¥0'}</div>
         </div>
-        <div class="ledger-row">
-          <div>
-            <div class="ledger-item-name">💛 顾客小费</div>
-            <div class="ledger-item-note">出餐快 / 连击 / 摊车外观奖励</div>
-          </div>
-          <div class="ledger-item-amt" style="color:#1b8a3c;">+¥${state.dayTips}</div>
-        </div>
-        <div class="ledger-total-row">
-          <span>📊 当日净利润</span>
-          <span style="color:${netProfit >= 0 ? '#15803d' : '#c62828'};">${netProfit >= 0 ? '+' : ''}¥${netProfit}</span>
+        <div class="sb-pnl-cell">
+          <div class="sb-pnl-k">顾客小费</div>
+          <div class="sb-pnl-v pos">+¥${state.dayTips}</div>
         </div>
       `;
 
@@ -4558,9 +4725,9 @@
       const bill = getMonthlyBill();
       const pct = Math.min(100, Math.round((saveData.coins / Math.max(1, bill.total)) * 100));
       document.getElementById('res-bill-label').textContent = saveData.coins >= bill.total
-        ? `✅ 第 ${saveData.month} 月底账单已备齐！`
-        : `🏠 距第 ${saveData.month} 月底账单还差 ¥${bill.total - saveData.coins}`;
-      document.getElementById('res-bill-nums').textContent = `¥${saveData.coins} / ¥${bill.total}`;
+        ? `✅ 月底账单已备齐`
+        : `🏠 距月底账单`;
+      document.getElementById('res-bill-nums').textContent = `¥${saveData.coins}/¥${bill.total}`;
       document.getElementById('res-bill-fill').style.width = `${pct}%`;
 
       document.getElementById('res-record-badge').style.display = isNewRecord ? 'block' : 'none';
@@ -4573,7 +4740,7 @@
         primaryBtn.textContent = `📒 打开第 ${saveData.month} 月家庭小账本（¥${bill.total}）`;
         primaryBtn.dataset.action = 'rent';
       } else if (effectiveCleared) {
-        primaryBtn.textContent = `🔥 进入第 ${saveData.month} 月第 ${saveData.dayInMonth} 天早市`;
+        primaryBtn.textContent = `🔥 进入第 ${saveData.month} 月第 ${saveData.dayInMonth} 天`;
         primaryBtn.dataset.action = 'play';
       } else {
         primaryBtn.textContent = '🔄 重新去早市备货开摊';
@@ -4585,6 +4752,9 @@
 
     function openGadgetDropScreen() {
       state.phase = 'gadget';
+      if (ASSETS.settleInventor) {
+        els.screens.gadget.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.settleInventor)}')`;
+      }
       SoundFX.upgrade();
       showScreen('gadget');
     }
@@ -5082,6 +5252,8 @@
 
       // 次要资源：进入主界面后后台静默懒加载
       const lazyList = [
+        ASSETS.settleDay1,
+        ASSETS.settleInventor,
         ...ASSETS.customers,
         ASSETS.helperAvatar,
         ASSETS.props.scallions,
