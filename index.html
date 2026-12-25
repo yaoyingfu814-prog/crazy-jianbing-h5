@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=24" />
-  <link rel="preload" as="image" href="./assets/loading_title_frame.webp?v=24" />
-  <link rel="preload" as="image" href="./assets/loading_uncle.webp?v=24" />
-  <link rel="preload" as="image" href="./assets/loading_jianbing_icon.webp?v=24" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=24" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=25" />
+  <link rel="preload" as="image" href="./assets/loading_title_frame.webp?v=25" />
+  <link rel="preload" as="image" href="./assets/loading_uncle.webp?v=25" />
+  <link rel="preload" as="image" href="./assets/loading_jianbing_icon.webp?v=25" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=25" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1119,7 +1119,7 @@
       max-width: 295px;
       height: 40px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v24');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v25');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1366,7 +1366,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v24');
+      background-image: url('./assets/ui_settle_panel.webp?v=v25');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1385,7 +1385,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v24');
+      background-image: url('./assets/ui_banner_reward.webp?v=v25');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1470,7 +1470,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v24');
+      background-image: url('./assets/ui_progress_track.webp?v=v25');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1577,7 +1577,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v24');
+      background-image: url('./assets/ui_btn_primary.webp?v=v25');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1604,7 +1604,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v24');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v25');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1630,7 +1630,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v24');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v25');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -3018,7 +3018,7 @@
       width: 54%;
       max-width: 215px;
       aspect-ratio: 1 / 1;
-      background-image: url('./assets/ui_sticky_note.webp?v=v24');
+      background-image: url('./assets/ui_sticky_note.webp?v=v25');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -3272,6 +3272,23 @@
     }
     #cbd-cart-corner-prop.active { display: block; }
     #cbd-cart-corner-prop img { width: 100%; height: 100%; object-fit: contain; }
+    .cbd-disaster-npc-stage {
+      flex: 1;
+      width: 100%;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 6px;
+      pointer-events: none;
+    }
+    .cbd-disaster-npc-stage.show { display: flex; }
+    .cbd-disaster-npc-stage img {
+      height: min(44dvh, 300px);
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.65));
+      animation: warmNotePop 0.5s ease both;
+    }
 
     /* 飞行金币与飘字 */
     .fly-coin {
@@ -3419,11 +3436,11 @@
       <!-- 加夜班凌晨冷蓝夜色遮罩 + 摊位角落夜宵袋图标 -->
       <div id="nightshift-tint" aria-hidden="true"></div>
       <div id="nightshift-bag-prop" aria-hidden="true">
-        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v24" alt="妻子夜宵备料袋" draggable="false" />
+        <img id="nightshift-bag-prop-img" src="./assets/icon_nightshift_bag.webp?v=v25" alt="妻子夜宵备料袋" draggable="false" />
       </div>
       <!-- CBD 模式网红餐车角标 -->
       <div id="cbd-cart-corner-prop" aria-hidden="true">
-        <img id="cbd-cart-corner-img" src="./assets/prop_cart_cbd.webp?v=v24" alt="CBD网红餐车" draggable="false" />
+        <img id="cbd-cart-corner-img" src="./assets/prop_cart_cbd.webp?v=v25" alt="CBD网红餐车" draggable="false" />
       </div>
 
       <!-- Day 18 晚高峰温柔浮现的真结局触发按钮 -->
@@ -3433,8 +3450,8 @@
       <div id="tut-live-layer" aria-hidden="true">
         <div id="tut-pointer-group">
           <div class="tut-live-pill" id="tut-live-pill">1. 先点「面糊」摊饼</div>
-          <img class="tut-live-arrow" id="tut-live-arrow" src="./assets/ui_tut_arrow.webp?v=v24" alt="" draggable="false" />
-          <img class="tut-live-hand" id="tut-live-hand" src="./assets/ui_tut_hand_tap.webp?v=v24" alt="" draggable="false" />
+          <img class="tut-live-arrow" id="tut-live-arrow" src="./assets/ui_tut_arrow.webp?v=v25" alt="" draggable="false" />
+          <img class="tut-live-hand" id="tut-live-hand" src="./assets/ui_tut_hand_tap.webp?v=v25" alt="" draggable="false" />
         </div>
       </div>
       <button id="tut-live-skip" type="button">跳过指引 ⏭</button>
@@ -3598,13 +3615,13 @@
         </div>
         <!-- 后期「人间温暖」熟客祝福便利贴合集（ui_warm_note.webp） -->
         <div class="result-warm-notes-stage" id="result-warm-notes-stage">
-          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v24" alt="熟客祝福便利贴" draggable="false" />
+          <img class="warm-note-cluster" id="result-warm-notes-img" src="./assets/ui_warm_note.webp?v=v25" alt="熟客祝福便利贴" draggable="false" />
         </div>
         <div class="storybook-dock">
           <!-- 第 2 层：云纹横幅（ui_banner_reward.webp） -->
           <div class="sb-banner">
             <div class="sb-banner-left">
-              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v24" alt="" draggable="false" />
+              <img class="sb-banner-icon" id="res-banner-bag-icon" src="./assets/icon_nightshift_bag.webp?v=v25" alt="" draggable="false" />
               <span class="sb-banner-title" id="result-ribbon">收摊大吉！</span>
             </div>
             <span class="sb-net-pill" id="res-net-pill">净利 +¥0</span>
@@ -3615,7 +3632,7 @@
             <div class="sb-pnl-strip" id="res-pnl-list"></div>
             <div class="sb-hidden-med-line" id="res-hidden-med-line">
               <span class="sb-med-left">
-                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v24" alt="" draggable="false" />
+                <img class="sb-med-icon" id="res-med-icon" src="./assets/prop_hospital_receipt.webp?v=v25" alt="" draggable="false" />
                 <span id="res-med-label">药店</span>
               </span>
               <span id="res-med-amt">-¥38</span>
@@ -3722,7 +3739,7 @@
           <!-- 第 3 层：手绘小发明图标 + 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v24" alt="小发明" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v25" alt="小发明" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub" id="gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc" id="gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -3741,7 +3758,7 @@
         <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
         <div class="surgery-form-stage">
           <div class="consent-board">
-            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v24" alt="手术同意书" draggable="false" />
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v25" alt="手术同意书" draggable="false" />
             <div class="consent-title">手术同意书</div>
             <div class="consent-meta">
               <span>家属关系：配偶</span>
@@ -3867,10 +3884,10 @@
           <button class="tut-skip-top" id="btn-tut-skip" type="button">跳过 ⏭</button>
           <div class="panel-ribbon" style="margin-bottom:2px;">🥞 3 秒看懂怎么摊煎饼</div>
           <div class="tut-img-box">
-            <img id="tut-steps-img" src="./assets/ui_tut_griddle_steps.webp?v=v24" alt="摊煎饼4步图解" draggable="false" />
+            <img id="tut-steps-img" src="./assets/ui_tut_griddle_steps.webp?v=v25" alt="摊煎饼4步图解" draggable="false" />
           </div>
           <div class="tut-img-box">
-            <img id="tut-flame-img" src="./assets/ui_tut_flame_tips.webp?v=v24" alt="生金黄烤焦火候对照" draggable="false" />
+            <img id="tut-flame-img" src="./assets/ui_tut_flame_tips.webp?v=v25" alt="生金黄烤焦火候对照" draggable="false" />
           </div>
           <div class="tut-plain-tip">
             看顾客要啥料 → 浇面糊铺料 → 变金黄立刻出餐 → 别烤焦！
@@ -3882,9 +3899,9 @@
       <!-- ===== 14. 手术倒计时 3 天二选一：留在老街 vs 闯进 CBD 写字楼（目标 ¥100,000） ===== -->
       <div class="overlay-screen" id="screen-cbd-choice" style="z-index:76;">
         <div class="cbd-showcase-stage">
-          <img class="cbd-cart-preview" id="cbd-choice-cart-img" src="./assets/prop_cart_cbd.webp?v=v24" alt="CBD网红包装餐车" draggable="false" />
+          <img class="cbd-cart-preview" id="cbd-choice-cart-img" src="./assets/prop_cart_cbd.webp?v=v25" alt="CBD网红包装餐车" draggable="false" />
           <div class="cbd-pkg-strip">
-            <img id="cbd-choice-pkg-img" src="./assets/icon_cbd_packages.webp?v=v24" alt="CBD高价包装煎饼" draggable="false" />
+            <img id="cbd-choice-pkg-img" src="./assets/icon_cbd_packages.webp?v=v25" alt="CBD高价包装煎饼" draggable="false" />
             <div class="cbd-pkg-caption">轻卡谷物 ¥48 · 农场直采 ¥68 · 黑椒回血 ¥98</div>
           </div>
         </div>
@@ -3908,8 +3925,11 @@
 
       <!-- ===== 15. CBD 第 3 天意外事件 & 老街熟客温情托底收束 ===== -->
       <div class="overlay-screen" id="screen-cbd-outcome" style="z-index:77;">
+        <div class="cbd-disaster-npc-stage" id="cbd-disaster-npc-stage">
+          <img id="cbd-disaster-npc-img" alt="" draggable="false" />
+        </div>
         <div class="result-warm-notes-stage" id="cbd-warm-notes-stage">
-          <img class="warm-note-cluster" id="cbd-warm-notes-img" src="./assets/ui_warm_note.webp?v=v24" alt="老街熟客祝福便利贴" draggable="false" />
+          <img class="warm-note-cluster" id="cbd-warm-notes-img" src="./assets/ui_warm_note.webp?v=v25" alt="老街熟客祝福便利贴" draggable="false" />
         </div>
         <div class="storybook-dock">
           <div class="sb-banner centered">
@@ -3934,7 +3954,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v24';
+    const ASSET_VER = 'v25';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -3979,8 +3999,14 @@
       cbdCart: './assets/prop_cart_cbd.webp',
       cbdPackagesSheet: './assets/icon_cbd_packages.webp',
       cbdNpcGroup: './assets/npc_cbd_group.webp',
+      cbdNpcGroup2: './assets/npc_cbd_group_2.webp',
       cbdPackages: ['./assets/cbd_pkg_0.webp', './assets/cbd_pkg_1.webp', './assets/cbd_pkg_2.webp'],
-      cbdCustomers: ['./assets/npc_cbd_0.webp', './assets/npc_cbd_1.webp', './assets/npc_cbd_2.webp', './assets/npc_cbd_3.webp'],
+      cbdCustomers: [
+        './assets/npc_cbd_0.webp', './assets/npc_cbd_1.webp', './assets/npc_cbd_2.webp',
+        './assets/npc_cbd_3.webp', './assets/npc_cbd_4.webp', './assets/npc_cbd_5.webp'
+      ],
+      cbdSecurity: './assets/npc_cbd_security.webp',
+      cbdRival: './assets/npc_cbd_rival.webp',
       // 结算、装备掉落、夜宵袋、便签纸、药费收据、祝福便利贴与手术同意书 UI 美术组件
       ui: {
         settlePanel: './assets/ui_settle_panel.webp',
@@ -5101,18 +5127,21 @@
       { name: '农场直采·酥脆膳食纤维', price: 68, imgIdx: 1 },
       { name: '黑椒烟熏·职场回血套餐', price: 98, imgIdx: 2 }
     ];
-    const CBD_NPC_NAMES = ['焦虑总监', '精致白领', '熬夜码农', '赶会主管'];
+    const CBD_NPC_NAMES = ['焦虑总监', '精致白领', '熬夜码农', '赶会主管', '健身女白领', '网红探店博主'];
     const CBD_DISASTERS = [
       {
         title: '🚫 意外：物业清退 · 天价违约金',
-        desc: 'CBD 物业以“影响写字楼形象”为由突然清退：押金不退、天价违约金重罚，满车定制网红包装盒全砸在手里。拼命三天，兜里反倒空了大半。'
+        npcKey: 'cbdSecurity',
+        desc: '物业保安队长拿着对讲机和夹板突然带队清退：押金不退、天价违约金重罚，满车定制网红包装盒全砸在手里。拼命三天，兜里反倒空了大半。'
       },
       {
-        title: '📋 意外：同行恶意举报 · 查封冻结',
-        desc: '隔壁高价轻食店恶意举报，虽然咱食材干干净净，但查封核查期间营业额全部冻结。大叔只能把网红灯串一根根拆下来，垂头丧气推车回家。'
+        title: '📋 意外：同行恶意举报 · 食安查封停业',
+        npcKey: 'cbdRival',
+        desc: '隔壁竞品轻食店老板抱臂冷笑恶意举报，虽然咱食材干干净净，但查封核查期间营业额全部冻结。大叔只能拆下灯串，垂头丧气推车回家。'
       },
       {
-        title: '🚑 意外：连熬两天累倒 · 急诊倒贴',
+        title: '🚑 意外：连熬两天累倒 · 急诊医药费倒贴',
+        npcKey: null,
         desc: '连续两天两夜没合眼，第 3 天下午大叔眼前一黑昏倒在写字楼广场前。醒来已经在急诊挂水，十万没凑够，反倒先贴进去一笔急诊医药费。'
       }
     ];
@@ -5471,13 +5500,28 @@
 
       const cfg = getLevelConfig(saveData.totalDays);
       const isCbd = Boolean(saveData.cbdMode);
-      const profileIdx = isCbd
-        ? Math.floor(Math.random() * CBD_NPC_NAMES.length)
-        : Math.floor(Math.random() * CUSTOMER_PROFILES.length);
+      const isCbdBoom = isCbd && (saveData.cbdDay === 1 || (saveData.cbdDay === 2 && state.timeLeft > 60));
+      let profileIdx = 0;
+      if (isCbd) {
+        // 网红探店博主（idx=5）仅在第 1 天 ~ 第 2 天前半段出现，触发热度暴涨加速
+        const maxPool = isCbdBoom ? 6 : 5;
+        profileIdx = Math.floor(Math.random() * maxPool);
+      } else {
+        profileIdx = Math.floor(Math.random() * CUSTOMER_PROFILES.length);
+      }
       const profile = isCbd
         ? { name: CBD_NPC_NAMES[profileIdx], emoji: '🧑‍💼' }
         : CUSTOMER_PROFILES[profileIdx];
-      const order = generateOrder(saveData.totalDays);
+      let order = generateOrder(saveData.totalDays);
+      // 健身女白领（idx=4）高频点单「轻卡谷物·黄金能量卷」（¥48，2~3种料）
+      if (isCbd && profileIdx === 4 && Math.random() < 0.8) {
+        order = ['batter', 'egg', 'lettuce'];
+      }
+      // 网红探店博主（idx=5）到场触发“热度暴涨”客流加速
+      if (isCbd && profileIdx === 5) {
+        state.spawnCooldown = Math.min(state.spawnCooldown, 0.75);
+        showToast('📱 网红探店博主开直播！热度暴涨，客流加速！');
+      }
       const price = calcOrderPrice(order);
       const cbdPkg = isCbd ? getCbdPackageForOrder(order) : null;
 
@@ -6391,6 +6435,14 @@
         els.screens.cbdOutcome.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.cbdPlaza)}')`;
       }
       document.getElementById('cbd-warm-notes-stage').classList.remove('show');
+      const npcStage = document.getElementById('cbd-disaster-npc-stage');
+      const npcImg = document.getElementById('cbd-disaster-npc-img');
+      if (disaster.npcKey && ASSETS[disaster.npcKey]) {
+        npcImg.src = resolveAssetUrl(ASSETS[disaster.npcKey]);
+        npcStage.classList.add('show');
+      } else {
+        npcStage.classList.remove('show');
+      }
       document.getElementById('cbd-outcome-title').textContent = disaster.title;
       document.getElementById('cbd-outcome-desc').textContent = disaster.desc;
       document.getElementById('btn-cbd-outcome-next').textContent = '推着车，垂头丧气回到老街家里…';
@@ -6400,6 +6452,7 @@
 
     function showCbdOldStreetRescue() {
       state.cbdOutcomeStage = 'rescue';
+      document.getElementById('cbd-disaster-npc-stage').classList.remove('show');
       if (ASSETS.settleWarmth) {
         els.screens.cbdOutcome.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.settleWarmth)}')`;
       }
@@ -8275,6 +8328,9 @@
         ASSETS.cbdCart,
         ASSETS.cbdPackagesSheet,
         ASSETS.cbdNpcGroup,
+        ASSETS.cbdNpcGroup2,
+        ASSETS.cbdSecurity,
+        ASSETS.cbdRival,
         ...ASSETS.cbdPackages,
         ...ASSETS.cbdCustomers,
         ...ASSETS.customers,
