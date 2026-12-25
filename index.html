@@ -3332,6 +3332,180 @@
       100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
     }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== SECRET_WARP_START（临时关卡快捷通道，后续可整段删除） ===== */
+    .secret-warp-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(14, 11, 9, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .secret-warp-modal.open {
+      display: flex;
+      animation: fadeIn 0.16s ease;
+    }
+    .secret-warp-card {
+      width: 100%;
+      max-width: 344px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #27201a 0%, #1a1511 100%);
+      border: 1px solid rgba(255, 214, 138, 0.32);
+      border-radius: 16px;
+      padding: 14px;
+      color: #fff6e8;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+    }
+    .secret-warp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .secret-warp-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffd57e;
+    }
+    .secret-warp-head-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .sw-mini-btn {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 224, 168, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f6ead6;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .sw-lock-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sw-input-row {
+      display: flex;
+      gap: 6px;
+    }
+    .sw-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 214, 138, 0.35);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff6e8;
+      font-size: 14px;
+      letter-spacing: 2px;
+      outline: none;
+    }
+    .sw-input:focus {
+      border-color: #ffd57e;
+    }
+    .sw-input.shake {
+      animation: shakeX 0.28s ease;
+      border-color: #ff6b6b;
+    }
+    .sw-btn-primary {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 0;
+      background: linear-gradient(135deg, #f3a93c, #d97706);
+      color: #1f1407;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sw-err {
+      font-size: 11px;
+      color: #ff8a8a;
+      min-height: 15px;
+    }
+    .sw-section-label {
+      font-size: 11px;
+      color: #d8c6ae;
+      margin: 10px 0 6px;
+      font-weight: 700;
+    }
+    .sw-mode-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .sw-mode-btn {
+      padding: 6px 4px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 224, 168, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #eee2d0;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sw-mode-btn.active {
+      background: rgba(243, 169, 60, 0.24);
+      border-color: #f3a93c;
+      color: #ffe3a3;
+    }
+    .sw-day-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .sw-day-btn {
+      padding: 7px 4px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 224, 168, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff6e8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+    .sw-day-btn small {
+      font-size: 9px;
+      font-weight: 500;
+      color: #f3c87b;
+    }
+    .sw-day-btn.is-current {
+      border-color: #5cd68d;
+      background: rgba(92, 214, 141, 0.18);
+    }
+    .sw-special-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .sw-special-btn {
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 224, 168, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffefd4;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .sw-custom-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    /* ===== SECRET_WARP_END ===== */
   </style>
 </head>
 <body>
@@ -3861,6 +4035,56 @@
           </div>
         </div>
       </div>
+
+      <!-- ===== SECRET_WARP_START（临时关卡快捷通道） ===== -->
+      <div class="secret-warp-modal" id="secret-warp-modal" aria-hidden="true">
+        <div class="secret-warp-card">
+          <div class="secret-warp-head">
+            <div class="secret-warp-title">🗝️ 快捷跳关通道（临时）</div>
+            <div class="secret-warp-head-btns">
+              <button class="sw-mini-btn" id="sw-btn-lock" type="button" style="display:none;">🔒 锁定</button>
+              <button class="sw-mini-btn" id="sw-btn-close" type="button">✕ 关闭</button>
+            </div>
+          </div>
+
+          <div class="sw-lock-box" id="sw-lock-view">
+            <div style="font-size:11px;color:#d8c6ae;">请输入临时通道密码以解锁任意关卡直达：</div>
+            <div class="sw-input-row">
+              <input class="sw-input" id="sw-pass-input" type="password" inputmode="numeric" maxlength="12" placeholder="输入通道密码…" autocomplete="off" />
+              <button class="sw-btn-primary" id="sw-pass-submit" type="button">验证</button>
+            </div>
+            <div class="sw-err" id="sw-pass-err"></div>
+          </div>
+
+          <div id="sw-panel-view" style="display:none;">
+            <div class="sw-section-label">1. 跳关后进入方式</div>
+            <div class="sw-mode-row" id="sw-mode-row">
+              <button class="sw-mode-btn active" type="button" data-mode="shift">🔥 直接开摊</button>
+              <button class="sw-mode-btn" type="button" data-mode="market">🧺 早市进货</button>
+              <button class="sw-mode-btn" type="button" data-mode="home">🏠 回到主页</button>
+            </div>
+
+            <div class="sw-section-label">2. 任意天数直达（自动同步月份、解锁项与安全库存）</div>
+            <div class="sw-day-grid" id="sw-day-grid"></div>
+            <div class="sw-custom-row">
+              <input class="sw-input" id="sw-custom-day" type="number" min="1" max="99" placeholder="自定义天数 (1~99)" style="letter-spacing:0;font-size:12px;" />
+              <button class="sw-btn-primary" id="sw-custom-go" type="button">直达</button>
+            </div>
+
+            <div class="sw-section-label">3. 关键剧情 / 节点直达 &amp; 调试补给</div>
+            <div class="sw-special-grid">
+              <button class="sw-special-btn" type="button" data-special="surgery">📜 Day 14 手术同意书</button>
+              <button class="sw-special-btn" type="button" data-special="companion">💛 陪伴轻互动事件</button>
+              <button class="sw-special-btn" type="button" data-special="collapse">🏥 倒下→邻里敲门</button>
+              <button class="sw-special-btn" type="button" data-special="ending">🌅 真结局病房</button>
+              <button class="sw-special-btn" type="button" data-special="rent">📒 月末家庭账本</button>
+              <button class="sw-special-btn" type="button" data-special="coins">🪙 补发 +¥500 试玩金</button>
+              <button class="sw-special-btn" type="button" data-special="cbd" style="grid-column:span 2;text-align:center;">🎨 打开 CBD 8槽独立预览页</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ===== SECRET_WARP_END ===== -->
     </div>
   </div>
 
@@ -8185,6 +8409,7 @@
       applyStaticAssets();
       renderIngredientsBar();
       bindEvents();
+      initSecretWarpPortal();
       state.griddles = Array.from({ length: getGriddleCount() }, createEmptyGriddle);
       renderHud();
       renderGriddles();
@@ -8199,6 +8424,214 @@
       });
       requestAnimationFrame(gameLoop);
     }
+
+    /* ===== SECRET_WARP_START（临时关卡快捷通道逻辑，后续可整段删除） ===== */
+    function initSecretWarpPortal() {
+      const SECRET_PASS = '5201314';
+      const SESSION_KEY = 'jb_secret_warp_ok';
+      const modal = document.getElementById('secret-warp-modal');
+      const lockView = document.getElementById('sw-lock-view');
+      const panelView = document.getElementById('sw-panel-view');
+      const passInput = document.getElementById('sw-pass-input');
+      const passErr = document.getElementById('sw-pass-err');
+      const lockBtn = document.getElementById('sw-btn-lock');
+      const dayGrid = document.getElementById('sw-day-grid');
+      if (!modal || !dayGrid) return;
+
+      let warpMode = 'shift';
+      const DAY_TAGS = {
+        1: '新手开摊',
+        2: '火候提醒',
+        3: '第1月末',
+        4: '喇叭BGM',
+        5: '小发明',
+        6: '第2月末',
+        7: '缺席伏笔',
+        10: '暗流药单',
+        12: '第4月末',
+        14: '手术签字',
+        15: '陪床疲惫',
+        18: '晚高峰终局'
+      };
+
+      const isUnlocked = () => {
+        try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) { return false; }
+      };
+
+      const renderDayButtons = () => {
+        dayGrid.innerHTML = '';
+        for (let d = 1; d <= 18; d++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sw-day-btn' + (saveData.totalDays === d ? ' is-current' : '');
+          btn.innerHTML = `<span>第 ${d} 天</span><small>${DAY_TAGS[d] || `第${Math.floor((d - 1) / DAYS_PER_MONTH) + 1}月`}</small>`;
+          btn.addEventListener('click', () => jumpToDay(d));
+          dayGrid.appendChild(btn);
+        }
+      };
+
+      const syncModalView = () => {
+        const ok = isUnlocked();
+        lockView.style.display = ok ? 'none' : 'flex';
+        panelView.style.display = ok ? 'block' : 'none';
+        lockBtn.style.display = ok ? 'inline-block' : 'none';
+        passErr.textContent = '';
+        if (ok) {
+          renderDayButtons();
+        } else {
+          passInput.value = '';
+          setTimeout(() => passInput.focus(), 60);
+        }
+      };
+
+      const openWarpModal = () => {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        syncModalView();
+      };
+
+      const closeWarpModal = () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      };
+
+      const applyDayState = (targetDay) => {
+        const d = Math.max(1, Math.min(99, Math.floor(Number(targetDay) || 1)));
+        saveData.totalDays = d;
+        saveData.month = Math.floor((d - 1) / DAYS_PER_MONTH) + 1;
+        saveData.dayInMonth = ((d - 1) % DAYS_PER_MONTH) + 1;
+        saveData.seenOpening = true;
+        saveData.seenTutorial = d >= 2;
+        saveData.unlockedHeatTimer = d >= 2;
+        saveData.bgmUnlocked = d >= 5;
+        saveData.surgerySigned = d >= 15;
+        saveData.rentPending = false;
+        if (saveData.coins < 120) saveData.coins = 180;
+        const minStock = { batter: 14, egg: 14, crispy: 10, ham: 10, lettuce: 10, sauce: 12 };
+        Object.keys(minStock).forEach((k) => {
+          if ((saveData.stock[k] || 0) < minStock[k]) saveData.stock[k] = minStock[k];
+        });
+        persistSave(saveData);
+        return d;
+      };
+
+      const jumpToDay = (targetDay) => {
+        const d = applyDayState(targetDay);
+        closeWarpModal();
+        if (warpMode === 'shift') {
+          startDayShift();
+          showToast(`🗝️ 已直达第 ${d} 天营业现场`);
+        } else if (warpMode === 'market') {
+          openMorningMarket();
+          showToast(`🗝️ 已直达第 ${d} 天早市采购`);
+        } else {
+          openHomeScreen();
+          showToast(`🗝️ 已跳转至第 ${d} 天主页面`);
+        }
+      };
+
+      const verifyPass = () => {
+        if (passInput.value.trim() === SECRET_PASS) {
+          try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+          syncModalView();
+          showToast('🔓 快捷通道已解锁');
+        } else {
+          passErr.textContent = '密码不对，请重试';
+          passInput.classList.remove('shake');
+          void passInput.offsetWidth;
+          passInput.classList.add('shake');
+          passInput.select();
+        }
+      };
+
+      // 隐藏触发器：连续点击指定隐藏口子 5 次（2.5 秒内）打开
+      const bindHiddenTrigger = (el) => {
+        if (!el) return;
+        let taps = 0;
+        let timer = null;
+        el.addEventListener('click', () => {
+          taps += 1;
+          clearTimeout(timer);
+          if (taps >= 5) {
+            taps = 0;
+            openWarpModal();
+            return;
+          }
+          timer = setTimeout(() => { taps = 0; }, 2500);
+        });
+      };
+
+      bindHiddenTrigger(document.getElementById('home-date-pill'));
+      bindHiddenTrigger(document.querySelector('.home-brand-title'));
+      bindHiddenTrigger(document.getElementById('hud-level'));
+
+      document.getElementById('sw-pass-submit').addEventListener('click', verifyPass);
+      passInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyPass();
+      });
+      document.getElementById('sw-btn-close').addEventListener('click', closeWarpModal);
+      lockBtn.addEventListener('click', () => {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+        syncModalView();
+        showToast('🔒 快捷通道已重新锁定');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeWarpModal();
+      });
+
+      document.getElementById('sw-mode-row').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-mode]');
+        if (!btn) return;
+        warpMode = btn.dataset.mode;
+        document.querySelectorAll('#sw-mode-row .sw-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+
+      document.getElementById('sw-custom-go').addEventListener('click', () => {
+        const val = Number(document.getElementById('sw-custom-day').value);
+        if (!val || val < 1) {
+          showToast('请输入 1~99 的天数');
+          return;
+        }
+        jumpToDay(val);
+      });
+
+      modal.querySelectorAll('[data-special]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.special;
+          if (act === 'coins') {
+            saveData.coins += 500;
+            persistSave(saveData);
+            renderHud();
+            if (state.phase === 'home') renderHomeScreen();
+            showToast('🪙 已补发 +¥500 试玩金');
+            return;
+          }
+          if (act === 'cbd') {
+            window.location.href = './cbd-preview.html';
+            return;
+          }
+          closeWarpModal();
+          if (act === 'surgery') {
+            applyDayState(14);
+            saveData.surgerySigned = false;
+            persistSave(saveData);
+            openSurgeryDayScreen();
+          } else if (act === 'companion') {
+            applyDayState(Math.max(7, saveData.totalDays));
+            openCompanionMemoryScreen();
+          } else if (act === 'collapse') {
+            applyDayState(18);
+            openEndCollapseScreen();
+          } else if (act === 'ending') {
+            applyDayState(18);
+            openTrueEndingScreen();
+          } else if (act === 'rent') {
+            openRentSettlement();
+          }
+        });
+      });
+    }
+    /* ===== SECRET_WARP_END ===== */
 
     init();
   </script>
