@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>疯狂煎饼摊 · CBD 8槽场景预览 (v28)</title>
+  <style>
+    :root {
+      --bg-outer: #141210;
+      --ink: #f8f3eb;
+      --muted: #c9bfb2;
+      --accent: #f2b45a;
+      --ok: #5cd68d;
+      --warn: #f5b951;
+      --panel-bg: rgba(20, 17, 14, 0.84);
+      --panel-border: rgba(255, 232, 198, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 25%, #26201a 0%, var(--bg-outer) 75%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 9:16 精确画布舞台（941 x 1672 原图比例，保证 1:1 槽位对齐） */
+    .stage-wrap {
+      position: relative;
+      height: 100vh;
+      max-height: 100dvh;
+      aspect-ratio: 941 / 1672;
+      max-width: 100vw;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
+      background: #1b1612;
+    }
+
+    @media (max-aspect-ratio: 941/1672) {
+      .stage-wrap {
+        width: 100vw;
+        height: auto;
+      }
+    }
+
+    .scene-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ==================== 铁板独立挂载层（不写死在底图里） ==================== */
+    .griddle-zone {
+      position: absolute;
+      left: 8.077%;
+      top: 39.115%;
+      width: 74.814%;
+      height: 27.452%;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .mount-group {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    #griddleBatterMount {
+      z-index: 11;
+    }
+
+    #griddleToppingsMount {
+      z-index: 12;
+    }
+
+    .griddle-layer-img {
+      position: absolute;
+      inset: 4% 5% 8% 5%;
+      width: 90%;
+      height: 88%;
+      object-fit: contain;
+      pointer-events: none;
+      animation: layerPop 0.22s ease-out;
+    }
+
+    /* 缺失资产时的独立挂载占位（不污染底图，清晰标注键名） */
+    .batter-placeholder {
+      position: absolute;
+      left: 9%;
+      top: 10%;
+      width: 82%;
+      height: 76%;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 234, 184, 0.78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      padding: 8px;
+      animation: layerPop 0.22s ease-out;
+      backdrop-filter: blur(1px);
+    }
+
+    .batter-placeholder[data-state="raw"] {
+      background: radial-gradient(ellipse at center, rgba(249, 232, 178, 0.42) 0%, rgba(235, 212, 146, 0.22) 72%, rgba(235, 212, 146, 0.04) 100%);
+    }
+
+    .batter-placeholder[data-state="half_cooked"] {
+      background: radial-gradient(ellipse at center, rgba(244, 212, 128, 0.5) 0%, rgba(226, 178, 86, 0.28) 72%, rgba(226, 178, 86, 0.05) 100%);
+    }
+
+    .batter-placeholder[data-state="golden"] {
+      background: radial-gradient(ellipse at center, rgba(224, 152, 54, 0.58) 0%, rgba(190, 114, 34, 0.34) 72%, rgba(190, 114, 34, 0.06) 100%);
+    }
+
+    .ph-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff8e7;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .ph-key {
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #ffe29e;
+      background: rgba(20, 16, 12, 0.65);
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 226, 158, 0.3);
+    }
+
+    .topping-placeholder-stack {
+      position: absolute;
+      left: 16%;
+      top: 20%;
+      width: 68%;
+      height: 58%;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .topping-chip {
+      font-size: 10px;
+      line-height: 1.2;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(24, 19, 14, 0.78);
+      border: 1px dashed rgba(255, 224, 154, 0.72);
+      color: #fff3d6;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      animation: layerPop 0.18s ease-out;
+    }
+
+    .topping-chip code {
+      font-size: 9px;
+      color: #ffd37a;
+      margin-left: 3px;
+    }
+
+    /* ==================== CBD 8 格不锈钢料槽（1:1 像素级对齐，卷边不穿模） ==================== */
+    .slots-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .tray-slot {
+      position: absolute;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      outline: none;
+      transform-origin: center center;
+      transition: transform 0.12s ease, filter 0.14s ease;
+    }
+
+    .tray-slot:hover {
+      filter: brightness(1.05);
+    }
+
+    .tray-slot:active {
+      transform: scale(0.965);
+    }
+
+    .tray-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* 缺失槽位（slot-6）空槽占位：保持底图原不锈钢卷边完整可见 */
+    .tray-slot.is-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slot-empty-badge {
+      width: 74%;
+      height: 64%;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(255, 240, 200, 0.72);
+      background: rgba(26, 22, 18, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px;
+      text-align: center;
+      backdrop-filter: blur(1px);
+      pointer-events: none;
+    }
+
+    .slot-empty-badge .s-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff6e0;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    .slot-empty-badge .s-tag {
+      font-size: 9px;
+      color: #ffd57e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* 辅助调试标签（默认关闭，保持纯净 1:1 观感） */
+    .slot-debug-label {
+      position: absolute;
+      left: 50%;
+      bottom: 6%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 13, 10, 0.78);
+      color: #fff6e6;
+      border: 1px solid rgba(255, 228, 178, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+
+    .stage-wrap.show-guides .slot-debug-label {
+      opacity: 1;
+    }
+
+    .stage-wrap.show-guides .tray-slot {
+      box-shadow: inset 0 0 0 1.5px rgba(92, 214, 141, 0.85);
+      border-radius: 12%;
+    }
+
+    .stage-wrap.show-guides .griddle-zone {
+      box-shadow: inset 0 0 0 1.5px rgba(242, 180, 90, 0.85);
+      border-radius: 50%;
+    }
+
+    .tray-slot.is-selected {
+      filter: drop-shadow(0 0 6px rgba(242, 180, 90, 0.75));
+    }
+
+    /* ==================== 顶部极简预览工具条 ==================== */
+    .preview-hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .hud-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hud-btn {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel-bg);
+      color: var(--ink);
+      font-size: 11px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(45, 38, 30, 0.92);
+      border-color: rgba(242, 180, 90, 0.55);
+    }
+
+    .hud-btn.active {
+      background: rgba(242, 180, 90, 0.24);
+      border-color: var(--accent);
+      color: #ffe8b8;
+    }
+
+    /* 互动反馈 Toast */
+    .stage-toast {
+      position: absolute;
+      left: 50%;
+      top: 34%;
+      transform: translate(-50%, -50%);
+      z-index: 50;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(18, 15, 12, 0.88);
+      border: 1px solid rgba(242, 180, 90, 0.55);
+      color: #ffedc8;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .stage-toast.show {
+      opacity: 1;
+      transform: translate(-50%, -62%);
+    }
+
+    /* 资产清单抽屉 */
+    .manifest-drawer {
+      position: absolute;
+      inset: 52px 10px auto 10px;
+      max-height: 58%;
+      overflow-y: auto;
+      z-index: 60;
+      background: rgba(18, 15, 12, 0.94);
+      border: 1px solid rgba(255, 228, 178, 0.24);
+      border-radius: 14px;
+      padding: 12px;
+      backdrop-filter: blur(12px);
+      font-size: 11px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .manifest-drawer.open {
+      display: block;
+    }
+
+    .manifest-drawer h3 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .manifest-drawer h4 {
+      margin: 10px 0 4px;
+      font-size: 11px;
+      color: #e9dfd1;
+    }
+
+    .manifest-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .manifest-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .manifest-list code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      color: #ffd98e;
+    }
+
+    .tag-ok {
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .tag-miss {
+      color: var(--warn);
+      font-weight: 600;
+    }
+
+    @keyframes layerPop {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap" id="stageWrap">
+    <!-- 1. 主场景底图（仅含空不锈钢槽与热铁板，不含写死的食材与面糊） -->
+    <img id="sceneBg" class="scene-bg" alt="CBD 煎饼摊主场景底图" />
+
+    <!-- 2. 铁板图层：两组独立挂载槽位（batter_states/ + topping_layers/） -->
+    <div class="griddle-zone" id="griddleZone" aria-label="铁板独立挂载层">
+      <div class="mount-group" id="griddleBatterMount" data-mount-group="batter_states"></div>
+      <div class="mount-group" id="griddleToppingsMount" data-mount-group="topping_layers"></div>
+    </div>
+
+    <!-- 3. 底部 2x4 共 8 格不锈钢料盒（1:1 像素对齐，卷边不穿模） -->
+    <div class="slots-layer" id="slotsLayer" aria-label="CBD 8格料盒"></div>
+
+    <!-- 4. 顶部极简预览控制栏 -->
+    <div class="preview-hud">
+      <div class="hud-row">
+        <div class="hud-pill">
+          <span class="hud-dot"></span>
+          <span>CBD 8槽预览 · <strong id="verText">v28</strong></span>
+        </div>
+        <div class="hud-actions">
+          <button class="hud-btn" id="btnGuides" type="button">对齐辅助</button>
+          <button class="hud-btn" id="btnClear" type="button">清铁板</button>
+          <button class="hud-btn" id="btnManifest" type="button">资产清单</button>
+          <a class="hud-btn" href="./index.html" style="text-decoration:none;">正式入口</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-toast" id="stageToast"></div>
+    <div class="manifest-drawer" id="manifestDrawer"></div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const ASSET_VER = 'v28';
+    function resolveAssetUrl(url) {
+      if (!url) return '';
+      return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
+    }
+
+    /**
+     * CBD 8 槽场景资产配置（严格分离：底图 / 8格料盒 / 铁板 batter_states / 铁板 topping_layers）
+     * 坐标由 941x1672 原图实测得出，与裁切后的 512x455 不锈钢卷边外框 1:1 贴合
+     */
+    const CBD_ASSETS = {
+      sceneBg: './assets/cbd/bg_cbd_stall.webp',
+      slots: [
+        {
+          id: 'slot-0',
+          name: '谷物面糊',
+          action: 'batter',
+          src: './assets/cbd/slots/slot-0.webp',
+          rect: { left: 3.932, top: 72.010, width: 21.998, height: 9.390 }
+        },
+        {
+          id: 'slot-1',
+          name: '土鸡蛋',
+          action: 'topping',
+          toppingKey: 'egg',
+          src: './assets/cbd/slots/slot-1.webp',
+          rect: { left: 27.843, top: 72.010, width: 21.360, height: 9.390 }
+        },
+        {
+          id: 'slot-2',
+          name: '金黄薄脆',
+          action: 'topping',
+          toppingKey: 'crispy',
+          src: './assets/cbd/slots/slot-2.webp',
+          rect: { left: 51.222, top: 71.950, width: 21.467, height: 9.450 }
+        },
+        {
+          id: 'slot-3',
+          name: '翠绿生菜',
+          action: 'topping',
+          toppingKey: 'lettuce',
+          src: './assets/cbd/slots/slot-3.webp',
+          rect: { left: 74.601, top: 71.890, width: 21.573, height: 9.510 }
+        },
+        {
+          id: 'slot-4',
+          name: '黑椒烟熏火腿',
+          action: 'topping',
+          toppingKey: 'ham',
+          src: './assets/cbd/slots/slot-4.webp',
+          rect: { left: 1.700, top: 83.014, width: 23.486, height: 11.842 }
+        },
+        {
+          id: 'slot-5',
+          name: '秘制甜面酱',
+          action: 'topping',
+          toppingKey: 'sauce',
+          src: './assets/cbd/slots/slot-5.webp',
+          rect: { left: 26.886, top: 82.955, width: 22.742, height: 11.842 }
+        },
+        {
+          id: 'slot-6',
+          name: '葱花与黑白芝麻',
+          action: 'topping',
+          toppingKey: 'scallion_sesame',
+          src: '', // 缺失占位：待补充 ./assets/cbd/slots/slot-6.webp
+          missingKey: 'slots/slot-6.webp',
+          rect: { left: 51.541, top: 82.955, width: 22.529, height: 11.842 }
+        },
+        {
+          id: 'slot-7',
+          name: '黑金与牛皮纸打包盒',
+          action: 'pack',
+          src: './assets/cbd/slots/slot-7.webp',
+          rect: { left: 75.877, top: 82.955, width: 22.635, height: 11.842 }
+        }
+      ],
+
+      // 铁板独立挂载组 1：面糊 3 种成色（后续直接放入对应文件即可无缝生效）
+      batter_states: {
+        raw: { label: '生面糊', src: '', expectedPath: './assets/cbd/batter_states/raw.webp', key: 'batter_states/raw.webp' },
+        half_cooked: { label: '半熟摊开', src: '', expectedPath: './assets/cbd/batter_states/half_cooked.webp', key: 'batter_states/half_cooked.webp' },
+        golden: { label: '金黄熟饼', src: '', expectedPath: './assets/cbd/batter_states/golden.webp', key: 'batter_states/golden.webp' }
+      },
+
+      // 铁板独立挂载组 2：摊在面糊上的 6 种食材叠层（按叠放顺序渲染）
+      topping_layers: {
+        egg: { label: '鸡蛋叠层', z: 1, src: '', expectedPath: './assets/cbd/topping_layers/egg.webp', key: 'topping_layers/egg.webp' },
+        sauce: { label: '甜面酱叠层', z: 2, src: '', expectedPath: './assets/cbd/topping_layers/sauce.webp', key: 'topping_layers/sauce.webp' },
+        scallion_sesame: { label: '葱花芝麻叠层', z: 3, src: '', expectedPath: './assets/cbd/topping_layers/scallion_sesame.webp', key: 'topping_layers/scallion_sesame.webp' },
+        crispy: { label: '薄脆叠层', z: 4, src: '', expectedPath: './assets/cbd/topping_layers/crispy.webp', key: 'topping_layers/crispy.webp' },
+        lettuce: { label: '生菜叠层', z: 5, src: '', expectedPath: './assets/cbd/topping_layers/lettuce.webp', key: 'topping_layers/lettuce.webp' },
+        ham: { label: '火腿叠层', z: 6, src: '', expectedPath: './assets/cbd/topping_layers/ham.webp', key: 'topping_layers/ham.webp' }
+      }
+    };
+
+    const BATTER_SEQUENCE = [null, 'raw', 'half_cooked', 'golden'];
+
+    const state = {
+      batterState: null,
+      activeToppings: new Set(),
+      showGuides: false
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('stageToast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1500);
+    }
+
+    function renderSlots() {
+      const layer = document.getElementById('slotsLayer');
+      layer.innerHTML = '';
+
+      CBD_ASSETS.slots.forEach((slot) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tray-slot' + (slot.src ? '' : ' is-placeholder');
+        btn.dataset.slotId = slot.id;
+        btn.title = `${slot.id} · ${slot.name}`;
+        btn.style.left = `${slot.rect.left}%`;
+        btn.style.top = `${slot.rect.top}%`;
+        btn.style.width = `${slot.rect.width}%`;
+        btn.style.height = `${slot.rect.height}%`;
+
+        if (slot.src) {
+          const img = document.createElement('img');
+          img.src = resolveAssetUrl(slot.src);
+          img.alt = slot.name;
+          img.draggable = false;
+          btn.appendChild(img);
+        } else {
+          const badge = document.createElement('div');
+          badge.className = 'slot-empty-badge';
+          badge.innerHTML = `<span class="s-name">${slot.name}</span><span class="s-tag">${slot.id} 占位</span>`;
+          btn.appendChild(badge);
+        }
+
+        const dbg = document.createElement('span');
+        dbg.className = 'slot-debug-label';
+        dbg.textContent = `${slot.id} ${slot.name}`;
+        btn.appendChild(dbg);
+
+        btn.addEventListener('click', () => handleSlotClick(slot));
+        layer.appendChild(btn);
+      });
+    }
+
+    function syncSlotHighlight() {
+      document.querySelectorAll('.tray-slot').forEach((el) => {
+        const id = el.dataset.slotId;
+        const slot = CBD_ASSETS.slots.find((s) => s.id === id);
+        if (!slot) return;
+        let selected = false;
+        if (slot.action === 'batter' && state.batterState) selected = true;
+        if (slot.action === 'topping' && state.activeToppings.has(slot.toppingKey)) selected = true;
+        el.classList.toggle('is-selected', selected);
+      });
+    }
+
+    function renderGriddleMounts() {
+      // 1. 渲染 batter_states/ 独立挂载层
+      const batterMount = document.getElementById('griddleBatterMount');
+      batterMount.innerHTML = '';
+      if (state.batterState) {
+        const cfg = CBD_ASSETS.batter_states[state.batterState];
+        if (cfg.src) {
+          const img = document.createElement('img');
+          img.className = 'griddle-layer-img';
+          img.src = resolveAssetUrl(cfg.src);
+          img.alt = cfg.label;
+          batterMount.appendChild(img);
+        } else {
+          const ph = document.createElement('div');
+          ph.className = 'batter-placeholder';
+          ph.dataset.state = state.batterState;
+          ph.innerHTML = `<span class="ph-title">面糊成色：${cfg.label}</span><span class="ph-key">${cfg.key} (占位)</span>`;
+          batterMount.appendChild(ph);
+        }
+      }
+
+      // 2. 渲染 topping_layers/ 独立挂载层
+      const topMount = document.getElementById('griddleToppingsMount');
+      topMount.innerHTML = '';
+      const activeList = Array.from(state.activeToppings)
+        .map((k) => ({ key: k, ...CBD_ASSETS.topping_layers[k] }))
+        .sort((a, b) => a.z - b.z);
+
+      const missingChips = [];
+      activeList.forEach((item) => {
+        if (item.src) {
+          const img = document.createElement('img');
+          img.className = 'griddle-layer-img';
+          img.style.zIndex = String(10 + item.z);
+          img.src = resolveAssetUrl(item.src);
+          img.alt = item.label;
+          topMount.appendChild(img);
+        } else {
+          missingChips.push(item);
+        }
+      });
+
+      if (missingChips.length > 0) {
+        const stack = document.createElement('div');
+        stack.className = 'topping-placeholder-stack';
+        missingChips.forEach((item) => {
+          const chip = document.createElement('span');
+          chip.className = 'topping-chip';
+          chip.innerHTML = `${item.label}<code>${item.key}</code>`;
+          stack.appendChild(chip);
+        });
+        topMount.appendChild(stack);
+      }
+
+      syncSlotHighlight();
+    }
+
+    function handleSlotClick(slot) {
+      if (slot.action === 'batter') {
+        const idx = BATTER_SEQUENCE.indexOf(state.batterState);
+        const next = BATTER_SEQUENCE[(idx + 1) % BATTER_SEQUENCE.length];
+        state.batterState = next;
+        if (!next) {
+          state.activeToppings.clear();
+          showToast('已清空铁板面糊');
+        } else {
+          showToast(`铁板面糊 → ${CBD_ASSETS.batter_states[next].label}`);
+        }
+        renderGriddleMounts();
+        return;
+      }
+
+      if (slot.action === 'topping') {
+        if (!state.batterState) {
+          state.batterState = 'raw';
+        }
+        if (state.activeToppings.has(slot.toppingKey)) {
+          state.activeToppings.delete(slot.toppingKey);
+          showToast(`已撤下：${slot.name}`);
+        } else {
+          state.activeToppings.add(slot.toppingKey);
+          showToast(`已挂载到铁板：${slot.name}`);
+        }
+        renderGriddleMounts();
+        return;
+      }
+
+      if (slot.action === 'pack') {
+        if (!state.batterState) {
+          showToast('先点 slot-0 舀一勺谷物面糊摊饼吧');
+          return;
+        }
+        const count = state.activeToppings.size;
+        state.batterState = null;
+        state.activeToppings.clear();
+        renderGriddleMounts();
+        showToast(`已装入黑金/牛皮纸打包盒（含 ${count} 种配料）`);
+      }
+    }
+
+    function renderManifest() {
+      const drawer = document.getElementById('manifestDrawer');
+      const slotRows = CBD_ASSETS.slots.map((s) => `
+        <li>
+          <span>${s.id} · ${s.name}</span>
+          <span>
+            <code>${s.src ? s.src.replace('./assets/cbd/', '') : s.missingKey}</code>
+            <span class="${s.src ? 'tag-ok' : 'tag-miss'}">${s.src ? '已接入' : '缺失占位'}</span>
+          </span>
+        </li>
+      `).join('');
+
+      const batterRows = Object.values(CBD_ASSETS.batter_states).map((b) => `
+        <li>
+          <span>${b.label}</span>
+          <span>
+            <code>${b.key}</code>
+            <span class="${b.src ? 'tag-ok' : 'tag-miss'}">${b.src ? '已接入' : '预留占位'}</span>
+          </span>
+        </li>
+      `).join('');
+
+      const toppingRows = Object.values(CBD_ASSETS.topping_layers).map((t) => `
+        <li>
+          <span>${t.label}</span>
+          <span>
+            <code>${t.key}</code>
+            <span class="${t.src ? 'tag-ok' : 'tag-miss'}">${t.src ? '已接入' : '预留占位'}</span>
+          </span>
+        </li>
+      `).join('');
+
+      drawer.innerHTML = `
+        <h3>CBD 场景资产挂载清单（ASSET_VER = ${ASSET_VER}）</h3>
+        <h4>主场景底图</h4>
+        <ul class="manifest-list">
+          <li>
+            <span>CBD 煎饼摊底图 (941×1672)</span>
+            <span><code>bg_cbd_stall.webp</code> <span class="tag-ok">已接入</span></span>
+          </li>
+        </ul>
+        <h4>底部 8 格料槽（1:1 槽位对齐）</h4>
+        <ul class="manifest-list">${slotRows}</ul>
+        <h4>铁板独立挂载组 · batter_states/</h4>
+        <ul class="manifest-list">${batterRows}</ul>
+        <h4>铁板独立挂载组 · topping_layers/</h4>
+        <ul class="manifest-list">${toppingRows}</ul>
+      `;
+    }
+
+    function init() {
+      document.getElementById('verText').textContent = ASSET_VER;
+      document.getElementById('sceneBg').src = resolveAssetUrl(CBD_ASSETS.sceneBg);
+      renderSlots();
+      renderGriddleMounts();
+      renderManifest();
+
+      document.getElementById('btnGuides').addEventListener('click', (e) => {
+        state.showGuides = !state.showGuides;
+        document.getElementById('stageWrap').classList.toggle('show-guides', state.showGuides);
+        e.currentTarget.classList.toggle('active', state.showGuides);
+      });
+
+      document.getElementById('btnClear').addEventListener('click', () => {
+        state.batterState = null;
+        state.activeToppings.clear();
+        renderGriddleMounts();
+        showToast('铁板已清空');
+      });
+
+      document.getElementById('btnManifest').addEventListener('click', (e) => {
+        const drawer = document.getElementById('manifestDrawer');
+        const open = !drawer.classList.contains('open');
+        drawer.classList.toggle('open', open);
+        e.currentTarget.classList.toggle('active', open);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
