@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no" />
   <title>疯狂煎饼摊</title>
-  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=10" />
-  <link rel="preload" as="image" href="./assets/home_bg.webp?v=10" />
-  <link rel="preload" as="image" href="./assets/bg.webp?v=10" />
+  <link rel="preload" as="image" href="./assets/loading_bg.webp?v=11" />
+  <link rel="preload" as="image" href="./assets/home_bg.webp?v=11" />
+  <link rel="preload" as="image" href="./assets/bg.webp?v=11" />
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1082,10 +1082,11 @@
       transform: translate(-50%, 0);
     }
 
-    /* ===== 绘本插图结算页、装备掉落页与手术签字日（全屏 9:16 插图 + 严格贴底 32vh 4层美术底板） ===== */
+    /* ===== 绘本插图结算页、装备掉落页、手术签字日与真结局病房（全屏 9:16 插图 + 严格贴底 32vh 4层美术底板） ===== */
     #screen-result,
     #screen-gadget,
-    #screen-surgery {
+    #screen-surgery,
+    #screen-ending {
       padding: 0;
       background-color: #141a1e;
       background-size: 100% 100%;
@@ -1097,6 +1098,77 @@
       align-items: stretch;
     }
 
+    #screen-ending {
+      animation: endingFadeIn 0.85s ease both;
+    }
+    @keyframes endingFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Day 18 晚高峰底部温柔浮现的「关掉火，收摊回家陪她」安静按钮 */
+    #btn-day18-turnoff {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--safe-bottom) + 12px);
+      transform: translateX(-50%) translateY(18px);
+      z-index: 46;
+      width: 78%;
+      max-width: 295px;
+      height: 40px;
+      background-color: transparent;
+      background-image: url('./assets/ui_btn_secondary.webp?v=v11');
+      background-position: center;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      border: none;
+      color: #fff3d6;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-shadow: 0 1px 3px rgba(14, 22, 26, 0.9);
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.65));
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #btn-day18-turnoff.show {
+      display: flex;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #btn-day18-turnoff:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    /* 阶段三暖心援手高亮小行 */
+    .sb-warmth-line {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #ffe38a;
+      padding: 0 4px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+    .sb-warmth-line.show { display: flex; }
+
+    /* 真结局收尾独白（安静无数字） */
+    .ending-monologue {
+      font-family: "KaiTi", "STKaiti", "PingFang SC", serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff4d8;
+      line-height: 1.65;
+      text-align: center;
+      padding: 4px 10px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78);
+    }
+
     /* 第 1 层：木纹金边底板（ui_settle_panel.webp），严格锁在底部 32vh */
     .storybook-dock {
       position: relative;
@@ -1105,7 +1177,7 @@
       height: 32dvh;
       max-height: 32dvh;
       background-color: transparent;
-      background-image: url('./assets/ui_settle_panel.webp?v=v10');
+      background-image: url('./assets/ui_settle_panel.webp?v=v11');
       background-position: center top;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1124,7 +1196,7 @@
     .sb-banner {
       width: 100%;
       min-height: 32px;
-      background-image: url('./assets/ui_banner_reward.webp?v=v10');
+      background-image: url('./assets/ui_banner_reward.webp?v=v11');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1209,7 +1281,7 @@
       flex: 1;
       height: 15px;
       background-color: transparent;
-      background-image: url('./assets/ui_progress_track.webp?v=v10');
+      background-image: url('./assets/ui_progress_track.webp?v=v11');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1264,7 +1336,7 @@
       width: 100%;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_primary.webp?v=v10');
+      background-image: url('./assets/ui_btn_primary.webp?v=v11');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1291,7 +1363,7 @@
       flex: 1;
       height: 38px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v10');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v11');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -1317,7 +1389,7 @@
     .sb-sub-link {
       height: 29px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v10');
+      background-image: url('./assets/ui_btn_secondary.webp?v=v11');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
@@ -2769,6 +2841,9 @@
       <!-- 食材区（固定 6 大按钮） -->
       <section class="ingredients-zone" id="ingredients-zone"></section>
 
+      <!-- Day 18 晚高峰温柔浮现的真结局触发按钮 -->
+      <button id="btn-day18-turnoff" type="button">🌙 关掉火，收摊回家陪她</button>
+
       <!-- ===== 0. 开场加载页 ===== -->
       <div id="screen-loading">
         <div class="loading-bg-layer" id="loading-bg-layer"></div>
@@ -2934,6 +3009,10 @@
               <span id="res-med-label">药店</span>
               <span id="res-med-amt">-¥38</span>
             </div>
+            <div class="sb-warmth-line" id="res-warmth-line">
+              <span id="res-warmth-label">💛 熟客暖心援手</span>
+              <span id="res-warmth-amt">+¥140</span>
+            </div>
             <div class="sb-bill-row" id="res-bill-progress">
               <span id="res-bill-label">🏠 距月底账单</span>
               <div class="sb-bill-track"><div class="sb-bill-fill" id="res-bill-fill" style="width:0%;"></div></div>
@@ -3017,7 +3096,7 @@
           <!-- 第 3 层：手绘蜂鸣器图标（icon_buzzer_v1.webp）+ 说明 -->
           <div class="sb-mid-block">
             <div class="sb-gadget-row">
-              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v10" alt="铁板火候提醒器 v1.0" draggable="false" />
+              <img class="sb-gadget-img" id="gadget-buzzer-img" src="./assets/icon_buzzer_v1.webp?v=v11" alt="铁板火候提醒器 v1.0" draggable="false" />
               <div class="sb-gadget-meta">
                 <div class="sb-gadget-sub">💡 大叔连夜用旧蜂鸣器 + 定时电路改装</div>
                 <div class="sb-gadget-desc">“从明天起，煎饼变金黄时铁板会亮起微光并‘滴’一声提醒，即将焦糊前还会橙红急闪，再也不怕糊锅啦！”</div>
@@ -3036,7 +3115,7 @@
         <!-- 画面中上方：《手术同意书》手绘夹板表单 -->
         <div class="surgery-form-stage">
           <div class="consent-board">
-            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v10" alt="手术同意书" draggable="false" />
+            <img class="consent-board-img" id="consent-board-img" src="./assets/ui_consent_form.webp?v=v11" alt="手术同意书" draggable="false" />
             <div class="consent-title">手术同意书</div>
             <div class="consent-meta">
               <span>家属关系：配偶</span>
@@ -3077,6 +3156,25 @@
           </div>
         </div>
       </div>
+
+      <!-- ===== 10. Day 18 反套路真结局：「关掉火，收摊回家陪她」（全屏病房插画 + 贴底 32vh 纯净独白，无任何数字 KPI） ===== -->
+      <div class="overlay-screen" id="screen-ending" style="z-index:78;">
+        <div class="storybook-dock">
+          <div class="sb-banner centered">
+            <span class="sb-banner-title">🌙 真结局 · 归途有灯</span>
+          </div>
+          <div class="sb-mid-block">
+            <div class="ending-monologue">
+              “今天不摆了，以后也不拼命追那些数字了。钱够咱俩好好吃饭就行，这辈子赚到最大的便宜，就是娶了你。”
+            </div>
+          </div>
+          <div class="sb-actions">
+            <button class="sb-sub-link" id="btn-ending-replay" style="width:72%;height:34px;font-size:12.5px;" type="button">
+              🌅 重温第一天
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3088,7 +3186,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v10';
+    const ASSET_VER = 'v11';
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -3105,11 +3203,13 @@
       openingComic: './assets/opening_comic.webp',
       // 主页面温暖小屋+三轮车背景图
       homeBg: './assets/home_bg.webp',
-      // 绘本风结算全屏背景图（Day 1 温暖夜宵 / 深夜改装 / Day 7~13 妻子缺席餐桌 / Day 14 手术室走廊）
+      // 绘本风结算与结局全屏背景图
       settleDay1: './assets/bg_settle_day1.webp',
       settleInventor: './assets/bg_settle_inventor.webp',
       settleAbsent: './assets/bg_settle_absent.webp',
       settleSurgery: './assets/bg_settle_surgery.webp',
+      settleWarmth: './assets/bg_settle_warmth.webp',
+      endingWard: './assets/bg_ending_ward.webp',
       // 结算、装备掉落与手术同意书 UI 美术组件
       ui: {
         settlePanel: './assets/ui_settle_panel.webp',
@@ -3821,7 +3921,8 @@
         shop: document.getElementById('screen-shop'),
         helpers: document.getElementById('screen-helpers'),
         gadget: document.getElementById('screen-gadget'),
-        surgery: document.getElementById('screen-surgery')
+        surgery: document.getElementById('screen-surgery'),
+        ending: document.getElementById('screen-ending')
       }
     };
 
@@ -4131,9 +4232,11 @@
       else if (dayNum >= 4) { minIng = 4; maxIng = 5; }
 
       const spawnMult = state.marketStrategy?.spawnMult || 1;
-      const basePatience = Math.max(12.5, 21 - (dayNum - 1) * 1.1);
-      const spawnMin = Math.max(1.8, (3.5 - (dayNum - 1) * 0.2) * spawnMult);
-      const spawnMax = Math.max(2.7, (5.0 - (dayNum - 1) * 0.24) * spawnMult);
+      const isHospitalFatigue = dayNum >= 15 && dayNum <= 17;
+      const isDay18Rush = dayNum >= 18;
+      const basePatience = Math.max(12.5, 21 - (dayNum - 1) * 1.1) * (isHospitalFatigue ? 0.9 : 1);
+      const spawnMin = isDay18Rush ? 1.25 : Math.max(1.8, (3.5 - (dayNum - 1) * 0.2) * spawnMult);
+      const spawnMax = isDay18Rush ? 1.85 : Math.max(2.7, (5.0 - (dayNum - 1) * 0.24) * spawnMult);
       return { minIng, maxIng, basePatience: basePatience * getPatienceMultiplier(), spawnMin, spawnMax };
     }
 
@@ -4995,12 +5098,21 @@
       resetHelperTimer('apprentice');
 
       showScreen(null);
+      const turnoffBtn = document.getElementById('btn-day18-turnoff');
+      if (turnoffBtn) turnoffBtn.classList.remove('show');
       renderHud();
       renderCombo();
       renderGriddles();
       updateStockBadges();
       renderCustomers();
       spawnCustomerInSlot(1);
+
+      // Day 15~17 医院陪床疲惫期提示
+      if (saveData.totalDays >= 15 && saveData.totalDays <= 17) {
+        showToast('🏥 白天医院陪床送饭，晚上匆匆出摊，火候要多留神…');
+      } else if (saveData.totalDays >= 18) {
+        showToast('🏮 今晚夜市晚高峰，人潮涌动…');
+      }
     }
 
     // Day 7~13 妻子缺席冷清纸条与 Day 10~13 低调医疗支出配置
@@ -5020,13 +5132,66 @@
       13: { label: 'CT 检查单', amount: 180 }
     };
 
+    // 阶段三（Day 15~17）：医院陪床低谷期持续支出 & 熟客好感「人间温暖」破局援手
+    function getHospitalExpense(dayNum) {
+      if (dayNum < 15 || dayNum > 17) return null;
+      const light = Boolean(saveData.earlyCheckupTriggered);
+      if (dayNum === 15) return { label: '住院护理与营养餐', amount: light ? 90 : 220 };
+      if (dayNum === 16) return { label: '术后复查与药费', amount: light ? 80 : 240 };
+      return { label: '住院押金与护理费', amount: light ? 100 : 260 };
+    }
+
+    function getWarmthAidEvent(dayNum) {
+      if (dayNum < 15 || dayNum > 17) return null;
+      const aff = saveData.regularAffinity || { delivery: 0, programmer: 0, student: 0 };
+      const totalAff = (aff.delivery || 0) + (aff.programmer || 0) + (aff.student || 0);
+      const hasWarmth = (aff.delivery || 0) >= 2 || (aff.programmer || 0) >= 2 || (aff.student || 0) >= 2 || totalAff >= 4;
+
+      if (hasWarmth) {
+        if (dayNum === 15) {
+          return {
+            triggered: true,
+            label: '🛵 外卖小哥带兄弟集体买饼',
+            amount: 140,
+            quote: '💛 外卖小哥带着站点兄弟围满摊前：“叔，今晚兄弟们的夜宵全包您这儿了，阿姨一定顺顺利利！”'
+          };
+        }
+        if (dayNum === 16) {
+          return {
+            triggered: true,
+            label: '💻 程序员写字楼拼单 + 街坊煮鸡蛋',
+            amount: 160,
+            quote: '💛 眼镜程序员在公司群发起拼单接龙，街坊大妈还塞来热乎煮鸡蛋与「阿姨早日康复」的便签！'
+          };
+        }
+        return {
+          triggered: true,
+          label: '🎒 学生妹与老主顾暖心团购',
+          amount: 180,
+          quote: '💛 学生妹领着同学们排起长队，旺财摇着尾巴迎客，整条寒夜小街都亮起了暖黄的灯。'
+        };
+      }
+
+      // 好感较低时援手稀少，大叔靠自己咬牙扛过低谷，但依然走向最终节点
+      return {
+        triggered: false,
+        label: '',
+        amount: 0,
+        quote: '🌙 寒风里收完摊，单靠自己咬牙硬扛着住院单。再撑一撑，明天一早再去病房陪她。'
+      };
+    }
+
     function finishDay(cleared) {
       state.phase = 'result';
+      const turnoffBtn = document.getElementById('btn-day18-turnoff');
+      if (turnoffBtn) turnoffBtn.classList.remove('show');
       const completedDay = saveData.totalDays;
       // Day 1 特别保护：打烊结算不判失败（无论赚多少、糊多少），触发妻子安慰并掉落装备卡片
       const isDay1FirstRun = (completedDay === 1 && !saveData.unlockedHeatTimer);
       const isAbsentArc = (completedDay >= 7 && completedDay <= 13);
-      const effectiveCleared = isDay1FirstRun ? true : cleared;
+      const isHospitalArc = (completedDay >= 15 && completedDay <= 17);
+      const isDay18Arc = (completedDay >= 18);
+      const effectiveCleared = (isDay1FirstRun || isHospitalArc || isDay18Arc) ? true : cleared;
       state.lastDayCleared = effectiveCleared;
 
       // 每日生鲜损耗机制：未用完的「面糊」和「生菜」按 50% 向下取整损耗，其余食材可跨天保留
@@ -5042,10 +5207,18 @@
         lostLettuce * getTodayUnitCost('lettuce')
       );
 
-      // Day 10~13 暗流警报：悄悄从存款扣除低调医疗支出，不弹任何刺眼红框警告
-      const quietMed = (effectiveCleared && QUIET_MED_EXPENSES[completedDay]) ? QUIET_MED_EXPENSES[completedDay] : null;
+      // Day 10~13 暗流医疗支出 / Day 15~17 医院陪床住院护理支出
+      const quietMed = (effectiveCleared && QUIET_MED_EXPENSES[completedDay])
+        ? QUIET_MED_EXPENSES[completedDay]
+        : (effectiveCleared ? getHospitalExpense(completedDay) : null);
       if (quietMed) {
         saveData.coins = Math.max(0, saveData.coins - quietMed.amount);
+      }
+
+      // Day 15~17 「人间温暖 / 熟客援手」破局事件
+      const warmthAid = effectiveCleared ? getWarmthAidEvent(completedDay) : null;
+      if (warmthAid && warmthAid.triggered && warmthAid.amount > 0) {
+        saveData.coins += warmthAid.amount;
       }
 
       // 当日净利润 = 总营业额 - 当日食材进货成本 - 生鲜损耗价值 + 顾客小费
@@ -5058,13 +5231,14 @@
       }
 
       saveData.monthEarnedCoins = (saveData.monthEarnedCoins || 0) + state.earnedCoins;
-      const isMonthEnd = effectiveCleared && (saveData.dayInMonth >= DAYS_PER_MONTH || saveData.rentPending);
+      const isMonthEnd = effectiveCleared && !isHospitalArc && !isDay18Arc && (saveData.dayInMonth >= DAYS_PER_MONTH || saveData.rentPending);
 
       if (effectiveCleared) {
         SoundFX.levelClear();
         saveData.monthDaysCleared = (saveData.monthDaysCleared || 0) + 1;
-        if (!isMonthEnd) {
-          saveData.dayInMonth += 1;
+        if (!isMonthEnd && !isDay18Arc) {
+          saveData.dayInMonth = (saveData.dayInMonth % DAYS_PER_MONTH) + 1;
+          if (saveData.dayInMonth === 1) saveData.month += 1;
           saveData.totalDays += 1;
         }
       } else {
@@ -5072,24 +5246,32 @@
       }
       persistSave(saveData);
 
-      // 挂载全屏绘本插图背景（Day 1 温暖夜宵 / Day 7~13 妻子缺席冷清餐桌 / 其余深夜改装）
+      // 挂载全屏绘本插图背景
       const resultScreen = els.screens.result;
       const settleBgUrl = isDay1FirstRun
         ? ASSETS.settleDay1
-        : isAbsentArc
-          ? ASSETS.settleAbsent
-          : ASSETS.settleInventor;
+        : (warmthAid && warmthAid.triggered)
+          ? ASSETS.settleWarmth
+          : (isAbsentArc || isHospitalArc)
+            ? ASSETS.settleAbsent
+            : ASSETS.settleInventor;
       if (settleBgUrl) {
         resultScreen.style.backgroundImage = `url('${resolveAssetUrl(settleBgUrl)}')`;
       }
 
       document.getElementById('result-ribbon').textContent = isDay1FirstRun
         ? '🌙 第 1 天收摊'
-        : isAbsentArc
-          ? `🌙 第 ${completedDay} 天 · 深夜`
-          : effectiveCleared
-            ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官` : `🎉 第 ${saveData.month} 月第 ${Math.max(1, saveData.dayInMonth - (isMonthEnd ? 0 : 1))} 天`)
-            : `😢 提前收摊`;
+        : (warmthAid && warmthAid.triggered)
+          ? `🏮 第 ${completedDay} 天 · 人间温暖`
+          : isHospitalArc
+            ? `🏥 第 ${completedDay} 天 · 陪床收摊`
+            : isAbsentArc
+              ? `🌙 第 ${completedDay} 天 · 深夜`
+              : isDay18Arc
+                ? `🌙 第 18 天 · 晚高峰收摊`
+                : effectiveCleared
+                  ? (isMonthEnd ? `📒 第 ${saveData.month} 月收官` : `🎉 第 ${saveData.month} 月第 ${Math.max(1, saveData.dayInMonth - (isMonthEnd ? 0 : 1))} 天`)
+                  : `😢 提前收摊`;
 
       const netPill = document.getElementById('res-net-pill');
       netPill.textContent = `当日净利 ${netProfit >= 0 ? '+' : ''}¥${netProfit}`;
@@ -5097,11 +5279,15 @@
 
       document.getElementById('result-subtitle').textContent = isDay1FirstRun
         ? '💛 老婆：“焦一点也挺脆的呀，第一天已经很厉害了。”'
-        : isAbsentArc
-          ? (ABSENT_NOTES[completedDay] || ABSENT_NOTES[7])
-          : effectiveCleared
-            ? `卖出 ${state.servedCount} 份 · 连击 x${state.maxCombo}${lostBatter + lostLettuce > 0 ? ` · 生鲜损耗(糊-${lostBatter}/菜-${lostLettuce})` : ' · 零生鲜浪费！'}`
-            : '赚到的金币与耐储食材已保留，明天早市合理备货再战！';
+        : warmthAid
+          ? warmthAid.quote
+          : isAbsentArc
+            ? (ABSENT_NOTES[completedDay] || ABSENT_NOTES[7])
+            : isDay18Arc
+              ? '🏮 夜市灯火通明，生意正忙，可心里最惦记的还是病房里的她。'
+              : effectiveCleared
+                ? `卖出 ${state.servedCount} 份 · 连击 x${state.maxCombo}${lostBatter + lostLettuce > 0 ? ` · 生鲜损耗(糊-${lostBatter}/菜-${lostLettuce})` : ' · 零生鲜浪费！'}`
+                : '赚到的金币与耐储食材已保留，明天早市合理备货再战！';
 
       // 紧凑 4 列收支条（严格收拢在底部 32vh 卡片内，绝不挡上方 2/3 绘本画面）
       const pnlEl = document.getElementById('res-pnl-list');
@@ -5124,7 +5310,7 @@
         </div>
       `;
 
-      // Day 10~13 低调灰白色小字支出（紧跟收支条下方，无任何红框警告）
+      // Day 10~13 & Day 15~17 低调灰白色小字支出（紧跟收支条下方，无任何红框警告）
       const medLineEl = document.getElementById('res-hidden-med-line');
       if (quietMed) {
         document.getElementById('res-med-label').textContent = quietMed.label;
@@ -5132,6 +5318,16 @@
         medLineEl.classList.add('show');
       } else {
         medLineEl.classList.remove('show');
+      }
+
+      // Day 15~17 熟客暖心援手高亮行
+      const warmthLineEl = document.getElementById('res-warmth-line');
+      if (warmthAid && warmthAid.triggered) {
+        document.getElementById('res-warmth-label').textContent = warmthAid.label;
+        document.getElementById('res-warmth-amt').textContent = `+¥${warmthAid.amount}`;
+        warmthLineEl.classList.add('show');
+      } else {
+        warmthLineEl.classList.remove('show');
       }
 
       // 距离月底账单进度
@@ -5143,14 +5339,19 @@
       document.getElementById('res-bill-nums').textContent = `¥${saveData.coins}/¥${bill.total}`;
       document.getElementById('res-bill-fill').style.width = `${pct}%`;
 
-      document.getElementById('res-record-badge').style.display = (isNewRecord && !isAbsentArc) ? 'block' : 'none';
+      document.getElementById('res-record-badge').style.display = (isNewRecord && !isAbsentArc && !isHospitalArc && !isDay18Arc) ? 'block' : 'none';
 
-      // Day 7~13 启用并排「早点回家陪她」次级按钮 + 「继续忙明天」主按钮
+      // Day 7~13 启用并排「早点回家陪她」次级按钮 + 「继续忙明天」主按钮；Day 18 结算兜底提供「关掉火，收摊回家陪她」
       const careBtn = document.getElementById('btn-care-wife');
       const subLinks = document.getElementById('res-sub-links');
       const primaryBtn = document.getElementById('btn-result-primary');
 
-      if (isAbsentArc && effectiveCleared) {
+      if (isDay18Arc) {
+        careBtn.classList.remove('show');
+        subLinks.style.display = 'none';
+        primaryBtn.textContent = '🌙 关掉火，收摊回家陪她';
+        primaryBtn.dataset.action = 'ending';
+      } else if (isAbsentArc && effectiveCleared) {
         careBtn.classList.add('show');
         careBtn.dataset.nextAction = isMonthEnd ? 'rent' : (saveData.totalDays === 14 && !saveData.surgerySigned ? 'surgery' : 'home');
         subLinks.style.display = 'none';
@@ -5166,7 +5367,7 @@
           primaryBtn.textContent = `📒 打开第 ${saveData.month} 月家庭小账本（¥${bill.total}）`;
           primaryBtn.dataset.action = 'rent';
         } else if (effectiveCleared) {
-          primaryBtn.textContent = `🔥 进入第 ${saveData.month} 月第 ${saveData.dayInMonth} 天`;
+          primaryBtn.textContent = `🔥 进入第 ${saveData.totalDays} 天`;
           primaryBtn.dataset.action = 'play';
         } else {
           primaryBtn.textContent = '🔄 重新去早市备货开摊';
@@ -5175,6 +5376,20 @@
       }
 
       showScreen('result');
+    }
+
+    // ===== Day 18 反套路真结局：「关掉火，收摊回家陪她」 =====
+    function openTrueEndingScreen() {
+      state.phase = 'ending';
+      const turnoffBtn = document.getElementById('btn-day18-turnoff');
+      if (turnoffBtn) turnoffBtn.classList.remove('show');
+      els.comboBadge.classList.remove('show');
+      els.toast.classList.remove('show');
+      if (ASSETS.endingWard) {
+        els.screens.ending.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.endingWard)}')`;
+      }
+      SoundFX.upgrade();
+      showScreen('ending');
     }
 
     // ===== Day 14 强制特殊关卡：「手术签字日」 =====
@@ -5469,7 +5684,7 @@
       lastTs = now;
 
       if (state.phase === 'playing') {
-        // 1. 60 秒倒计时
+        // 1. 60 秒倒计时 & Day 18 晚高峰温柔浮现「关掉火，收摊回家陪她」
         state.timeLeft -= dt;
         hudTimerTick += dt;
         if (hudTimerTick >= 0.2) {
@@ -5477,6 +5692,12 @@
           const sec = Math.ceil(Math.max(0, state.timeLeft));
           els.hudTimer.textContent = `⏱ ${sec}s`;
           els.hudTimer.classList.toggle('urgent', sec <= 10);
+          if (saveData.totalDays >= 18 && state.timeLeft <= 48) {
+            const turnoffBtn = document.getElementById('btn-day18-turnoff');
+            if (turnoffBtn && !turnoffBtn.classList.contains('show')) {
+              turnoffBtn.classList.add('show');
+            }
+          }
         }
         if (state.timeLeft <= 0) {
           state.timeLeft = 0;
@@ -5490,12 +5711,13 @@
           renderCombo();
         }
 
-        // 2.5 铁板面糊三状态火候演进（0~3s 夹生 / 3~8s 金黄焦香 / >8s 焦糊冒黑烟）
+        // 2.5 铁板面糊三状态火候演进（Day 15~17 陪床疲惫期火候容错略收紧）
         if (state.phase === 'playing') {
+          const fatigueRate = (saveData.totalDays >= 15 && saveData.totalDays <= 17) ? 1.18 : 1;
           for (let i = 0; i < state.griddles.length; i++) {
             const g = state.griddles[i];
             if (!g || g.items.length === 0) continue;
-            g.cookTime += dt;
+            g.cookTime += dt * fatigueRate;
             const nextState = getCookStateFromTime(g.cookTime);
             let needVisualSync = false;
 
@@ -5694,8 +5916,26 @@
         const action = e.currentTarget.dataset.action;
         if (action === 'gadget') openGadgetDropScreen();
         else if (action === 'surgery') openSurgeryDayScreen();
+        else if (action === 'ending') openTrueEndingScreen();
         else if (action === 'rent') openRentSettlement();
         else openMorningMarket();
+      });
+
+      // Day 18 晚高峰底部安静按钮：「关掉火，收摊回家陪她」
+      document.getElementById('btn-day18-turnoff').addEventListener('click', () => {
+        openTrueEndingScreen();
+      });
+
+      // 真结局收尾按钮：「重温第一天」
+      document.getElementById('btn-ending-replay').addEventListener('click', () => {
+        const keepSound = saveData.soundOn;
+        saveData = createDefaultSave();
+        saveData.soundOn = keepSound;
+        saveData.seenOpening = true;
+        persistSave(saveData);
+        SoundFX.click();
+        openHomeScreen();
+        showToast('🌅 回到第 1 天，重新把日子摊得热气腾腾！');
       });
       // Day 7~13 次级分支按钮：「早点回家陪她」
       document.getElementById('btn-care-wife').addEventListener('click', e => {
@@ -5827,6 +6067,8 @@
         ASSETS.settleInventor,
         ASSETS.settleAbsent,
         ASSETS.settleSurgery,
+        ASSETS.settleWarmth,
+        ASSETS.endingWard,
         ASSETS.ui.settlePanel,
         ASSETS.ui.btnPrimary,
         ASSETS.ui.btnSecondary,
