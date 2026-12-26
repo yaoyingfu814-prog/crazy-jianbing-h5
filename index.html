@@ -3685,6 +3685,69 @@
       border-color: #ffd37d;
       box-shadow: 0 4px 14px rgba(216, 114, 42, 0.45);
     }
+    .v2-img-card-btn.is-night-locked {
+      filter: grayscale(0.45) brightness(0.72);
+      border-color: rgba(180, 165, 150, 0.35);
+    }
+    .v2-img-card-btn.is-tut-focus {
+      position: relative;
+      z-index: 62;
+      border-color: #ffe48a !important;
+      box-shadow: 0 0 0 3px rgba(255, 224, 128, 0.65), 0 0 22px rgba(255, 198, 92, 0.85) !important;
+      filter: none !important;
+      animation: v2TutPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes v2TutPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .v2-hub-tut-banner {
+      display: none;
+      position: relative;
+      z-index: 65;
+      margin-bottom: 8px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(24, 14, 8, 0.94);
+      border: 1.5px solid #ffd884;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      color: #fff3de;
+    }
+    .v2-hub-tut-banner.show { display: block; }
+    .v2-hub-tut-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+    .v2-hub-tut-step {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #ffd984;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 212, 122, 0.16);
+      border: 1px solid rgba(255, 212, 122, 0.45);
+    }
+    .v2-hub-tut-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffe49b;
+      margin-bottom: 3px;
+    }
+    .v2-hub-tut-desc {
+      font-size: 11.5px;
+      line-height: 1.52;
+      color: #f4e2c9;
+      margin-bottom: 8px;
+    }
+    .v2-hub-tut-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
     .v2-card-pill {
       position: absolute;
       top: 4px;
@@ -5563,6 +5626,7 @@
               <span class="v2-badge" id="v2-hub-phase">老街 · 明线期</span>
             </div>
             <div style="display:flex;gap:4px;">
+              <button class="v2-mini-btn" id="v2-btn-hub-help" type="button" title="新手引导">?</button>
               <button class="v2-mini-btn" id="v2-act-try-griddle" type="button">🍳 铁板</button>
               <button class="v2-mini-btn" id="v2-btn-view-logs" type="button">📒 打卡</button>
               <button class="v2-mini-btn" id="v2-btn-reset-top" type="button">↺</button>
@@ -5597,8 +5661,21 @@
         </div>
 
         <div class="v2-hub-bottom-dock">
+          <div class="v2-hub-tut-banner" id="v2-hub-tutorial">
+            <div class="v2-hub-tut-head">
+              <span class="v2-hub-tut-step" id="v2-tut-step-pill">新手引导 1 / 5</span>
+              <button class="v2-mini-btn" id="v2-tut-skip" type="button">跳过引导</button>
+            </div>
+            <div class="v2-hub-tut-title" id="v2-tut-title">去批发市场</div>
+            <div class="v2-hub-tut-desc" id="v2-tut-desc"></div>
+            <div class="v2-hub-tut-actions">
+              <button class="v2-mini-btn" id="v2-tut-prev" type="button">上一步</button>
+              <button class="v2-startup-choose-btn" id="v2-tut-next" type="button" style="width:auto;padding:6px 14px;font-size:12px;">下一步 →</button>
+            </div>
+          </div>
+
           <div class="v2-wife-hub-note" id="v2-wife-hub-note">
-            <img id="v2-wife-hub-avatar" src="./assets/wife_avatar.webp?v=v38" alt="妻子" draggable="false" />
+            <img id="v2-wife-hub-avatar" src="./assets/wife_avatar.webp?v=v40" alt="妻子" draggable="false" />
             <span id="v2-wife-hub-text"></span>
           </div>
           <button class="v2-early-strip-btn" id="v2-act-early-day13" type="button">
@@ -5606,37 +5683,48 @@
           </button>
 
           <div class="v2-cards-row-top">
-            <button class="v2-img-card-btn" id="v2-act-market" type="button" title="去批发市场备货">
-              <img id="v2-card-img-market" src="./assets/v2/card_market.jpg?v=v34" alt="去批发市场备货" draggable="false" />
-              <span class="v2-card-pill">+45m</span>
+            <button class="v2-img-card-btn" id="v2-act-market" type="button" title="去批发市场">
+              <img id="v2-card-img-market" src="./assets/v2/card_market.jpg?v=v40" alt="去批发市场" draggable="false" />
               <span class="v2-card-title-bar">去批发市场</span>
             </button>
             <button class="v2-img-card-btn" id="v2-act-stall" type="button" title="出摊营业">
-              <img id="v2-card-img-stall" src="./assets/v2/card_stall.jpg?v=v34" alt="出摊营业" draggable="false" />
-              <span class="v2-card-pill" id="v2-pill-stall">+180m</span>
+              <img id="v2-card-img-stall" src="./assets/v2/card_stall.jpg?v=v40" alt="出摊营业" draggable="false" />
               <span class="v2-card-title-bar">出摊营业</span>
             </button>
-            <button class="v2-img-card-btn" id="v2-act-sidejob" type="button" title="接兼职补血">
-              <img id="v2-card-img-sidejob" src="./assets/v2/card_sidejob.jpg?v=v34" alt="接兼职补血" draggable="false" />
-              <span class="v2-card-pill">+90m ¥150</span>
-              <span class="v2-card-title-bar">接兼职补血</span>
+            <button class="v2-img-card-btn" id="v2-act-sidejob" type="button" title="兼职">
+              <img id="v2-card-img-sidejob" src="./assets/v2/card_sidejob.jpg?v=v40" alt="兼职" draggable="false" />
+              <span class="v2-card-title-bar">兼职</span>
             </button>
           </div>
 
           <div class="v2-cards-row-bot">
             <button class="v2-img-card-btn" id="v2-act-upgrade" type="button" title="改车升级">
-              <img id="v2-card-img-upgrade" src="./assets/v2/card_upgrade.jpg?v=v34" alt="改车升级" draggable="false" />
-              <span class="v2-card-pill" id="v2-act-upgrade-sub">1锅/4槽</span>
+              <img id="v2-card-img-upgrade" src="./assets/v2/card_upgrade.jpg?v=v40" alt="改车升级" draggable="false" />
               <span class="v2-card-title-bar">改车升级</span>
             </button>
             <button class="v2-img-card-btn is-home-card" id="v2-act-home" type="button" title="收摊回家">
-              <img id="v2-card-img-home" src="./assets/v2/card_home.jpg?v=v34" alt="收摊回家" draggable="false" />
-              <span class="v2-card-pill home-pill" id="v2-act-home-tag">唯一结束</span>
+              <img id="v2-card-img-home" src="./assets/v2/card_home.jpg?v=v40" alt="收摊回家" draggable="false" />
               <span class="v2-card-title-bar">收摊回家</span>
             </button>
           </div>
         </div>
       </section>
+
+      <div class="v2-modal-backdrop" id="v2-idle-confirm-modal" aria-hidden="true">
+        <div class="v2-modal-box">
+          <b style="font-size:15px;color:#ffe29c;">🏠 今天还没出过摊，确定直接回家吗？</b>
+          <div style="font-size:12px;line-height:1.58;color:#ead4b8;margin:8px 0 12px;">
+            今天还没支起煎饼摊，如果直接歇业回家：<br/>
+            • 家里仍需扣除日常菜钱生活费 <b style="color:#ff9e92;">-¥35</b><br/>
+            • 老街坊总见不到你出摊，口碑与老周好感会回落 <b style="color:#ff9e92;">-1</b><br/>
+            • 长期不出摊，往后遇到难处时街坊也难凑钱帮衬你
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="v2-startup-choose-btn" id="v2-idle-go-stall" type="button">🥞 回去出摊</button>
+            <button class="v2-mini-btn" id="v2-idle-force-home" type="button" style="padding:9px;font-size:12px;">今天歇业回家</button>
+          </div>
+        </div>
+      </div>
 
       <!-- ===== 阶段二独立页 A：老周批发市场 ===== -->
       <section class="v2-screen v2-market-scene" id="v2-screen-market" aria-label="老周批发市场">
@@ -5721,12 +5809,12 @@
         </div>
       </section>
 
-      <!-- ===== 独立兼职页：夜班兼职 · 城市补血站 ===== -->
-      <section class="v2-screen v2-parttime-scene" id="v2-screen-parttime" aria-label="夜班兼职城市补血站">
+      <!-- ===== 独立兼职页：晚间兼职 ===== -->
+      <section class="v2-screen v2-parttime-scene" id="v2-screen-parttime" aria-label="晚间兼职">
         <div class="v2-parttime-top">
           <div class="v2-header-row" style="margin-bottom:6px;">
-            <button class="v2-mini-btn" id="v2-pt-back" type="button">⬅ 返回中枢</button>
-            <span class="v2-badge">🌙 夜班兼职 · 城市补血站</span>
+            <button class="v2-mini-btn" id="v2-pt-back" type="button">⬅ 返回</button>
+            <span class="v2-badge">🌙 晚间兼职（凌晨 03:00 停单）</span>
             <span class="v2-badge" style="color:#ffe28a;" id="v2-pt-coins">¥800</span>
           </div>
           <div class="v2-hub-compact-bar">
@@ -5950,7 +6038,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v39';
+    const ASSET_VER = 'v40';
 
     /**
      * =====================================================================
@@ -10608,6 +10696,38 @@
       const TOTAL_DAYS = 13;
       const BASE_START_MIN = 420; // 07:00
       const CBD_COMMUTE_MIN = 120; // 写字楼单程通勤耗时 +120 分钟（09:00 起算）
+      const NIGHT_PARTTIME_START_MIN = 1080; // 18:00：收摊天黑后才开放兼职
+      const DAY_END_CUTOFF_MIN = 1620; // 次日 03:00：兼职停单与每日最晚结束节点一致
+      const IDLE_DAY_LIVING_COST = 35; // 空过不出摊仍需扣除的日常饭菜开销
+      const NEIGHBOR_RESCUE_MIN_DAYS = 6; // 前 12 天至少认真出摊 6 天才能赢得街坊凑大钱回报
+
+      const HUB_TUTORIAL_STEPS = [
+        {
+          targetId: 'v2-act-market',
+          title: '第一步 · 去批发市场',
+          desc: '每天早上先来老周的批发市场挑新鲜面粉、鸡蛋和配料。留意顶部涨跌行情，结账时还能找老周砍价抹零、顺便攒好感。'
+        },
+        {
+          targetId: 'v2-act-stall',
+          title: '第二步 · 出摊营业（核心生计）',
+          desc: '全家最主要的收入来源！摊面糊、盯火候、按顾客气泡加料，前 4 天还能喂小狗旺财原味饼招客。只有踏实出摊，才能攒下老街坊的口碑与回报。'
+        },
+        {
+          targetId: 'v2-act-upgrade',
+          title: '第三步 · 改车升级',
+          desc: '攒够钱就来改车工坊升级双锅铁板、多格配料槽、防雨棚与保温台面。后面去写字楼广场，靠这辆改装车才能扛住大客流。'
+        },
+        {
+          targetId: 'v2-act-sidejob',
+          title: '第四步 · 兼职（晚间开放）',
+          desc: '白天不能直接去兼职，必须先出摊营业、等傍晚收摊天黑后才会开放晚班活。越晚收摊能接的活越少，凌晨 03:00 彻底停单，熬夜太晚明早还会头晕晚起！'
+        },
+        {
+          targetId: 'v2-act-home',
+          title: '第五步 · 收摊回家',
+          desc: '忙完一天点击这里回家休息并记录真实下班时间。如果一整天都不出摊就空手回家，不仅白扣日常菜钱，还会慢慢丢掉老街坊的信任。'
+        }
+      ];
 
       const STARTUP_OPTIONS = {
         steady: {
@@ -10870,6 +10990,9 @@
         return {
           version: 2,
           started: false,
+          seenHubTutorial: false,
+          activeStallDays: 0,
+          idleDays: 0,
           startupChoice: null, // Day 7 深夜抉择：'steady' | 'social' | 'risk'
           endingRoute: null,   // 'route_piggybank' | 'route_neighbors' | 'route_creditcard'（供后续延伸章节分支读取）
           coins: DAY1_BASE_COINS,
@@ -10913,6 +11036,9 @@
           return {
             version: 2,
             started: Boolean(p.started || choice || (Array.isArray(p.dayLogs) && p.dayLogs.length > 0)),
+            seenHubTutorial: Boolean(p.seenHubTutorial),
+            activeStallDays: Math.max(0, Number(p.activeStallDays) || 0),
+            idleDays: Math.max(0, Number(p.idleDays) || 0),
             startupChoice: choice,
             endingRoute: p.endingRoute || (choice ? STARTUP_OPTIONS[choice].routeId : null),
             coins: Number.isFinite(Number(p.coins)) ? Number(p.coins) : DAY1_BASE_COINS,
@@ -11108,6 +11234,21 @@
       let ptExecState = null;
 
       function openParttimeScene() {
+        if (v2.today.stallRuns <= 0) {
+          SoundFX.wrong();
+          showToast('🥞 白天先去出摊营业吧，兼职的活要等晚上收了摊才放出来。');
+          return;
+        }
+        if (v2.dayClock < NIGHT_PARTTIME_START_MIN) {
+          SoundFX.wrong();
+          showToast('🌇 天还没黑呢，晚间兼职要 18:00 收摊之后才会开放。');
+          return;
+        }
+        if (v2.dayClock >= DAY_END_CUTOFF_MIN) {
+          SoundFX.wrong();
+          showToast('🌙 已经凌晨 03:00 了，街上兼职都收工啦，先收摊回家歇着吧。');
+          return;
+        }
         const scr = document.getElementById('v2-screen-parttime');
         if (scr && ASSETS.v2?.parttimeHubBg) {
           scr.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.v2.parttimeHubBg)}')`;
@@ -11121,12 +11262,20 @@
         const cEl = document.getElementById('v2-pt-clock');
         cEl.textContent = formatClock(v2.dayClock);
         cEl.classList.toggle('late', v2.dayClock >= 1320);
-        document.getElementById('v2-pt-spent').textContent = `今日兼职 ${v2.today.sideJobMinutes || 0} 分钟`;
-        document.getElementById('v2-pt-count').textContent = `累计接单 ${v2.today.sideJobCount || 0} 次`;
+        const minsLeft = Math.max(0, DAY_END_CUTOFF_MIN - v2.dayClock);
+        document.getElementById('v2-pt-spent').textContent = minsLeft > 0
+          ? `距凌晨 03:00 停单还剩 ${minsLeft} 分钟`
+          : '🌙 已到停单时间，请回家休息';
+        document.getElementById('v2-pt-count').textContent = `今晚已接单 ${v2.today.sideJobCount || 0} 次`;
 
         const list = document.getElementById('v2-pt-list');
         list.innerHTML = PARTTIME_JOBS.map(job => {
-          const ok = job.isAvailable();
+          const roleOk = job.isAvailable();
+          const timeOk = (v2.dayClock + job.minutes) <= DAY_END_CUTOFF_MIN;
+          const ok = roleOk && timeOk;
+          const lockReason = !roleOk
+            ? '🔒 限老街阶段或老周好感 ≥ 5 刷出'
+            : '🌙 夜太深了，凌晨 03:00 停单前干不完这一单';
           return `
             <button class="v2-job-card ${ok ? '' : 'is-locked'}" data-v2-job="${job.id}" type="button">
               <img class="v2-job-thumb" src="${resolveAssetUrl(ASSETS.v2[job.imgKey])}" alt="${job.name}" draggable="false" />
@@ -11135,10 +11284,10 @@
                   <span class="v2-job-title">${job.name}</span>
                   <span class="v2-job-time">⏱ ${job.minutes}分钟</span>
                 </div>
-                <div class="v2-job-desc">${ok ? job.desc : '🔒 限 Day 1~7 或老周好感 ≥ 5 刷出'}</div>
+                <div class="v2-job-desc">${ok ? job.desc : lockReason}</div>
                 <div class="v2-job-foot">
                   <span class="v2-job-pay">¥${job.minPay} ~ ¥${job.maxPay}</span>
-                  <span class="v2-job-go">${ok ? '立即接单' : '暂未刷出'}</span>
+                  <span class="v2-job-go">${ok ? '立即接单' : '已停单'}</span>
                 </div>
               </div>
             </button>
@@ -11148,9 +11297,15 @@
 
       function startParttimeJob(jobId) {
         const job = PARTTIME_JOBS.find(j => j.id === jobId);
-        if (!job || !job.isAvailable()) {
+        if (!job) return;
+        if (!job.isAvailable()) {
           SoundFX.wrong();
-          showToast('🔒 老街坊帮工需在 Day 1~7 或老周好感 ≥ 5 时刷出');
+          showToast('🔒 老街坊帮工需在老街阶段或老周好感 ≥ 5 时刷出');
+          return;
+        }
+        if (v2.dayClock + job.minutes > DAY_END_CUTOFF_MIN) {
+          SoundFX.wrong();
+          showToast('🌙 已经太晚了，凌晨 03:00 停单前干不完这单，先回家歇着吧。');
           return;
         }
         if (ptExecTimer) clearInterval(ptExecTimer);
@@ -11757,22 +11912,49 @@
           stallTagEl.textContent = `${u.stoveCount}锅 · ${u.slotCount}槽 · ${u.batterTier === 'golden' ? '黄金糊' : '基础糊'}`;
         }
 
-        const estIncome = calcStallIncome();
-        const stallPill = document.getElementById('v2-pill-stall');
-        if (stallPill) stallPill.textContent = `+180m +¥${estIncome}`;
-        const upgSub = document.getElementById('v2-act-upgrade-sub');
-        if (upgSub) upgSub.textContent = `${u.stoveCount}锅/${u.slotCount}槽`;
+        // 兼职卡片仅在白天出过摊、天黑后且未过凌晨 03:00 停单点时开放
+        const sideBtn = document.getElementById('v2-act-sidejob');
+        if (sideBtn) {
+          const canParttime = v2.today.stallRuns > 0 && v2.dayClock >= NIGHT_PARTTIME_START_MIN && v2.dayClock < DAY_END_CUTOFF_MIN;
+          sideBtn.classList.toggle('is-night-locked', !canParttime);
+        }
 
-        // Day 13 专属提前下班测试/达成按钮
+        // Day 13 专属提前下班按钮
         const earlyBtn = document.getElementById('v2-act-early-day13');
         if (earlyBtn) earlyBtn.style.display = v2.day === TOTAL_DAYS ? 'flex' : 'none';
+      }
 
-        const homeTag = document.getElementById('v2-act-home-tag');
-        if (homeTag) {
-          homeTag.textContent = v2.day === TOTAL_DAYS
-            ? '终局打卡'
-            : `${formatClock(v2.dayClock)} → Day ${v2.day + 1}`;
+      let hubTutIdx = -1;
+      function clearHubTutorialHighlight() {
+        document.querySelectorAll('#v2-screen-hub .v2-img-card-btn').forEach(el => el.classList.remove('is-tut-focus'));
+      }
+      function closeHubTutorial(markSeen = true) {
+        hubTutIdx = -1;
+        clearHubTutorialHighlight();
+        const box = document.getElementById('v2-hub-tutorial');
+        if (box) box.classList.remove('show');
+        if (markSeen && !v2.seenHubTutorial) {
+          v2.seenHubTutorial = true;
+          persistV2();
         }
+      }
+      function openHubTutorial(idx = 0) {
+        const safeIdx = Math.max(0, Math.min(HUB_TUTORIAL_STEPS.length - 1, idx));
+        hubTutIdx = safeIdx;
+        const step = HUB_TUTORIAL_STEPS[safeIdx];
+        clearHubTutorialHighlight();
+        const target = document.getElementById(step.targetId);
+        if (target) target.classList.add('is-tut-focus');
+
+        const box = document.getElementById('v2-hub-tutorial');
+        if (box) box.classList.add('show');
+        document.getElementById('v2-tut-step-pill').textContent = `新手引导 ${safeIdx + 1} / ${HUB_TUTORIAL_STEPS.length}`;
+        document.getElementById('v2-tut-title').textContent = step.title;
+        document.getElementById('v2-tut-desc').textContent = step.desc;
+        const prevBtn = document.getElementById('v2-tut-prev');
+        if (prevBtn) prevBtn.style.visibility = safeIdx === 0 ? 'hidden' : 'visible';
+        const nextBtn = document.getElementById('v2-tut-next');
+        if (nextBtn) nextBtn.textContent = safeIdx === HUB_TUTORIAL_STEPS.length - 1 ? '我知道了，开始摆摊' : '下一步 →';
       }
 
       function renderUpgradeModal() {
@@ -11857,17 +12039,31 @@
         const earlyHit = v2.dayLogs.some(l => l.isEarlyFinish);
 
         document.getElementById('v2-end-summary').innerHTML =
-          `抉择路线：<b>${sCfg.name}</b> · 累计流水 <b>¥${totalInc}</b> · 结余 <b>¥${v2.coins}</b> · 兼职 <b>${totalSide} 次</b><br/>` +
-          `晚归 <b>${lateDays} 天</b>（跨夜 <b>${overnightDays} 天</b>）` +
+          `抉择路线：<b>${sCfg.name}</b> · 认真出摊 <b>${v2.activeStallDays} 天</b>${v2.idleDays > 0 ? ` · 空过歇业 <b style="color:#ff9e92;">${v2.idleDays} 天</b>` : ''}<br/>` +
+          `累计流水 <b>¥${totalInc}</b> · 结余 <b>¥${v2.coins}</b> · 晚归 <b>${lateDays} 天</b>（跨夜 <b>${overnightDays} 天</b>）` +
           `${earlyHit ? ' · <b style="color:#9ff0bf;">第 13 天提前收摊去见她</b>' : ''}`;
 
         renderPunchRows(document.getElementById('v2-end-punch-list'), v2.dayLogs);
       }
 
-      function handleGoHome(forceEarlyDay13 = false) {
+      function handleGoHome(forceEarlyDay13 = false, allowIdle = false) {
+        if (!forceEarlyDay13 && !allowIdle && v2.today.stallRuns === 0 && v2.day < TOTAL_DAYS) {
+          SoundFX.click();
+          document.getElementById('v2-idle-confirm-modal').classList.add('open');
+          return;
+        }
         const sCfg = v2.startupChoice ? STARTUP_OPTIONS[v2.startupChoice] : null;
         if (forceEarlyDay13 && v2.day === TOTAL_DAYS) {
           v2.dayClock = 1110; // 18:30
+        }
+        if (v2.today.stallRuns > 0) {
+          v2.activeStallDays += 1;
+        } else if (!forceEarlyDay13) {
+          // 空过不出摊：扣除日常饭菜开销，老街坊口碑与老周好感回落
+          v2.idleDays += 1;
+          v2.coins = Math.max(0, v2.coins - IDLE_DAY_LIVING_COST);
+          v2.today.cost += IDLE_DAY_LIVING_COST;
+          v2.npcZhouFavor = Math.max(0, v2.npcZhouFavor - 1);
         }
         // 仅在 Day 8 筹钱抉择之后才开始产生对应路线的每日回礼/账单成本
         const fixedCost = (v2.day >= 8 && sCfg) ? (sCfg.dailyCost || 0) : 0;
@@ -11953,7 +12149,11 @@
         persistV2();
         renderHub();
         showV2Screen('v2-screen-hub');
-        showToast('🥞 带着家里仅剩的 ¥360 买菜钱，在老街巷口支起了第一口锅');
+        if (!v2.seenHubTutorial) {
+          openHubTutorial(0);
+        } else {
+          showToast('🥞 带着家里仅剩的 ¥360 买菜钱，在老街巷口支起了第一口锅');
+        }
       }
 
       function resetV2Game() {
@@ -12088,7 +12288,12 @@
         if (bImg) bImg.style.display = 'block';
 
         const earned = Math.max(calcStallIncome(), state.earnedCoins || 0);
-        v2.dayClock += 180;
+        // 首轮出摊收摊进入傍晚（至少 18:00，此后才开放晚间兼职）；后续加摆晚市 +180m
+        if (v2.today.stallRuns === 0) {
+          v2.dayClock = Math.min(DAY_END_CUTOFF_MIN, Math.max(v2.dayClock + 360, NIGHT_PARTTIME_START_MIN));
+        } else {
+          v2.dayClock = Math.min(DAY_END_CUTOFF_MIN, v2.dayClock + 180);
+        }
         v2.coins += earned;
         v2.today.income += earned;
         v2.today.stallRuns += 1;
@@ -12098,7 +12303,7 @@
         showScreen(null);
         renderHub();
         showV2Screen('v2-screen-hub');
-        showToast(`🥞 出摊结算（+180m）：实收 +¥${earned}（卖出 ${state.servedCount} 份）`);
+        showToast(`🥞 收摊结算：实收 +¥${earned}（卖出 ${state.servedCount} 份 · 当前 ${formatClock(v2.dayClock)}）`);
       }
 
       function bindV2Events() {
@@ -12132,17 +12337,51 @@
           showV2Screen('v2-screen-hub');
         });
         document.getElementById('v2-acc-btn-next').addEventListener('click', () => {
-          // 衔接老街熟客上门凑钱托底（复现 4 位老街坊逐句谢幕），选街坊凑钱路线额外加码暖心帮衬
-          showV2Screen(null);
-          state.v2AfterNeighbors = true;
-          const el = els.screens.endBridge;
-          el.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.endNeighborsDoor)}')`;
-          const rescueBonus = v2.startupChoice === 'social' ? 4200 : 3600;
-          v2.coins += rescueBonus;
-          persistV2();
-          renderNeighborCurtainStep(0);
-          SoundFX.upgrade();
-          showScreen('endBridge');
+          // 只有踏实出过摊（activeStallDays >= 6），老街坊才会凑大钱上门托底！
+          if (v2.activeStallDays >= NEIGHBOR_RESCUE_MIN_DAYS) {
+            showV2Screen(null);
+            state.v2AfterNeighbors = true;
+            const el = els.screens.endBridge;
+            el.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.endNeighborsDoor)}')`;
+            const rescueBonus = v2.startupChoice === 'social' ? 4200 : 3600;
+            v2.coins += rescueBonus;
+            persistV2();
+            renderNeighborCurtainStep(0);
+            SoundFX.upgrade();
+            showScreen('endBridge');
+          } else {
+            v2.coins += 300;
+            persistV2();
+            renderHub();
+            showV2Screen('v2-screen-hub');
+            showToast('😔 前些天很少见你出摊，街坊们各忙各的，只托人送来 ¥300 慰问金…');
+          }
+        });
+        document.getElementById('v2-btn-hub-help').addEventListener('click', () => {
+          SoundFX.click();
+          openHubTutorial(0);
+        });
+        document.getElementById('v2-tut-skip').addEventListener('click', () => {
+          SoundFX.click();
+          closeHubTutorial(true);
+        });
+        document.getElementById('v2-tut-prev').addEventListener('click', () => {
+          SoundFX.click();
+          if (hubTutIdx > 0) openHubTutorial(hubTutIdx - 1);
+        });
+        document.getElementById('v2-tut-next').addEventListener('click', () => {
+          SoundFX.click();
+          if (hubTutIdx < HUB_TUTORIAL_STEPS.length - 1) openHubTutorial(hubTutIdx + 1);
+          else closeHubTutorial(true);
+        });
+        document.getElementById('v2-idle-go-stall').addEventListener('click', () => {
+          SoundFX.click();
+          document.getElementById('v2-idle-confirm-modal').classList.remove('open');
+        });
+        document.getElementById('v2-idle-force-home').addEventListener('click', () => {
+          SoundFX.click();
+          document.getElementById('v2-idle-confirm-modal').classList.remove('open');
+          handleGoHome(false, true);
         });
         document.getElementById('v2-title-btn-new').addEventListener('click', resetV2Game);
 
