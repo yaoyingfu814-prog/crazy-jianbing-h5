@@ -4096,7 +4096,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v29';
+    const ASSET_VER = 'v30';
 
     /**
      * =====================================================================
@@ -4159,13 +4159,14 @@
       settleWarmth: './assets/bg_settle_warmth.webp',
       endCollapse: './assets/bg_end_collapse.webp',
       endNeighborsDoor: './assets/bg_end_neighbors_door.webp',
-      neighborsStrip: './assets/npc_neighbors_strip.webp',
       neighbors: [
         './assets/npc_neighbor_0.webp',
         './assets/npc_neighbor_1.webp',
         './assets/npc_neighbor_2.webp',
         './assets/npc_neighbor_3.webp'
       ],
+      // Day 18 晚高峰收尾专属可选槽位（留空则自动沿用夜市主底图，生图后直接填入 ./assets/bg_day18_rush.webp）
+      day18RushBg: '',
       endingWard: './assets/bg_ending_ward.webp',
       // 4 个「有意义的陪伴」轻互动专属 9:16 绘本背景图 + 透明动效叠图层
       companionHair: './assets/bg_companion_hair.webp',
@@ -4258,8 +4259,7 @@
 
       // 扩展品类预留素材
       menu: {
-        shouzhuabing: './assets/shouzhuabing.webp',
-        takoyaki: './assets/takoyaki.webp'
+        shouzhuabing: './assets/shouzhuabing.webp'
       },
 
       // 顾客显示模式：启用透明底半身像，底部由 36% 木质柜台横梁自然遮挡
@@ -4374,12 +4374,14 @@
       },
       {
         key: 'griddles',
-        title: '加装铁板',
-        icon: '🍳',
+        title: '双灶聚火改造',
+        icon: '🔥',
         maxLevel: 2,
         costs: [280],
-        getValue: lv => lv === 1 ? 2 : 3,
-        getDesc: lv => lv < 2 ? '铁板数量 2 → 3 个，同时摊更多饼！' : '已满级（3 个铁板同时开工）'
+        getValue: () => 2,
+        getDesc: lv => lv < 2
+          ? '双铁板精准控火：2秒变金黄（原3s）、10.5秒防糊（原8s），贴合双锅！'
+          : '已满级（双灶聚火：2s熟透 · 10.5s防糊）'
       },
       {
         key: 'patience',
@@ -5355,9 +5357,17 @@
       return { items: [], cookTime: 0, cookState: 'empty', notifiedGolden: false, notifiedWarn: false };
     }
 
+    function getCookThresholds() {
+      const upgraded = (saveData.upgrades?.griddles || 1) >= 2;
+      return upgraded
+        ? { golden: 2.0, warn: 8.8, burnt: 10.5 }
+        : { golden: 3.0, warn: 6.5, burnt: 8.0 };
+    }
+
     function getCookStateFromTime(t) {
-      if (t < 3.0) return 'raw';
-      if (t <= 8.0) return 'golden';
+      const th = getCookThresholds();
+      if (t < th.golden) return 'raw';
+      if (t <= th.burnt) return 'golden';
       return 'burnt';
     }
 
@@ -5528,7 +5538,7 @@
       }
 
       document.getElementById('home-shop-sub').textContent =
-        `${getGriddleCount()} 铁板 · 单价 ¥${getBasePrice()}`;
+        `${(saveData.upgrades?.griddles || 1) >= 2 ? '双灶聚火' : '双铁板'} · 单价 ¥${getBasePrice()}`;
 
       const isDay14Surgery = saveData.totalDays === 14 && !saveData.surgerySigned;
       const quotes = isDay14Surgery
@@ -5871,7 +5881,7 @@
       if (g.items.length === 0) return '';
       if (!saveData.unlockedHeatTimer) return ''; // Day 1 刻意隐藏任何火候提示光圈
       if (g.cookState === 'golden') {
-        return g.cookTime >= 6.5 ? 'heat-warn' : 'heat-golden';
+        return g.cookTime >= getCookThresholds().warn ? 'heat-warn' : 'heat-golden';
       }
       return '';
     }
@@ -6513,6 +6523,10 @@
       if (nightTint) nightTint.classList.toggle('active', Boolean(saveData.rentPending));
       if (nightBagProp) nightBagProp.classList.toggle('active', Boolean(saveData.rentPending));
 
+      // Day 18 晚高峰可选专属夜景底图（有图则切换，未生图则沿用主底图）
+      const activeStageBg = (saveData.totalDays >= 18 && ASSETS.day18RushBg) ? ASSETS.day18RushBg : ASSETS.background;
+      applyBgWithFallback(els.bgLayer, activeStageBg, els.shell, 'has-bg-art');
+
       renderHud();
       renderCombo();
       renderGriddles();
@@ -6850,9 +6864,10 @@
         overtime: Boolean(isOvertime)
       });
 
-      // 挂载全屏绘本插图背景
+      // 挂载全屏绘本插图背景（Day 10~11 妻子摊旁打盹 → Day 12~13 帆布包红十字药袋递进伏笔）
       const resultScreen = els.screens.result;
       const isForeshadowArc = (completedDay >= 10 && completedDay <= 13);
+      const isIllnessRestDays = (completedDay === 10 || completedDay === 11);
       const isStickyNoteDays = (completedDay >= 7 && completedDay <= 9);
       const isMonth1RentReady = Boolean(isMonthEnd && saveData.month === 1 && saveData.coins >= billNow.total);
       const settleBgUrl = (isDay1FirstRun || completedDay === 1)
@@ -6869,11 +6884,13 @@
                   ? ASSETS.settleDay6Wife
                   : (warmthAid && warmthAid.triggered)
                     ? ASSETS.settleWarmth
-                    : isForeshadowArc
-                      ? ASSETS.settleIllnessForeshadow
-                      : (isAbsentArc || isHospitalArc)
-                        ? ASSETS.settleAbsent
-                        : ASSETS.settleInventor;
+                    : isIllnessRestDays
+                      ? ASSETS.settleIllnessRest
+                      : isForeshadowArc
+                        ? ASSETS.settleIllnessForeshadow
+                        : (isAbsentArc || isHospitalArc)
+                          ? ASSETS.settleAbsent
+                          : ASSETS.settleInventor;
       if (settleBgUrl) {
         resultScreen.style.backgroundImage = `url('${resolveAssetUrl(settleBgUrl)}')`;
       }
@@ -7398,7 +7415,7 @@
       document.getElementById('end-bridge-desc').textContent = item.line;
       document.getElementById('btn-end-bridge-next').textContent = stepIdx < NEIGHBOR_CURTAIN_LINES.length - 1
         ? `💬 听下一位老街坊说（${stepIdx + 1}/4）▶`
-        : '🌙 带着大家的温暖，去病房陪她';
+        : '🏮 带着大家的温暖，出最后一晚摊';
       SoundFX.click();
     }
 
@@ -7418,7 +7435,17 @@
       } else if (state.endBridgeStep < NEIGHBOR_CURTAIN_LINES.length - 1) {
         renderNeighborCurtainStep(state.endBridgeStep + 1);
       } else {
-        openTrueEndingScreen();
+        // 衔接 Day 18 晚高峰出摊：备齐街坊凑来的热腾腾食材，让玩家在灯火最旺时亲手按下「关掉火，收摊回家陪她」
+        saveData.totalDays = 18;
+        saveData.month = Math.floor((18 - 1) / DAYS_PER_MONTH) + 1;
+        saveData.dayInMonth = ((18 - 1) % DAYS_PER_MONTH) + 1;
+        const rushStock = { batter: 16, egg: 16, crispy: 12, ham: 12, lettuce: 12, sauce: 12 };
+        INGREDIENTS.forEach(ing => {
+          saveData.stock[ing.id] = Math.max(saveData.stock[ing.id] || 0, rushStock[ing.id]);
+        });
+        persistSave(saveData);
+        startDayShift();
+        showToast('🏮 第 18 天晚高峰：老街灯火通明，生意最旺的一晚…');
       }
     }
 
@@ -7823,7 +7850,7 @@
                 maybeTriggerDay1Monologue();
               }
             }
-            if (saveData.unlockedHeatTimer && g.cookState === 'golden' && g.cookTime >= 6.5 && !g.notifiedWarn) {
+            if (saveData.unlockedHeatTimer && g.cookState === 'golden' && g.cookTime >= getCookThresholds().warn && !g.notifiedWarn) {
               g.notifiedWarn = true;
               needVisualSync = true;
               SoundFX.heatBeep(true);
@@ -8107,6 +8134,9 @@
           if (!saveData.unlockedGadgets.includes(gid)) saveData.unlockedGadgets.push(gid);
           if (gid === 'speaker') {
             saveData.bgmUnlocked = true;
+          } else if (gid === 'porridge') {
+            saveData.careCount = (saveData.careCount || 0) + 1;
+            if (saveData.careCount >= 2) saveData.earlyCheckupTriggered = true;
           }
         }
         persistSave(saveData);
