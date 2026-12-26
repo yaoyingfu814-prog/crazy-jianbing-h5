@@ -4097,6 +4097,29 @@
      * =====================================================================
      */
     const ASSET_VER = 'v28';
+
+    /**
+     * =====================================================================
+     * Umami 匿名运营埋点总开关（测试/外测期为 true；打 TapTap 纯离线送审包时改为 false 即零外网请求）
+     * =====================================================================
+     */
+    const ENABLE_ANALYTICS = true;
+    const UMAMI_WEBSITE_ID = '5e048579-85d9-4ddd-b6ef-d75fb64b0fca';
+    if (ENABLE_ANALYTICS && location.protocol.startsWith('http')) {
+      const s = document.createElement('script');
+      s.defer = true;
+      s.src = 'https://cloud.umami.is/script.js';
+      s.setAttribute('data-website-id', UMAMI_WEBSITE_ID);
+      document.head.appendChild(s);
+    }
+    function trackEvent(eventName, data = {}) {
+      if (!ENABLE_ANALYTICS) return;
+      try {
+        if (window.umami && typeof window.umami.track === 'function') {
+          window.umami.track(eventName, data);
+        }
+      } catch (e) {}
+    }
     function resolveAssetUrl(url) {
       if (!url) return '';
       return url.includes('?') ? url : `${url}?v=${ASSET_VER}`;
@@ -6414,6 +6437,7 @@
       });
       saveData.wifeOvertimeUsed = true;
       persistSave(saveData);
+      trackEvent('overtime_start', { month: saveData.month, coins: saveData.coins });
 
       startDayShift();
       showToast('💛 妻子递来备好的夜宵袋，一分钱没让你多花。');
@@ -6462,6 +6486,11 @@
       updateStockBadges();
       renderCustomers();
       spawnCustomerInSlot(1);
+      trackEvent('day_start', {
+        day: saveData.totalDays,
+        month: saveData.month,
+        overtime: Boolean(saveData.rentPending)
+      });
 
       // Day 1 首次开局：弹出 3 秒规则卡片，关闭后进入首单实时指引（不扣 60 秒倒计时）
       if (saveData.totalDays === 1 && !saveData.seenTutorial) {
@@ -6508,6 +6537,7 @@
         showScreen(null);
       }
       renderHud();
+      trackEvent('tutorial_finish', { skipped: Boolean(skipped) });
       showToast(skipped ? '已跳过新手教程，60 秒正式开摊！' : '🎉 学会啦！60 秒正式营业开始！');
     }
 
@@ -6778,6 +6808,14 @@
         saveData.rentPending = true;
       }
       persistSave(saveData);
+      trackEvent('day_end', {
+        day: completedDay,
+        cleared: Boolean(effectiveCleared),
+        served: state.servedCount,
+        heartsLeft: state.hearts,
+        coins: saveData.coins,
+        overtime: Boolean(isOvertime)
+      });
 
       // 挂载全屏绘本插图背景
       const resultScreen = els.screens.result;
@@ -7116,6 +7154,7 @@
         persistSave(saveData);
       }
       SoundFX.serveSuccess(2);
+      trackEvent('evening_choice', { choice: 'gig', day: saveData.totalDays, reward: gig.reward });
       const debtNote = (ctx.isRentShort && saveData.rentDebt > 0) ? `（差额已记入宽限账单，顺利进入第 ${saveData.month} 月）` : '';
       showToast(`🔧 ${gig.title} +¥${gig.reward}${debtNote}`);
       if (ctx.afterAction === 'rent' && !ctx.isRentShort) openRentSettlement();
@@ -7219,6 +7258,7 @@
       saveData.careCount = (saveData.careCount || 0) + 1;
       if (saveData.careCount >= 2) saveData.earlyCheckupTriggered = true;
       persistSave(saveData);
+      trackEvent('evening_choice', { choice: 'companion', memory: mem.id, companionCount: saveData.companionCount });
 
       const fxImg = document.getElementById('memory-fx-img');
       const vignette = document.getElementById('memory-vignette');
@@ -7372,6 +7412,10 @@
       }
 
       SoundFX.upgrade();
+      trackEvent('ending_reached', {
+        companionCount: saveData.companionCount || 0,
+        memories: (saveData.unlockedMemories || []).length
+      });
       showScreen('ending');
     }
 
@@ -7443,6 +7487,7 @@
         saveData.month = Math.floor((15 - 1) / DAYS_PER_MONTH) + 1;
       }
       persistSave(saveData);
+      trackEvent('surgery_signed', { careCount: saveData.careCount || 0, earlyCheckup: earlyFound });
 
       SoundFX.upgrade();
       const sigPath = document.getElementById('consent-sig-path');
@@ -7530,6 +7575,7 @@
         saveData.lastMarketDayKey = '';
         saveData.rentPending = false;
         persistSave(saveData);
+        trackEvent('rent_paid', { month: finishedMonth, coinsLeft: saveData.coins });
 
         SoundFX.upgrade();
         if (finishedMonth === 1) {
@@ -7610,6 +7656,7 @@
       saveData.coins -= cost;
       saveData.upgrades[key] = lv + 1;
       persistSave(saveData);
+      trackEvent('surgery_signed', { careCount: saveData.careCount || 0, earlyCheckup: earlyFound });
 
       SoundFX.upgrade();
       renderShopScreen();
@@ -7668,6 +7715,7 @@
       saveData.coins -= cost;
       saveData.helpers[key] = lv + 1;
       persistSave(saveData);
+      trackEvent('surgery_signed', { careCount: saveData.careCount || 0, earlyCheckup: earlyFound });
 
       SoundFX.upgrade();
       renderHelpersScreen();
