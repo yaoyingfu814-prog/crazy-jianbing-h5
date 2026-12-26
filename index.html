@@ -3714,6 +3714,43 @@
       color: #fff3de;
     }
     .v2-hub-tut-banner.show { display: block; }
+    .v2-hub-tut-body {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 7px;
+    }
+    .v2-hub-tut-wife {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5));
+    }
+    .v2-hub-tut-flow {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 218, 146, 0.45);
+      margin-bottom: 7px;
+      display: none;
+    }
+    .v2-hub-tut-flow.show { display: block; }
+    .v2-tut-hand-overlay {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 66;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+      animation: v2HandBob 0.9s ease-in-out infinite;
+    }
+    @keyframes v2HandBob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(5px) scale(0.95); }
+    }
     .v2-hub-tut-head {
       display: flex;
       justify-content: space-between;
@@ -5666,8 +5703,14 @@
               <span class="v2-hub-tut-step" id="v2-tut-step-pill">新手引导 1 / 5</span>
               <button class="v2-mini-btn" id="v2-tut-skip" type="button">跳过引导</button>
             </div>
-            <div class="v2-hub-tut-title" id="v2-tut-title">去批发市场</div>
-            <div class="v2-hub-tut-desc" id="v2-tut-desc"></div>
+            <img class="v2-hub-tut-flow" id="v2-tut-flow-img" src="./assets/v2/tut_flow_banner.jpg?v=v42" alt="每日经营四步流程" draggable="false" />
+            <div class="v2-hub-tut-body">
+              <img class="v2-hub-tut-wife" id="v2-tut-wife-img" src="./assets/v2/tut_wife_guide_avatar.png?v=v42" alt="妻子引导" draggable="false" />
+              <div style="flex:1;min-width:0;">
+                <div class="v2-hub-tut-title" id="v2-tut-title">去批发市场</div>
+                <div class="v2-hub-tut-desc" id="v2-tut-desc" style="margin-bottom:0;"></div>
+              </div>
+            </div>
             <div class="v2-hub-tut-actions">
               <button class="v2-mini-btn" id="v2-tut-prev" type="button">上一步</button>
               <button class="v2-startup-choose-btn" id="v2-tut-next" type="button" style="width:auto;padding:6px 14px;font-size:12px;">下一步 →</button>
@@ -6038,7 +6081,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v41';
+    const ASSET_VER = 'v42';
 
     /**
      * =====================================================================
@@ -6201,9 +6244,16 @@
         cbdAccidentEvict: './assets/v2/cbd_accident_evict.jpg',
         cbdAccidentReport: './assets/v2/cbd_accident_report.jpg',
         day7MidnightDecision: './assets/v2/day7_midnight_decision.jpg',
+        day7MidnightDecisionB: './assets/v2/day7_midnight_decision_b.jpg',
         endingPiggybank: './assets/v2/ending_piggybank.jpg',
+        endingPiggybankB: './assets/v2/ending_piggybank_b.jpg',
         endingNeighbors: './assets/v2/ending_neighbors.jpg',
-        endingCreditcard: './assets/v2/ending_creditcard.jpg'
+        endingNeighborsB: './assets/v2/ending_neighbors_b.jpg',
+        endingCreditcard: './assets/v2/ending_creditcard.jpg',
+        endingCreditcardB: './assets/v2/ending_creditcard_b.jpg',
+        tutWifeGuideAvatar: './assets/v2/tut_wife_guide_avatar.png',
+        tutPointerHand: './assets/v2/tut_pointer_hand.png',
+        tutFlowBanner: './assets/v2/tut_flow_banner.jpg'
       },
 
       // 游玩界面夜市竖屏背景图
@@ -10696,6 +10746,36 @@
     const V2_CORE = (() => {
       const V2_STORAGE_KEY = 'crazy_jianbing_v2_phase1_save';
       const V2_ENDINGS_KEY = 'crazy_jianbing_v2_unlocked_endings';
+      const V2_VARIANTS_KEY = 'crazy_jianbing_v2_art_variants';
+
+      // 每位玩家首次进入时为 4 组双版本插图各自随机锁定 A 或 B，持久保存，确保同一玩家只会看到 A 或 B 之一
+      function getPlayerArtVariants() {
+        const slots = ['day7Decision', 'endingPiggybank', 'endingNeighbors', 'endingCreditcard'];
+        try {
+          const raw = localStorage.getItem(V2_VARIANTS_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          let dirty = !raw;
+          const out = {};
+          slots.forEach(k => {
+            if (parsed[k] === 'A' || parsed[k] === 'B') {
+              out[k] = parsed[k];
+            } else {
+              out[k] = Math.random() < 0.5 ? 'A' : 'B';
+              dirty = true;
+            }
+          });
+          if (dirty) localStorage.setItem(V2_VARIANTS_KEY, JSON.stringify(out));
+          return out;
+        } catch (e) {
+          return { day7Decision: 'A', endingPiggybank: 'A', endingNeighbors: 'A', endingCreditcard: 'A' };
+        }
+      }
+
+      function pickPlayerVariantAsset(slotKey, keyA, keyB) {
+        const variants = getPlayerArtVariants();
+        const chosenKey = variants[slotKey] === 'B' ? keyB : keyA;
+        return ASSETS.v2?.[chosenKey] || ASSETS.v2?.[keyA];
+      }
       const DAY1_BASE_COINS = 360;
       const TOTAL_DAYS = 13;
       const BASE_START_MIN = 420; // 07:00
@@ -10735,7 +10815,7 @@
 
       const STARTUP_OPTIONS = {
         steady: {
-          key: 'steady', routeId: 'route_piggybank', endingBgKey: 'endingPiggybank', name: '砸开家里的存钱罐',
+          key: 'steady', routeId: 'route_piggybank', endingVariantSlot: 'endingPiggybank', endingBgKey: 'endingPiggybank', endingBgKeyB: 'endingPiggybankB', name: '砸开家里的存钱罐',
           initCoins: 800, dailyCost: 0, patienceBonus: 0,
           desc: '零外债，慢但踏实',
           endingBadge: '🏺 结局一 · 罐子空了，心没空',
@@ -10744,7 +10824,7 @@
           endingEpilogue: '一勺面糊一勺面糊熬过来的干净日子，慢一点，但睡得踏实。'
         },
         social: {
-          key: 'social', routeId: 'route_neighbors', endingBgKey: 'endingNeighbors', name: '厚着脸皮，找街坊凑',
+          key: 'social', routeId: 'route_neighbors', endingVariantSlot: 'endingNeighbors', endingBgKey: 'endingNeighbors', endingBgKeyB: 'endingNeighborsB', name: '厚着脸皮，找街坊凑',
           initCoins: 1500, dailyCost: 50, patienceBonus: 0.15,
           desc: '熟客耐心+15%，每日回礼 ¥50',
           endingBadge: '🤝 结局二 · 整条老街，都是后盾',
@@ -10753,7 +10833,7 @@
           endingEpilogue: '你平时给别人留的那点热乎气，到最难那天，全都回到你身上了。'
         },
         risk: {
-          key: 'risk', routeId: 'route_creditcard', endingBgKey: 'endingCreditcard', name: '刷爆手里的信用卡',
+          key: 'risk', routeId: 'route_creditcard', endingVariantSlot: 'endingCreditcard', endingBgKey: 'endingCreditcard', endingBgKeyB: 'endingCreditcardB', name: '刷爆手里的信用卡',
           initCoins: 3000, dailyCost: 180, patienceBonus: 0,
           desc: '每日需还账单 ¥180',
           endingBadge: '💳 结局三 · 账慢慢还，人先回来',
@@ -11141,15 +11221,20 @@
         showV2Screen('v2-screen-morning-event');
       }
 
+      function applyDay7DecisionBg() {
+        const decEl = document.getElementById('v2-screen-startup');
+        const bgUrl = pickPlayerVariantAsset('day7Decision', 'day7MidnightDecision', 'day7MidnightDecisionB');
+        if (decEl && bgUrl) {
+          decEl.style.backgroundImage = `linear-gradient(180deg, rgba(16,12,10,0.72) 0%, rgba(16,12,10,0.42) 38%, rgba(12,8,6,0.88) 100%), url('${resolveAssetUrl(bgUrl)}')`;
+          decEl.style.backgroundSize = 'cover';
+          decEl.style.backgroundPosition = 'center top';
+        }
+      }
+
       function enterNextDayOrMorningEvent() {
         if (v2.day >= 8 && !v2.startupChoice) {
-          // Day 7 确诊住院深夜 -> 挂载医院走廊深夜抉择底图并弹出筹钱三选一
-          const decEl = document.getElementById('v2-screen-startup');
-          if (decEl && ASSETS.v2?.day7MidnightDecision) {
-            decEl.style.backgroundImage = `linear-gradient(180deg, rgba(16,12,10,0.72) 0%, rgba(16,12,10,0.42) 38%, rgba(12,8,6,0.88) 100%), url('${resolveAssetUrl(ASSETS.v2.day7MidnightDecision)}')`;
-            decEl.style.backgroundSize = 'cover';
-            decEl.style.backgroundPosition = 'center top';
-          }
+          // Day 7 确诊住院深夜 -> 按该玩家锁定的 A/B 版本挂载医院走廊深夜抉择底图
+          applyDay7DecisionBg();
           showV2Screen('v2-screen-startup');
           return;
         }
@@ -11937,6 +12022,7 @@
       let hubTutIdx = -1;
       function clearHubTutorialHighlight() {
         document.querySelectorAll('#v2-screen-hub .v2-img-card-btn').forEach(el => el.classList.remove('is-tut-focus'));
+        document.querySelectorAll('.v2-tut-hand-overlay').forEach(el => el.remove());
       }
       function closeHubTutorial(markSeen = true) {
         hubTutIdx = -1;
@@ -11954,10 +12040,22 @@
         const step = HUB_TUTORIAL_STEPS[safeIdx];
         clearHubTutorialHighlight();
         const target = document.getElementById(step.targetId);
-        if (target) target.classList.add('is-tut-focus');
+        if (target) {
+          target.classList.add('is-tut-focus');
+          if (ASSETS.v2?.tutPointerHand) {
+            const hand = document.createElement('img');
+            hand.className = 'v2-tut-hand-overlay';
+            hand.src = resolveAssetUrl(ASSETS.v2.tutPointerHand);
+            hand.alt = '';
+            hand.draggable = false;
+            target.appendChild(hand);
+          }
+        }
 
         const box = document.getElementById('v2-hub-tutorial');
         if (box) box.classList.add('show');
+        const flowImg = document.getElementById('v2-tut-flow-img');
+        if (flowImg) flowImg.classList.toggle('show', safeIdx === 0);
         document.getElementById('v2-tut-step-pill').textContent = `新手引导 ${safeIdx + 1} / ${HUB_TUTORIAL_STEPS.length}`;
         document.getElementById('v2-tut-title').textContent = step.title;
         document.getElementById('v2-tut-desc').textContent = step.desc;
@@ -12025,7 +12123,7 @@
         if (els.toast) els.toast.classList.remove('show');
         const sCfg = STARTUP_OPTIONS[v2.startupChoice] || STARTUP_OPTIONS.steady;
         const endEl = document.getElementById('v2-screen-ending');
-        const endBg = ASSETS.v2?.[sCfg.endingBgKey] || ASSETS.v2?.endingReunion;
+        const endBg = pickPlayerVariantAsset(sCfg.endingVariantSlot, sCfg.endingBgKey, sCfg.endingBgKeyB) || ASSETS.v2?.endingReunion;
         if (endEl && endBg) {
           endEl.style.backgroundImage = `url('${resolveAssetUrl(endBg)}')`;
         }
@@ -12332,12 +12430,7 @@
             renderEndingScreen();
             showV2Screen('v2-screen-ending');
           } else if (v2.day >= 8 && !v2.startupChoice) {
-            const decEl = document.getElementById('v2-screen-startup');
-            if (decEl && ASSETS.v2?.day7MidnightDecision) {
-              decEl.style.backgroundImage = `linear-gradient(180deg, rgba(16,12,10,0.72) 0%, rgba(16,12,10,0.42) 38%, rgba(12,8,6,0.88) 100%), url('${resolveAssetUrl(ASSETS.v2.day7MidnightDecision)}')`;
-              decEl.style.backgroundSize = 'cover';
-              decEl.style.backgroundPosition = 'center top';
-            }
+            applyDay7DecisionBg();
             showV2Screen('v2-screen-startup');
           } else {
             renderHub();
@@ -12737,6 +12830,7 @@
         boot,
         getState: () => v2,
         getUnlockedEndings,
+        getArtVariants: getPlayerArtVariants,
         formatClock,
         getPhaseForDay,
         triggerWangcaiNow,
