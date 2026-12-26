@@ -3642,29 +3642,182 @@
       background: linear-gradient(135deg, #2b8a57 0%, #1c613c 100%);
       border-color: #9ff0bf;
     }
-    .v2-startup-card {
-      width: 100%;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(255, 212, 148, 0.35);
-      background: rgba(54, 34, 24, 0.9);
-      color: #fff6e6;
-      text-align: left;
-      cursor: pointer;
+    .v2-startup-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       margin-bottom: 10px;
-      transition: transform 0.12s ease, border-color 0.15s ease;
     }
-    .v2-startup-card:active { transform: scale(0.98); border-color: #ffd778; }
+    .v2-startup-tab {
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 212, 148, 0.28);
+      background: rgba(54, 34, 24, 0.65);
+      color: #d8bea0;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .v2-startup-tab.active {
+      background: rgba(255, 198, 92, 0.22);
+      border-color: #ffd77a;
+      color: #ffeaad;
+    }
+    .v2-startup-carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 12% 8px;
+      scrollbar-width: none;
+      flex: 1;
+      align-items: center;
+    }
+    .v2-startup-carousel::-webkit-scrollbar { display: none; }
+    .v2-startup-card {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 70dvh;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 216, 152, 0.45);
+      overflow: hidden;
+      scroll-snap-align: center;
+      background: #23150e;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-align: left;
+      padding: 0;
+    }
+    .v2-startup-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      pointer-events: none;
+      user-select: none;
+    }
+    .v2-startup-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 28px 12px 12px;
+      background: linear-gradient(180deg, rgba(16, 9, 5, 0) 0%, rgba(16, 9, 5, 0.72) 34%, rgba(12, 7, 4, 0.95) 100%);
+      color: #fff6e6;
+    }
     .v2-startup-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       font-size: 15px;
       font-weight: 900;
+      margin-bottom: 3px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+    .v2-startup-money { color: #ffd978; font-size: 17px; font-weight: 900; }
+    .v2-startup-desc {
+      font-size: 11px;
+      color: #e6d0b4;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .v2-startup-choose-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #ffd884;
+      background: linear-gradient(135deg, #d46926 0%, #9b3b14 100%);
+      color: #fff8e8;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .v2-startup-choose-btn:active { transform: scale(0.98); }
+
+    /* CBD 单人深夜结算页（Day 8~12 全屏 9:16 避开脸部/手部/账单主体） */
+    .v2-screen.v2-cbd-alone {
+      padding: 0;
+      justify-content: space-between;
+      background-color: #110d0a;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .v2-cbd-top-bar {
+      padding: calc(var(--safe-top) + 12px) 14px 10px;
+      background: linear-gradient(180deg, rgba(10, 8, 7, 0.72) 0%, rgba(10, 8, 7, 0.25) 70%, transparent 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .v2-cbd-clock-big {
+      font-size: 28px;
+      font-weight: 900;
+      color: #f3d6b0;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+    .v2-cbd-clock-big.overnight { color: #ff9c90; }
+    .v2-cbd-day-sub {
+      font-size: 11px;
+      color: rgba(232, 212, 188, 0.85);
+      margin-top: 3px;
+    }
+    .v2-cbd-bottom-dock {
+      padding: 22px 14px calc(var(--safe-bottom) + 14px);
+      background: linear-gradient(180deg, rgba(12, 9, 7, 0) 0%, rgba(12, 9, 7, 0.78) 28%, rgba(10, 7, 6, 0.94) 100%);
+    }
+    .v2-cbd-whisper {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #e8d5bd;
+      margin-bottom: 9px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+    .v2-cbd-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #cbb59c;
       margin-bottom: 4px;
     }
-    .v2-startup-money { color: #ffd978; font-size: 16px; }
-    .v2-startup-desc { font-size: 11.5px; color: #dfc7a8; line-height: 1.45; }
+    .v2-cbd-progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 240, 220, 0.14);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .v2-cbd-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b87846 0%, #e4b46c 100%);
+      transition: width 0.35s ease;
+    }
+    .v2-cbd-next-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(230, 198, 158, 0.38);
+      background: rgba(44, 31, 24, 0.88);
+      color: #f4e2c8;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .v2-cbd-next-btn:active { transform: scale(0.98); }
     .v2-modal-backdrop {
       position: absolute;
       inset: 0;
@@ -4296,37 +4449,54 @@
 
       <section class="v2-screen" id="v2-screen-startup" aria-label="开局启动资金选择">
         <div class="v2-header-row">
-          <span class="v2-badge">第二版 · 阶段一（13关架构白模）</span>
-          <span style="font-size:11px;color:#cbb092;">Day 1 ~ Day 13</span>
+          <span class="v2-badge">第二版 · 启动资金 3 选 1</span>
+          <span style="font-size:11px;color:#cbb092;">左右滑动或点标签切换</span>
         </div>
-        <h2 style="font-size:20px;font-weight:900;color:#ffe196;margin:4px 0 4px;">🥞 选择你的开局启动资金</h2>
-        <p style="font-size:11.5px;color:#d6bea1;margin-bottom:12px;line-height:1.5;">
-          前 7 关扎根老街（Day 1~4 明线 / Day 5~7 暗线），第 8~13 关闯入 CBD 高压挑战。每天自由安排行动，直到你亲手点击【回家】。
-        </p>
+        <h2 style="font-size:18px;font-weight:900;color:#ffe196;margin:0 0 6px;">🥞 选择你的开局启动资金</h2>
 
-        <button class="v2-startup-card" data-v2-startup="steady" type="button">
-          <div class="v2-startup-top">
-            <span>🛡️ 稳健档 · 私房钱</span>
-            <span class="v2-startup-money">¥800</span>
-          </div>
-          <div class="v2-startup-desc">零负债、每日无固定还贷压力，容错率最高，适合稳扎稳打。</div>
-        </button>
+        <div class="v2-startup-tabs" id="v2-startup-tabs">
+          <button class="v2-startup-tab active" data-v2-tab="0" type="button">🛡️ 稳健 ¥800</button>
+          <button class="v2-startup-tab" data-v2-tab="1" type="button">🤝 人情 ¥1500</button>
+          <button class="v2-startup-tab" data-v2-tab="2" type="button">🔥 搏命 ¥3000</button>
+        </div>
 
-        <button class="v2-startup-card" data-v2-startup="social" type="button">
-          <div class="v2-startup-top">
-            <span>🤝 人情档 · 熟客凑钱</span>
-            <span class="v2-startup-money">¥1,500</span>
+        <div class="v2-startup-carousel" id="v2-startup-carousel">
+          <div class="v2-startup-card" data-v2-card="steady">
+            <img class="v2-startup-art" id="v2-art-steady" src="./assets/v2/startup_steady.jpg?v=v32" alt="稳健档私房钱" draggable="false" />
+            <div class="v2-startup-overlay">
+              <div class="v2-startup-top">
+                <span>🛡️ 稳健档 · 私房钱</span>
+                <span class="v2-startup-money">¥800</span>
+              </div>
+              <div class="v2-startup-desc">零负债、每日无固定扣款，容错率最高，适合稳扎稳打。</div>
+              <button class="v2-startup-choose-btn" data-v2-startup="steady" type="button">选择稳健档开摊</button>
+            </div>
           </div>
-          <div class="v2-startup-desc">自带熟客好感/耐心加成（+15%），每日结算固定扣减人情小成本 ¥50。</div>
-        </button>
 
-        <button class="v2-startup-card" data-v2-startup="risk" type="button">
-          <div class="v2-startup-top">
-            <span>🔥 搏命档 · 刷卡硬上</span>
-            <span class="v2-startup-money">¥3,000</span>
+          <div class="v2-startup-card" data-v2-card="social">
+            <img class="v2-startup-art" id="v2-art-social" src="./assets/v2/startup_social.jpg?v=v32" alt="人情档熟客凑钱" draggable="false" />
+            <div class="v2-startup-overlay">
+              <div class="v2-startup-top">
+                <span>🤝 人情档 · 熟客凑钱</span>
+                <span class="v2-startup-money">¥1,500</span>
+              </div>
+              <div class="v2-startup-desc">自带熟客好感与耐心加成 +15%，每日结算扣减人情成本 ¥50。</div>
+              <button class="v2-startup-choose-btn" data-v2-startup="social" type="button">选择人情档开摊</button>
+            </div>
           </div>
-          <div class="v2-startup-desc">开局资金充裕可速升装备，但每日固定扣除还款/利息压力 ¥180。</div>
-        </button>
+
+          <div class="v2-startup-card" data-v2-card="risk">
+            <img class="v2-startup-art" id="v2-art-risk" src="./assets/v2/startup_risk.jpg?v=v32" alt="搏命档刷卡硬上" draggable="false" />
+            <div class="v2-startup-overlay">
+              <div class="v2-startup-top">
+                <span>🔥 搏命档 · 刷卡硬上</span>
+                <span class="v2-startup-money">¥3,000</span>
+              </div>
+              <div class="v2-startup-desc">启动资金充裕可速升双锅/8槽，每日固定还款压力 ¥180。</div>
+              <button class="v2-startup-choose-btn" data-v2-startup="risk" type="button">选择搏命档开摊</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="v2-screen" id="v2-screen-hub" aria-label="第二版每日自由行动中枢">
@@ -4442,6 +4612,27 @@
         </div>
       </div>
 
+      <section class="v2-screen v2-cbd-alone" id="v2-screen-cbd-settle" aria-label="CBD单人深夜结算">
+        <div class="v2-cbd-top-bar">
+          <div>
+            <div class="v2-cbd-clock-big" id="v2-cbd-clock">02:45</div>
+            <div class="v2-cbd-day-sub" id="v2-cbd-day-sub">Day 8 · CBD 深夜独归</div>
+          </div>
+          <span class="v2-badge phase-cbd" id="v2-cbd-net-badge">今日 +¥0</span>
+        </div>
+        <div class="v2-cbd-bottom-dock">
+          <div class="v2-cbd-whisper" id="v2-cbd-whisper">台灯还亮着，围裙上的油渍还没洗。明早还得挤两个小时地铁去 CBD。</div>
+          <div class="v2-cbd-progress-meta">
+            <span id="v2-cbd-prog-label">筹款进度</span>
+            <span id="v2-cbd-prog-nums">¥0 / ¥10,000</span>
+          </div>
+          <div class="v2-cbd-progress-track">
+            <div class="v2-cbd-progress-fill" id="v2-cbd-prog-fill"></div>
+          </div>
+          <button class="v2-cbd-next-btn" id="v2-cbd-btn-next" type="button">关灯歇会儿，进入明天</button>
+        </div>
+      </section>
+
       <section class="v2-screen" id="v2-screen-ending" aria-label="13天真实回家时间打卡单">
         <div class="v2-header-row">
           <span class="v2-badge">🏁 Day 13 终局结算（白模）</span>
@@ -4516,7 +4707,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v31';
+    const ASSET_VER = 'v32';
 
     /**
      * =====================================================================
@@ -4625,6 +4816,14 @@
       wifeAvatar: './assets/wife_avatar.webp',
       dogAvatar: './assets/dog_avatar.webp',
       helperAvatar: './assets/helper_avatar.webp',
+
+      // 第二版核心锚点图（assets/v2/）
+      v2: {
+        startupSteady: './assets/v2/startup_steady.jpg',
+        startupSocial: './assets/v2/startup_social.jpg',
+        startupRisk: './assets/v2/startup_risk.jpg',
+        cbdSettlementAlone: './assets/v2/cbd_settlement_alone.jpg'
+      },
 
       // 游玩界面夜市竖屏背景图
       background: './assets/bg.webp',
@@ -8777,6 +8976,10 @@
         ASSETS.homeBg,
         ASSETS.openingComic,
         ASSETS.bg || ASSETS.background,
+        ASSETS.v2.startupSteady,
+        ASSETS.v2.startupSocial,
+        ASSETS.v2.startupRisk,
+        ASSETS.v2.cbdSettlementAlone,
         ASSETS.wifeAvatar,
         ASSETS.dogAvatar
       ].filter(Boolean);
@@ -9138,12 +9341,55 @@
       }
 
       function showV2Screen(id) {
-        ['v2-screen-startup', 'v2-screen-hub', 'v2-screen-ending'].forEach(sid => {
+        ['v2-screen-startup', 'v2-screen-hub', 'v2-screen-cbd-settle', 'v2-screen-ending'].forEach(sid => {
           const el = document.getElementById(sid);
           if (el) el.classList.toggle('active', sid === id);
         });
         const retBtn = document.getElementById('v2-btn-return-hub');
         if (retBtn) retBtn.classList.toggle('show', id === null);
+      }
+
+      const CBD_WHISPERS = {
+        8: '第一天挤进 CBD，腿酸得抬不起来。台灯下核完账，缴费单还差一大截。',
+        9: '写字楼人来人往，收摊时整条街只剩路灯。解下围裙，满手都是油烟味。',
+        10: '桌上的单子又多了一张。揉揉发胀的太阳穴，明早九点前还得赶到广场。',
+        11: '回来时屋里静得只剩旧风扇声。咬咬牙，再撑两天就能凑得更近一点。',
+        12: '明天就是第 13 天了。不管多难，明天真想早一点关掉火，去见她。'
+      };
+
+      function openCbdAloneSettlement(entry) {
+        if (els.toast) els.toast.classList.remove('show');
+        const scr = document.getElementById('v2-screen-cbd-settle');
+        if (scr && ASSETS.v2?.cbdSettlementAlone) {
+          scr.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.v2.cbdSettlementAlone)}')`;
+        }
+        const clockEl = document.getElementById('v2-cbd-clock');
+        clockEl.textContent = entry.offDutyLabel;
+        clockEl.classList.toggle('overnight', Boolean(entry.isOvernight || entry.offDutyMinutes >= 1320));
+
+        document.getElementById('v2-cbd-day-sub').textContent =
+          `Day ${entry.day} · CBD 深夜独归${entry.sideJobCount > 0 ? ` · 兼职 ${entry.sideJobCount} 次` : ''}`;
+
+        const net = entry.income - entry.cost;
+        document.getElementById('v2-cbd-net-badge').textContent =
+          `今日净 ${net >= 0 ? '+' : ''}¥${net}`;
+
+        document.getElementById('v2-cbd-whisper').textContent =
+          CBD_WHISPERS[entry.day] || CBD_WHISPERS[8];
+
+        const targetGoal = 10000;
+        const gap = Math.max(0, targetGoal - v2.coins);
+        const pct = Math.max(0, Math.min(100, Math.round((Math.max(0, v2.coins) / targetGoal) * 100)));
+        document.getElementById('v2-cbd-prog-label').textContent =
+          gap > 0 ? `距离目标还差 ¥${gap.toLocaleString()}` : '目标筹款已达成';
+        document.getElementById('v2-cbd-prog-nums').textContent =
+          `¥${v2.coins.toLocaleString()} / ¥${targetGoal.toLocaleString()}`;
+        document.getElementById('v2-cbd-prog-fill').style.width = `${pct}%`;
+
+        document.getElementById('v2-cbd-btn-next').textContent =
+          `关灯歇会儿，进入 Day ${v2.day}`;
+
+        showV2Screen('v2-screen-cbd-settle');
       }
 
       function selectStartup(choiceKey) {
@@ -9336,6 +9582,7 @@
           return;
         }
 
+        const wasCbdMidDay = (entry.phase === 'cbd' && entry.day >= 8 && entry.day <= 12);
         v2.day += 1;
         v2.phase = getPhaseForDay(v2.day);
         v2.dayClock = getDayStartClock(v2.phase);
@@ -9348,6 +9595,13 @@
           commuteMinutes: v2.phase === 'cbd' ? CBD_COMMUTE_MIN : 0
         };
         persistV2();
+
+        if (wasCbdMidDay) {
+          // Day 8~12 CBD 单人深夜结算页（克制无欢快特效）
+          openCbdAloneSettlement(entry);
+          return;
+        }
+
         SoundFX.levelClear();
         const cbdTip = v2.day === 8 ? ' 🚇 进入 CBD 高压期（通勤 +120m，09:00 起步）' : '';
         showToast(`🏠 Day ${entry.day} 下班打卡 ${entry.offDutyLabel}！${cbdTip}`);
@@ -9365,6 +9619,38 @@
       function bindV2Events() {
         document.querySelectorAll('[data-v2-startup]').forEach(btn => {
           btn.addEventListener('click', () => selectStartup(btn.dataset.v2Startup));
+        });
+
+        // 开局 3 选 1 顶部标签与 3:4 卡面滑动联动
+        const carousel = document.getElementById('v2-startup-carousel');
+        const tabs = Array.from(document.querySelectorAll('#v2-startup-tabs .v2-startup-tab'));
+        const cards = Array.from(document.querySelectorAll('#v2-startup-carousel .v2-startup-card'));
+        const setActiveTab = idx => {
+          tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+        };
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => {
+            setActiveTab(idx);
+            if (cards[idx]) cards[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          });
+        });
+        if (carousel) {
+          carousel.addEventListener('scroll', () => {
+            const center = carousel.scrollLeft + carousel.clientWidth / 2;
+            let bestIdx = 0;
+            let bestDist = Infinity;
+            cards.forEach((c, i) => {
+              const dist = Math.abs((c.offsetLeft + c.offsetWidth / 2) - center);
+              if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+            });
+            setActiveTab(bestIdx);
+          }, { passive: true });
+        }
+
+        document.getElementById('v2-cbd-btn-next').addEventListener('click', () => {
+          SoundFX.click();
+          renderHub();
+          showV2Screen('v2-screen-hub');
         });
 
         document.getElementById('v2-act-market').addEventListener('click', () => {
@@ -9457,6 +9743,12 @@
       function boot() {
         if (!bound) {
           bindV2Events();
+          const aSteady = document.getElementById('v2-art-steady');
+          const aSocial = document.getElementById('v2-art-social');
+          const aRisk = document.getElementById('v2-art-risk');
+          if (aSteady && ASSETS.v2?.startupSteady) aSteady.src = resolveAssetUrl(ASSETS.v2.startupSteady);
+          if (aSocial && ASSETS.v2?.startupSocial) aSocial.src = resolveAssetUrl(ASSETS.v2.startupSocial);
+          if (aRisk && ASSETS.v2?.startupRisk) aRisk.src = resolveAssetUrl(ASSETS.v2.startupRisk);
           bound = true;
         }
         showScreen(null);
