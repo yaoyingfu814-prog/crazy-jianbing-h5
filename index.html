@@ -4096,7 +4096,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v28';
+    const ASSET_VER = 'v29';
 
     /**
      * =====================================================================
@@ -5072,7 +5072,7 @@
       const gBtn = document.getElementById('btn-global-sound');
       if (gBtn) gBtn.textContent = icon;
       const hBtn = document.getElementById('btn-home-sound');
-      if (hBtn) hBtn.textContent = `🔊 音效：${saveData.soundOn ? '开' : '关'}`;
+      if (hBtn) hBtn.textContent = `${icon} 音效：${saveData.soundOn ? '开' : '关'}`;
     }
 
     function toggleGlobalSound() {
@@ -5530,19 +5530,24 @@
       document.getElementById('home-shop-sub').textContent =
         `${getGriddleCount()} 铁板 · 单价 ¥${getBasePrice()}`;
 
-      const quotes = saveData.rentPending
-        ? ['“小账本只差一点点啦，咱们加个小夜班，一定能凑齐！”']
-        : [
-            '“今天也一起加油！把小日子摊得热气腾腾～”',
-            '“汪汪！香喷喷的煎饼出锅咯，客人们都排队啦！”',
-            '“铁板烧热了，咱们开张攒家用和旺财狗粮去！”'
-          ];
+      const isDay14Surgery = saveData.totalDays === 14 && !saveData.surgerySigned;
+      const quotes = isDay14Surgery
+        ? ['“今天先不支摊了，早点去医院走廊守着她……”']
+        : saveData.rentPending
+          ? ['“小账本只差一点点啦，咱们加个小夜班，一定能凑齐！”']
+          : [
+              '“今天也一起加油！把小日子摊得热气腾腾～”',
+              '“汪汪！香喷喷的煎饼出锅咯，客人们都排队啦！”',
+              '“铁板烧热了，咱们开张攒家用和旺财狗粮去！”'
+            ];
       document.getElementById('home-warm-quote').textContent =
         quotes[(saveData.totalDays + saveData.month) % quotes.length];
 
-      document.getElementById('btn-home-play').textContent = saveData.rentPending
-        ? '🌙 加夜班出摊补齐账单'
-        : `🔥 出摊赚钱（第 ${saveData.dayInMonth}/${DAYS_PER_MONTH} 天）`;
+      document.getElementById('btn-home-play').textContent = isDay14Surgery
+        ? '🏥 前往医院（第 14 天 · 手术日）'
+        : saveData.rentPending
+          ? '🌙 加夜班出摊补齐账单'
+          : `🔥 出摊赚钱（第 ${saveData.dayInMonth}/${DAYS_PER_MONTH} 天）`;
 
       document.getElementById('btn-home-sound').textContent =
         saveData.soundOn ? '🔊 音效：开' : '🔇 音效：关';
@@ -5732,6 +5737,14 @@
       renderHud();
       renderCombo();
       updateStockBadges();
+
+      const allGriddlesEmpty = state.griddles.every(g => g.items.length === 0);
+      if ((saveData.stock.batter || 0) <= 0 && allGriddlesEmpty) {
+        showToast('🎉 今日面糊全部售罄，提前收摊大吉！');
+        setTimeout(() => {
+          if (state.phase === 'playing') finishDay(true);
+        }, 750);
+      }
     }
 
     /**
@@ -6156,8 +6169,13 @@
         return;
       }
 
-      // 成色判定②：0~3 秒夹生 -> 顾客皱眉吐槽，只付半价、无小费、不加熟客好感
+      // 成色判定②：0~3 秒夹生 -> 教学首单温柔拦截防软锁；常规局顾客皱眉吐槽，只付半价、无小费、不加熟客好感
       if (griddle.cookState === 'raw') {
+        if (state.tutorialLive) {
+          SoundFX.click();
+          showToast('⏳ 再等 1～2 秒，面糊变金黄再点气泡出餐！');
+          return;
+        }
         const halfRev = Math.max(1, Math.round(customer.price * 0.5));
         state.servedCount += 1;
         state.dayRevenue += halfRev;
@@ -6451,8 +6469,15 @@
       showToast('💛 妻子递来备好的夜宵袋，一分钱没让你多花。');
     }
 
-    function startDayShift() {
+    function startDayShift(isRestart = false) {
       SoundFX.unlock();
+      if (!isRestart) {
+        state.shiftSnapshot = {
+          coins: saveData.coins,
+          stock: { ...saveData.stock },
+          monthWasteCount: saveData.monthWasteCount || 0
+        };
+      }
       state.phase = 'playing';
       state.timeLeft = 60;
       state.hearts = state.maxHearts;
@@ -7014,7 +7039,9 @@
         subLinks.style.display = isAbsentArc ? 'none' : 'grid';
         primaryBtn.dataset.action = 'gadget';
         primaryBtn.dataset.gadgetId = pendingGadgetId;
-        primaryBtn.dataset.afterGadget = isMilestoneEveningChoice ? 'evening_choice' : (isMonthEnd ? 'rent' : 'home');
+        primaryBtn.dataset.afterGadget = (completedDay === 17 && effectiveCleared)
+          ? 'end_bridge'
+          : (isMilestoneEveningChoice ? 'evening_choice' : (isMonthEnd ? 'rent' : 'home'));
         if (pendingGadgetId === 'buzzer') primaryBtn.textContent = '💡 查收大叔连夜改装的新装备！';
         else if (pendingGadgetId === 'porridge') primaryBtn.textContent = '🥣 看看大叔悄悄改的小炖盅';
         else if (pendingGadgetId === 'nightlight') primaryBtn.textContent = '💡 收下街坊拼凑的小夜灯！';
@@ -7612,9 +7639,10 @@
         persistSave(saveData);
 
         dogBox.style.display = 'none';
-        document.getElementById('rent-ribbon').textContent = '💛 她早就预料到了';
-        document.getElementById('rent-message').textContent =
-          `“早料到前三天肯定凑不够啦，刚出摊谁不是这样？别皱着眉头了，我白天帮你多备了一点夜宵的料，今晚加个小夜班，准能补齐。”（还差 ¥${diff}）`;
+        document.getElementById('rent-ribbon').textContent = saveData.month === 1 ? '💛 她早就预料到了' : '🌙 账本还差一点点';
+        document.getElementById('rent-message').textContent = saveData.month === 1
+          ? `“早料到前三天肯定凑不够啦，刚出摊谁不是这样？别皱着眉头了，我白天帮你多备了一点夜宵的料，今晚加个小夜班，准能补齐。”（还差 ¥${diff}）`
+          : `“本月开销紧了一点，还差 ¥${diff}。别着急，我又帮你备好了夜宵的料，今晚一起加个小夜班补齐吧！”`;
         btnPrimary.textContent = '🌙 和她一起加夜班（妻子已备料）';
         btnPrimary.dataset.action = 'overtime';
       }
@@ -7664,7 +7692,7 @@
       saveData.coins -= cost;
       saveData.upgrades[key] = lv + 1;
       persistSave(saveData);
-      trackEvent('surgery_signed', { careCount: saveData.careCount || 0, earlyCheckup: earlyFound });
+      trackEvent('upgrade_buy', { key, level: lv + 1, cost });
 
       SoundFX.upgrade();
       renderShopScreen();
@@ -7723,7 +7751,7 @@
       saveData.coins -= cost;
       saveData.helpers[key] = lv + 1;
       persistSave(saveData);
-      trackEvent('surgery_signed', { careCount: saveData.careCount || 0, earlyCheckup: earlyFound });
+      trackEvent('helper_buy', { key, level: lv + 1, cost });
 
       SoundFX.upgrade();
       renderHelpersScreen();
@@ -7835,18 +7863,25 @@
           if (!anyTimedOut && state.phase === 'playing') updatePatienceBarsOnly();
         }
 
-        // 5. 顾客生成
-        if (state.phase === 'playing' && !state.tutorialLive) {
-          const emptySlots = [];
-          state.customers.forEach((c, idx) => { if (!c) emptySlots.push(idx); });
-          if (emptySlots.length > 0) {
-            state.spawnCooldown -= dt;
-            if (emptySlots.length === 3 && state.spawnCooldown > 0.7) state.spawnCooldown = 0.7;
-            if (state.spawnCooldown <= 0) {
-              const chosen = emptySlots[Math.floor(Math.random() * emptySlots.length)];
-              spawnCustomerInSlot(chosen);
-              const cfg = getLevelConfig(saveData.totalDays);
-              state.spawnCooldown = cfg.spawnMin + Math.random() * (cfg.spawnMax - cfg.spawnMin);
+        // 5. 顾客生成（教学首单兜底：若屏幕无顾客自动补刷 1 位防止卡死）
+        if (state.phase === 'playing') {
+          if (state.tutorialLive) {
+            if (state.customers.every(c => !c)) {
+              spawnCustomerInSlot(1);
+              requestAnimationFrame(updateLiveTutorialPointer);
+            }
+          } else {
+            const emptySlots = [];
+            state.customers.forEach((c, idx) => { if (!c) emptySlots.push(idx); });
+            if (emptySlots.length > 0) {
+              state.spawnCooldown -= dt;
+              if (emptySlots.length === 3 && state.spawnCooldown > 0.7) state.spawnCooldown = 0.7;
+              if (state.spawnCooldown <= 0) {
+                const chosen = emptySlots[Math.floor(Math.random() * emptySlots.length)];
+                spawnCustomerInSlot(chosen);
+                const cfg = getLevelConfig(saveData.totalDays);
+                state.spawnCooldown = cfg.spawnMin + Math.random() * (cfg.spawnMax - cfg.spawnMin);
+              }
             }
           }
         }
@@ -7971,7 +8006,15 @@
         state.phase = 'playing';
         showScreen(null);
       });
-      document.getElementById('btn-restart-level').addEventListener('click', startDayShift);
+      document.getElementById('btn-restart-level').addEventListener('click', () => {
+        if (state.shiftSnapshot) {
+          saveData.coins = state.shiftSnapshot.coins;
+          saveData.stock = { ...state.shiftSnapshot.stock };
+          saveData.monthWasteCount = state.shiftSnapshot.monthWasteCount;
+          persistSave(saveData);
+        }
+        startDayShift(true);
+      });
       document.getElementById('btn-back-home').addEventListener('click', openHomeScreen);
 
       // 日结弹窗
@@ -8073,7 +8116,8 @@
           syncBgmForState();
         }
         showToast(cfg.toast);
-        if (state.gadgetAfterAction === 'evening_choice') openEveningChoiceScreen(false, 'home');
+        if (state.gadgetAfterAction === 'end_bridge') openEndCollapseScreen();
+        else if (state.gadgetAfterAction === 'evening_choice') openEveningChoiceScreen(false, 'home');
         else if (state.gadgetAfterAction === 'rent') openRentSettlement();
         else openHomeScreen();
       });
@@ -8307,7 +8351,6 @@
         ASSETS.settleWarmth,
         ASSETS.endCollapse,
         ASSETS.endNeighborsDoor,
-        ASSETS.neighborsStrip,
         ...ASSETS.neighbors,
         ASSETS.endingWard,
         ASSETS.companionHair,
@@ -8348,8 +8391,7 @@
         ASSETS.ingredients.ham.buttonIcon,
         ASSETS.ingredients.lettuce.buttonIcon,
         ASSETS.ingredients.sauce.buttonIcon,
-        ASSETS.menu.shouzhuabing,
-        ASSETS.menu.takoyaki
+        ASSETS.menu.shouzhuabing
       ].filter(Boolean);
 
       let loaded = 0;
