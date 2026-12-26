@@ -11866,7 +11866,7 @@
 
         document.getElementById('v2-clock-note').textContent = v2.phase === 'cbd'
           ? `🚇 写字楼通勤 +120m`
-          : `${sCfg.name} · 07:00 起步`;
+          : (v2.startupChoice ? `${sCfg.name} · 07:00 起步` : '老街清晨 · 07:00 起步');
 
         // 实时熬夜风险灯
         const riskEl = document.getElementById('v2-hub-risk-pill');
