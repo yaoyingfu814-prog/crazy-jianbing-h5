@@ -3507,6 +3507,260 @@
       margin-top: 8px;
     }
     /* ===== SECRET_WARP_END ===== */
+
+    /* ===== V2_PHASE1_CSS_START（第二版阶段一：13关状态机 & 白模中枢页） ===== */
+    .v2-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+      background: linear-gradient(180deg, #1b120e 0%, #261811 52%, #18100c 100%);
+      color: #fff6e6;
+      padding: calc(var(--safe-top) + 10px) 12px calc(var(--safe-bottom) + 12px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .v2-screen.active { display: flex; }
+    .v2-card {
+      background: rgba(42, 27, 19, 0.92);
+      border: 1.5px solid rgba(255, 206, 134, 0.28);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .v2-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .v2-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 196, 86, 0.16);
+      border: 1px solid rgba(255, 196, 86, 0.4);
+      color: #ffd782;
+    }
+    .v2-badge.phase-old_street_main { background: rgba(76, 195, 128, 0.18); border-color: rgba(76, 195, 128, 0.5); color: #9cf2bf; }
+    .v2-badge.phase-old_street_dark { background: rgba(235, 168, 72, 0.18); border-color: rgba(235, 168, 72, 0.52); color: #ffd48e; }
+    .v2-badge.phase-cbd { background: rgba(232, 84, 72, 0.22); border-color: rgba(255, 114, 102, 0.6); color: #ffb2aa; }
+    .v2-clock-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      background: rgba(18, 11, 8, 0.65);
+      border: 1px solid rgba(255, 210, 145, 0.24);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+    }
+    .v2-clock-time {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffe394;
+      font-variant-numeric: tabular-nums;
+    }
+    .v2-clock-time.late { color: #ff8073; }
+    .v2-clock-note {
+      font-size: 11px;
+      color: #d9be9d;
+      text-align: right;
+    }
+    .v2-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .v2-stat-cell {
+      background: rgba(255, 245, 230, 0.06);
+      border: 1px solid rgba(255, 218, 168, 0.16);
+      border-radius: 10px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .v2-stat-k { font-size: 10px; color: #ccb294; }
+    .v2-stat-v { font-size: 14px; font-weight: 900; color: #fff3dc; margin-top: 2px; }
+    .v2-stat-v.pos { color: #7ee8a8; }
+    .v2-stat-v.neg { color: #ff8d80; }
+    .v2-meta-strip {
+      font-size: 11px;
+      color: #d8c0a2;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .v2-actions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+    .v2-action-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 216, 158, 0.3);
+      background: rgba(66, 42, 28, 0.88);
+      color: #fff6e6;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .v2-action-btn:active { transform: scale(0.98); }
+    .v2-action-btn b { font-size: 13.5px; display: block; }
+    .v2-action-btn small { font-size: 10.5px; color: #d8bfa0; display: block; margin-top: 2px; }
+    .v2-action-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(255, 206, 120, 0.16);
+      color: #ffd98a;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+    .v2-action-btn.btn-home-end {
+      background: linear-gradient(135deg, #c95d22 0%, #8e3412 100%);
+      border-color: #ffcf7d;
+      margin-top: 4px;
+    }
+    .v2-action-btn.btn-early-finish {
+      background: linear-gradient(135deg, #2b8a57 0%, #1c613c 100%);
+      border-color: #9ff0bf;
+    }
+    .v2-startup-card {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 212, 148, 0.35);
+      background: rgba(54, 34, 24, 0.9);
+      color: #fff6e6;
+      text-align: left;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .v2-startup-card:active { transform: scale(0.98); border-color: #ffd778; }
+    .v2-startup-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .v2-startup-money { color: #ffd978; font-size: 16px; }
+    .v2-startup-desc { font-size: 11.5px; color: #dfc7a8; line-height: 1.45; }
+    .v2-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(10, 6, 4, 0.78);
+    }
+    .v2-modal-backdrop.open { display: flex; }
+    .v2-modal-box {
+      width: 100%;
+      max-height: 86%;
+      overflow-y: auto;
+      background: #281912;
+      border: 1.5px solid rgba(255, 208, 138, 0.45);
+      border-radius: 16px;
+      padding: 12px;
+      color: #fff5e3;
+    }
+    .v2-upg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      margin-bottom: 7px;
+    }
+    .v2-upg-row b { font-size: 12.5px; display: block; }
+    .v2-upg-row small { font-size: 10.5px; color: #d3b899; display: block; }
+    .v2-mini-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 212, 145, 0.45);
+      background: rgba(255, 198, 92, 0.18);
+      color: #ffe2a4;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v2-mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .v2-punch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 8px 0 10px;
+    }
+    .v2-punch-row {
+      display: grid;
+      grid-template-columns: 54px 72px 1fr auto;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 224, 180, 0.14);
+      font-size: 11.5px;
+    }
+    .v2-punch-row.is-late {
+      background: rgba(168, 34, 28, 0.28);
+      border-color: rgba(255, 110, 96, 0.55);
+      color: #ffd5d0;
+    }
+    .v2-punch-row.is-early {
+      background: linear-gradient(135deg, rgba(46, 152, 92, 0.34), rgba(242, 186, 62, 0.28));
+      border-color: #9ff0bf;
+      color: #effff4;
+    }
+    .v2-early-banner {
+      grid-column: 1 / -1;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #ffe88a;
+      margin-top: 2px;
+    }
+    .v2-return-hub-btn {
+      position: absolute;
+      left: 10px;
+      bottom: calc(var(--safe-bottom) + 10px);
+      z-index: 68;
+      display: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #ffd57a;
+      background: rgba(34, 19, 12, 0.9);
+      color: #ffe5a6;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .v2-return-hub-btn.show { display: inline-flex; align-items: center; gap: 4px; }
+    /* ===== V2_PHASE1_CSS_END ===== */
   </style>
 </head>
 <body>
@@ -4036,6 +4290,171 @@
           </div>
         </div>
       </div>
+
+      <!-- ===== V2_PHASE1_HTML_START（第二版阶段一：开局选资金 / 13关白模中枢 / 改车弹窗 / 终局打卡单） ===== -->
+      <button class="v2-return-hub-btn" id="v2-btn-return-hub" type="button">⬅ 返回 V2 中枢</button>
+
+      <section class="v2-screen" id="v2-screen-startup" aria-label="开局启动资金选择">
+        <div class="v2-header-row">
+          <span class="v2-badge">第二版 · 阶段一（13关架构白模）</span>
+          <span style="font-size:11px;color:#cbb092;">Day 1 ~ Day 13</span>
+        </div>
+        <h2 style="font-size:20px;font-weight:900;color:#ffe196;margin:4px 0 4px;">🥞 选择你的开局启动资金</h2>
+        <p style="font-size:11.5px;color:#d6bea1;margin-bottom:12px;line-height:1.5;">
+          前 7 关扎根老街（Day 1~4 明线 / Day 5~7 暗线），第 8~13 关闯入 CBD 高压挑战。每天自由安排行动，直到你亲手点击【回家】。
+        </p>
+
+        <button class="v2-startup-card" data-v2-startup="steady" type="button">
+          <div class="v2-startup-top">
+            <span>🛡️ 稳健档 · 私房钱</span>
+            <span class="v2-startup-money">¥800</span>
+          </div>
+          <div class="v2-startup-desc">零负债、每日无固定还贷压力，容错率最高，适合稳扎稳打。</div>
+        </button>
+
+        <button class="v2-startup-card" data-v2-startup="social" type="button">
+          <div class="v2-startup-top">
+            <span>🤝 人情档 · 熟客凑钱</span>
+            <span class="v2-startup-money">¥1,500</span>
+          </div>
+          <div class="v2-startup-desc">自带熟客好感/耐心加成（+15%），每日结算固定扣减人情小成本 ¥50。</div>
+        </button>
+
+        <button class="v2-startup-card" data-v2-startup="risk" type="button">
+          <div class="v2-startup-top">
+            <span>🔥 搏命档 · 刷卡硬上</span>
+            <span class="v2-startup-money">¥3,000</span>
+          </div>
+          <div class="v2-startup-desc">开局资金充裕可速升装备，但每日固定扣除还款/利息压力 ¥180。</div>
+        </button>
+      </section>
+
+      <section class="v2-screen" id="v2-screen-hub" aria-label="第二版每日自由行动中枢">
+        <div class="v2-header-row">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="v2-badge" id="v2-hub-day">Day 1 / 13</span>
+            <span class="v2-badge" id="v2-hub-phase">老街 · 明线期</span>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button class="v2-mini-btn" id="v2-btn-view-logs" type="button">📒 打卡记录</button>
+            <button class="v2-mini-btn" id="v2-btn-reset-top" type="button">↺ 重开</button>
+          </div>
+        </div>
+
+        <div class="v2-clock-box">
+          <div>
+            <div style="font-size:10px;color:#cbb194;">当前真实时刻（支持跨夜累加）</div>
+            <div class="v2-clock-time" id="v2-clock-val">07:00</div>
+          </div>
+          <div class="v2-clock-note" id="v2-clock-note">老街起步 07:00<br/>系统绝不自动跳天</div>
+        </div>
+
+        <div class="v2-stats-grid">
+          <div class="v2-stat-cell">
+            <div class="v2-stat-k">当前现金</div>
+            <div class="v2-stat-v" id="v2-stat-coins">¥800</div>
+          </div>
+          <div class="v2-stat-cell">
+            <div class="v2-stat-k">今日流水 / 兼职</div>
+            <div class="v2-stat-v pos" id="v2-stat-income">+¥0 · 0次</div>
+          </div>
+          <div class="v2-stat-cell">
+            <div class="v2-stat-k">老周好感</div>
+            <div class="v2-stat-v" id="v2-stat-favor">0</div>
+          </div>
+        </div>
+
+        <div class="v2-meta-strip" id="v2-hub-meta"></div>
+
+        <div class="v2-actions-list">
+          <button class="v2-action-btn" id="v2-act-market" type="button">
+            <div>
+              <b>🧺 去批发市场备货</b>
+              <small>占位备料 -¥60 · 老周好感 +1（可多次补货）</small>
+            </div>
+            <span class="v2-action-tag">+45 分钟</span>
+          </button>
+
+          <button class="v2-action-btn" id="v2-act-stall" type="button">
+            <div>
+              <b>🥞 出摊营业（快速结算）</b>
+              <small id="v2-act-stall-sub">按当前摊位配置与阶段产生流水</small>
+            </div>
+            <span class="v2-action-tag">+180 分钟</span>
+          </button>
+
+          <button class="v2-action-btn" id="v2-act-sidejob" type="button">
+            <div>
+              <b>🛵 接兼职补血</b>
+              <small>固定赚 +¥150 · 可多次点击累计兼职与跨夜时刻</small>
+            </div>
+            <span class="v2-action-tag">+90 分钟</span>
+          </button>
+
+          <button class="v2-action-btn" id="v2-act-upgrade" type="button">
+            <div>
+              <b>🛠️ 改车 / 升级摊位</b>
+              <small id="v2-act-upgrade-sub">1 锅 · 4 槽 · 基础面糊</small>
+            </div>
+            <span class="v2-action-tag">打开弹窗</span>
+          </button>
+
+          <button class="v2-action-btn btn-early-finish" id="v2-act-early-day13" type="button" style="display:none;">
+            <div>
+              <b>💛 Day 13 提前下班 · 去见她</b>
+              <small>达成提前下班条件（标记 isEarlyFinish: true，打卡 18:30）</small>
+            </div>
+            <span class="v2-action-tag">18:30 回家</span>
+          </button>
+
+          <button class="v2-action-btn btn-home-end" id="v2-act-home" type="button">
+            <div>
+              <b id="v2-act-home-title">🏠 回家（唯一结束当天按键）</b>
+              <small id="v2-act-home-sub">记录当前真实下班时刻并进入明天</small>
+            </div>
+            <span class="v2-action-tag" id="v2-act-home-tag">打卡下班</span>
+          </button>
+
+          <div style="display:flex;justify-content:flex-end;margin-top:2px;">
+            <button class="v2-mini-btn" id="v2-act-try-griddle" type="button">🍳 校验现有铁板/叠层资产</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="v2-modal-backdrop" id="v2-modal-upgrade" aria-hidden="true">
+        <div class="v2-modal-box">
+          <div class="v2-header-row">
+            <b style="font-size:15px;color:#ffe29c;">🛠️ 改车 / 升级摊位（阶段二状态占位）</b>
+            <button class="v2-mini-btn" id="v2-upg-close" type="button">✕ 关闭</button>
+          </div>
+          <div style="font-size:11.5px;color:#d6bea0;margin-bottom:8px;">当前现金：<b id="v2-upg-coins" style="color:#ffd878;">¥0</b></div>
+          <div id="v2-upg-list"></div>
+        </div>
+      </div>
+
+      <div class="v2-modal-backdrop" id="v2-modal-logs" aria-hidden="true">
+        <div class="v2-modal-box">
+          <div class="v2-header-row">
+            <b style="font-size:15px;color:#ffe29c;">📒 已记录下班打卡（dayLogs）</b>
+            <button class="v2-mini-btn" id="v2-logs-close" type="button">✕ 关闭</button>
+          </div>
+          <div id="v2-logs-preview" class="v2-punch-list"></div>
+        </div>
+      </div>
+
+      <section class="v2-screen" id="v2-screen-ending" aria-label="13天真实回家时间打卡单">
+        <div class="v2-header-row">
+          <span class="v2-badge">🏁 Day 13 终局结算（白模）</span>
+          <span class="v2-badge" id="v2-end-startup-tag">稳健档</span>
+        </div>
+        <h2 style="font-size:19px;font-weight:900;color:#ffe398;margin:2px 0 4px;">🕒 13 天真实回家时间打卡单</h2>
+        <div class="v2-meta-strip" id="v2-end-summary"></div>
+        <div class="v2-punch-list" id="v2-end-punch-list"></div>
+        <button class="v2-action-btn btn-home-end" id="v2-btn-restart-all" type="button" style="justify-content:center;">
+          <b>🔄 再开一局（清空存档重测）</b>
+        </button>
+      </section>
+      <!-- ===== V2_PHASE1_HTML_END ===== -->
 
       <!-- ===== SECRET_WARP_START（临时关卡快捷通道） ===== -->
       <div class="secret-warp-modal" id="secret-warp-modal" aria-hidden="true">
@@ -8552,7 +8971,9 @@
       renderCustomers();
 
       runStartupPreload(() => {
-        if (!saveData.seenOpening) {
+        if (window.V2_CORE && typeof window.V2_CORE.boot === 'function') {
+          window.V2_CORE.boot();
+        } else if (!saveData.seenOpening) {
           openOpeningStory();
         } else {
           openHomeScreen();
@@ -8560,6 +8981,506 @@
       });
       requestAnimationFrame(gameLoop);
     }
+
+    /* ===== V2_PHASE1_JS_START（第二版阶段一：13关状态机、时钟、升级占位与终局打卡单） ===== */
+    const V2_CORE = (() => {
+      const V2_STORAGE_KEY = 'crazy_jianbing_v2_phase1_save';
+      const TOTAL_DAYS = 13;
+      const BASE_START_MIN = 420; // 07:00
+      const CBD_COMMUTE_MIN = 120; // CBD 单程通勤耗时 +120 分钟（09:00 起算）
+
+      const STARTUP_OPTIONS = {
+        steady: { key: 'steady', name: '稳健档 · 私房钱', initCoins: 800, dailyCost: 0, patienceBonus: 0, desc: '零负债，容错高' },
+        social: { key: 'social', name: '人情档 · 熟客凑钱', initCoins: 1500, dailyCost: 50, patienceBonus: 0.15, desc: '熟客耐心+15%，每日人情成本 ¥50' },
+        risk:   { key: 'risk',   name: '搏命档 · 刷卡硬上', initCoins: 3000, dailyCost: 180, patienceBonus: 0, desc: '每日固定还款/利息 ¥180' }
+      };
+
+      const PHASE_META = {
+        old_street_main: { label: '老街 · 明线期', short: '老街明线', baseIncome: 220 },
+        old_street_dark: { label: '老街 · 暗线期', short: '老街暗线', baseIncome: 260 },
+        cbd:             { label: 'CBD · 高压挑战', short: 'CBD高压',  baseIncome: 460 }
+      };
+
+      const UPGRADE_DEFS = [
+        {
+          id: 'stoveCount',
+          title: '双锅铁板（stoveCount: 1 → 2）',
+          desc: '同时摊两张饼，单次出摊流水 +¥90',
+          cost: 300,
+          isOwned: u => u.stoveCount >= 2,
+          apply: u => { u.stoveCount = 2; }
+        },
+        {
+          id: 'slotCount',
+          title: '8 格配料槽（slotCount: 4 → 8）',
+          desc: '解锁完整 8 槽配料扩展位，单次出摊流水 +¥80',
+          cost: 350,
+          isOwned: u => u.slotCount >= 8,
+          apply: u => { u.slotCount = 8; }
+        },
+        {
+          id: 'hasRainCover',
+          title: '摊车防雨棚（hasRainCover）',
+          desc: '风雨无阻稳客流，单次出摊流水 +¥45',
+          cost: 200,
+          isOwned: u => Boolean(u.hasRainCover),
+          apply: u => { u.hasRainCover = true; }
+        },
+        {
+          id: 'hasWarmer',
+          title: '恒温保温箱（hasWarmer）',
+          desc: '减少损耗保口感，单次出摊流水 +¥50',
+          cost: 220,
+          isOwned: u => Boolean(u.hasWarmer),
+          apply: u => { u.hasWarmer = true; }
+        },
+        {
+          id: 'batterTier',
+          title: '黄金面糊配方（batterTier: basic → golden）',
+          desc: '升级黄金杂粮面糊，单次出摊流水 +¥110',
+          cost: 400,
+          isOwned: u => u.batterTier === 'golden',
+          apply: u => { u.batterTier = 'golden'; }
+        }
+      ];
+
+      function getPhaseForDay(day) {
+        if (day <= 4) return 'old_street_main';
+        if (day <= 7) return 'old_street_dark';
+        return 'cbd';
+      }
+
+      function getDayStartClock(phase) {
+        return phase === 'cbd' ? (BASE_START_MIN + CBD_COMMUTE_MIN) : BASE_START_MIN;
+      }
+
+      function formatClock(totalMins) {
+        const m = Math.max(0, Math.floor(Number(totalMins) || 0));
+        const isOvernight = m >= 1440;
+        const mod = m % 1440;
+        const hh = String(Math.floor(mod / 60)).padStart(2, '0');
+        const mm = String(mod % 60).padStart(2, '0');
+        return isOvernight ? `次日 ${hh}:${mm}` : `${hh}:${mm}`;
+      }
+
+      function createDefaultV2Save() {
+        return {
+          version: 2,
+          startupChoice: null, // 'steady' | 'social' | 'risk'
+          coins: 0,
+          day: 1,
+          phase: 'old_street_main',
+          dayClock: BASE_START_MIN,
+          dayLogs: [],
+          stallUpgrades: {
+            stoveCount: 1,
+            slotCount: 4,
+            hasRainCover: false,
+            hasWarmer: false,
+            batterTier: 'basic'
+          },
+          npcZhouFavor: 0,
+          today: {
+            income: 0,
+            cost: 0,
+            sideJobCount: 0,
+            stockVisits: 0,
+            stallRuns: 0,
+            commuteMinutes: 0
+          },
+          completed: false
+        };
+      }
+
+      function loadV2Save() {
+        try {
+          const raw = localStorage.getItem(V2_STORAGE_KEY);
+          if (!raw) return createDefaultV2Save();
+          const p = JSON.parse(raw);
+          const def = createDefaultV2Save();
+          const day = Math.min(TOTAL_DAYS, Math.max(1, Number(p.day) || 1));
+          const phase = getPhaseForDay(day);
+          return {
+            version: 2,
+            startupChoice: STARTUP_OPTIONS[p.startupChoice] ? p.startupChoice : null,
+            coins: Number.isFinite(Number(p.coins)) ? Number(p.coins) : 0,
+            day,
+            phase,
+            dayClock: Number.isFinite(Number(p.dayClock)) ? Number(p.dayClock) : getDayStartClock(phase),
+            dayLogs: Array.isArray(p.dayLogs) ? p.dayLogs : [],
+            stallUpgrades: {
+              stoveCount: Number(p.stallUpgrades?.stoveCount) >= 2 ? 2 : 1,
+              slotCount: Number(p.stallUpgrades?.slotCount) >= 8 ? 8 : 4,
+              hasRainCover: Boolean(p.stallUpgrades?.hasRainCover),
+              hasWarmer: Boolean(p.stallUpgrades?.hasWarmer),
+              batterTier: p.stallUpgrades?.batterTier === 'golden' ? 'golden' : 'basic'
+            },
+            npcZhouFavor: Math.max(0, Number(p.npcZhouFavor) || 0),
+            today: {
+              income: Math.max(0, Number(p.today?.income) || 0),
+              cost: Math.max(0, Number(p.today?.cost) || 0),
+              sideJobCount: Math.max(0, Number(p.today?.sideJobCount) || 0),
+              stockVisits: Math.max(0, Number(p.today?.stockVisits) || 0),
+              stallRuns: Math.max(0, Number(p.today?.stallRuns) || 0),
+              commuteMinutes: phase === 'cbd' ? CBD_COMMUTE_MIN : 0
+            },
+            completed: Boolean(p.completed)
+          };
+        } catch (e) {
+          return createDefaultV2Save();
+        }
+      }
+
+      let v2 = loadV2Save();
+
+      function persistV2() {
+        try { localStorage.setItem(V2_STORAGE_KEY, JSON.stringify(v2)); } catch (e) {}
+      }
+
+      function showV2Screen(id) {
+        ['v2-screen-startup', 'v2-screen-hub', 'v2-screen-ending'].forEach(sid => {
+          const el = document.getElementById(sid);
+          if (el) el.classList.toggle('active', sid === id);
+        });
+        const retBtn = document.getElementById('v2-btn-return-hub');
+        if (retBtn) retBtn.classList.toggle('show', id === null);
+      }
+
+      function selectStartup(choiceKey) {
+        const cfg = STARTUP_OPTIONS[choiceKey];
+        if (!cfg) return;
+        v2 = createDefaultV2Save();
+        v2.startupChoice = cfg.key;
+        v2.coins = cfg.initCoins;
+        v2.day = 1;
+        v2.phase = getPhaseForDay(1);
+        v2.dayClock = getDayStartClock(v2.phase);
+        persistV2();
+        SoundFX.upgrade();
+        showToast(`✅ 已选择「${cfg.name}」，启动资金 ¥${cfg.initCoins}`);
+        renderHub();
+        showV2Screen('v2-screen-hub');
+      }
+
+      function calcStallIncome() {
+        const u = v2.stallUpgrades;
+        const base = PHASE_META[v2.phase]?.baseIncome || 220;
+        let bonus = 0;
+        if (u.stoveCount >= 2) bonus += 90;
+        if (u.slotCount >= 8) bonus += 80;
+        if (u.hasRainCover) bonus += 45;
+        if (u.hasWarmer) bonus += 50;
+        if (u.batterTier === 'golden') bonus += 110;
+        if (v2.today.stockVisits > 0) bonus += 40;
+        if (v2.startupChoice === 'social') bonus += 35;
+        return base + bonus;
+      }
+
+      function renderHub() {
+        const pMeta = PHASE_META[v2.phase];
+        const sCfg = STARTUP_OPTIONS[v2.startupChoice] || STARTUP_OPTIONS.steady;
+        const u = v2.stallUpgrades;
+
+        document.getElementById('v2-hub-day').textContent = `Day ${v2.day} / ${TOTAL_DAYS}`;
+        const phaseEl = document.getElementById('v2-hub-phase');
+        phaseEl.textContent = pMeta.label;
+        phaseEl.className = `v2-badge phase-${v2.phase}`;
+
+        const clockEl = document.getElementById('v2-clock-val');
+        clockEl.textContent = formatClock(v2.dayClock);
+        clockEl.classList.toggle('late', v2.dayClock >= 1320);
+
+        document.getElementById('v2-clock-note').innerHTML = v2.phase === 'cbd'
+          ? `🚇 CBD 通勤已扣 +120 分钟<br/>09:00 起步 · 仅【回家】结束当天`
+          : `老街 07:00 起步<br/>系统绝不自动跳天`;
+
+        document.getElementById('v2-stat-coins').textContent = `¥${v2.coins}`;
+        document.getElementById('v2-stat-income').textContent = `+¥${v2.today.income} · ${v2.today.sideJobCount}次`;
+        document.getElementById('v2-stat-favor').textContent = String(v2.npcZhouFavor);
+
+        const dailyCostNote = sCfg.dailyCost > 0 ? ` · 每日固定扣款 ¥${sCfg.dailyCost}` : ' · 零每日固定负债';
+        document.getElementById('v2-hub-meta').innerHTML =
+          `档位：<b>${sCfg.name}</b>${dailyCostNote}<br/>` +
+          `摊位：<b>${u.stoveCount}锅 / ${u.slotCount}槽</b> · 面糊：<b>${u.batterTier === 'golden' ? '黄金' : '基础'}</b>` +
+          `${u.hasRainCover ? ' · 防雨棚' : ''}${u.hasWarmer ? ' · 保温箱' : ''}`;
+
+        const estIncome = calcStallIncome();
+        document.getElementById('v2-act-stall-sub').textContent =
+          `当前配置预计流水 +¥${estIncome}（今日已出摊 ${v2.today.stallRuns} 次）`;
+        document.getElementById('v2-act-upgrade-sub').textContent =
+          `${u.stoveCount}锅 · ${u.slotCount}槽 · ${u.batterTier === 'golden' ? '黄金面糊' : '基础面糊'}`;
+
+        // Day 13 专属提前下班测试/达成按钮
+        const earlyBtn = document.getElementById('v2-act-early-day13');
+        if (earlyBtn) earlyBtn.style.display = v2.day === TOTAL_DAYS ? 'flex' : 'none';
+
+        const homeTitle = document.getElementById('v2-act-home-title');
+        const homeSub = document.getElementById('v2-act-home-sub');
+        const homeTag = document.getElementById('v2-act-home-tag');
+        if (v2.day === TOTAL_DAYS) {
+          homeTitle.textContent = '🏠 回家（结算 13 天终局打卡单）';
+          homeSub.textContent = v2.dayClock <= 1140
+            ? `当前 ${formatClock(v2.dayClock)}（≤19:00），点击将达成「提前下班 · 去见她」`
+            : `按当前时刻 ${formatClock(v2.dayClock)} 如实记录并进入终局打卡单`;
+          homeTag.textContent = '终局打卡';
+        } else {
+          homeTitle.textContent = '🏠 回家（唯一结束当天按键）';
+          homeSub.textContent = `按 ${formatClock(v2.dayClock)} 写入 dayLogs${sCfg.dailyCost > 0 ? `，扣固定支出 ¥${sCfg.dailyCost}` : ''}，进入 Day ${v2.day + 1}`;
+          homeTag.textContent = `→ Day ${v2.day + 1}`;
+        }
+      }
+
+      function renderUpgradeModal() {
+        document.getElementById('v2-upg-coins').textContent = `¥${v2.coins}`;
+        const list = document.getElementById('v2-upg-list');
+        list.innerHTML = UPGRADE_DEFS.map(def => {
+          const owned = def.isOwned(v2.stallUpgrades);
+          const canBuy = !owned && v2.coins >= def.cost;
+          return `
+            <div class="v2-upg-row">
+              <div>
+                <b>${def.title}</b>
+                <small>${def.desc}</small>
+              </div>
+              <button class="v2-mini-btn" data-v2-upg="${def.id}" ${canBuy ? '' : 'disabled'}>
+                ${owned ? '已拥有' : `¥${def.cost}`}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderPunchRows(containerEl, logs) {
+        if (!logs || logs.length === 0) {
+          containerEl.innerHTML = '<div style="text-align:center;color:#bfa68a;font-size:12px;padding:12px;">尚未有回家打卡记录</div>';
+          return;
+        }
+        containerEl.innerHTML = logs.map(log => {
+          const isLate = Boolean(log.isOvernight || log.offDutyMinutes >= 1320);
+          const cls = log.isEarlyFinish ? 'is-early' : (isLate ? 'is-late' : '');
+          const pShort = PHASE_META[log.phase]?.short || log.phase;
+          const badge = log.isEarlyFinish
+            ? '💛 提前'
+            : log.isOvernight
+              ? '🔴 跨夜'
+              : log.offDutyMinutes >= 1320
+                ? '⚠️ 深夜'
+                : '常规';
+          return `
+            <div class="v2-punch-row ${cls}">
+              <b>Day ${log.day}</b>
+              <span style="font-size:10px;opacity:0.9;">${pShort}</span>
+              <div>
+                <b>${log.offDutyLabel}</b>
+                <span style="font-size:10px;opacity:0.85;margin-left:4px;">${badge}</span>
+              </div>
+              <div style="text-align:right;font-size:10.5px;">
+                <div>+¥${log.income}</div>
+                <div style="opacity:0.8;">兼职${log.sideJobCount}次</div>
+              </div>
+              ${log.isEarlyFinish ? '<div class="v2-early-banner">✨ 终于提前下班，去见她了</div>' : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderEndingScreen() {
+        const sCfg = STARTUP_OPTIONS[v2.startupChoice] || STARTUP_OPTIONS.steady;
+        document.getElementById('v2-end-startup-tag').textContent = sCfg.name;
+        const lateDays = v2.dayLogs.filter(l => l.isOvernight || l.offDutyMinutes >= 1320).length;
+        const overnightDays = v2.dayLogs.filter(l => l.isOvernight).length;
+        const totalInc = v2.dayLogs.reduce((s, l) => s + (l.income || 0), 0);
+        const totalSide = v2.dayLogs.reduce((s, l) => s + (l.sideJobCount || 0), 0);
+        const earlyHit = v2.dayLogs.some(l => l.isEarlyFinish);
+
+        document.getElementById('v2-end-summary').innerHTML =
+          `累计流水 <b>¥${totalInc}</b> · 结余现金 <b>¥${v2.coins}</b> · 兼职 <b>${totalSide} 次</b><br/>` +
+          `晚于 22:00 <b>${lateDays} 天</b>（其中跨夜 <b>${overnightDays} 天</b>）` +
+          `${earlyHit ? ' · <b style="color:#9ff0bf;">Day 13 提前下班达成！</b>' : ''}`;
+
+        renderPunchRows(document.getElementById('v2-end-punch-list'), v2.dayLogs);
+      }
+
+      function handleGoHome(forceEarlyDay13 = false) {
+        const sCfg = STARTUP_OPTIONS[v2.startupChoice] || STARTUP_OPTIONS.steady;
+        if (forceEarlyDay13 && v2.day === TOTAL_DAYS) {
+          v2.dayClock = 1110; // 18:30
+        }
+        const fixedCost = sCfg.dailyCost || 0;
+        if (fixedCost > 0) {
+          v2.coins -= fixedCost;
+          v2.today.cost += fixedCost;
+        }
+        const offDutyMinutes = v2.dayClock;
+        const isOvernight = offDutyMinutes >= 1440;
+        const isEarlyFinish = Boolean(v2.day === TOTAL_DAYS && (forceEarlyDay13 || offDutyMinutes <= 1140));
+        const entry = {
+          day: v2.day,
+          phase: v2.phase,
+          offDutyMinutes,
+          offDutyLabel: formatClock(offDutyMinutes),
+          isOvernight,
+          isEarlyFinish,
+          income: v2.today.income,
+          cost: v2.today.cost,
+          sideJobCount: v2.today.sideJobCount
+        };
+        v2.dayLogs.push(entry);
+
+        if (v2.day >= TOTAL_DAYS) {
+          v2.completed = true;
+          persistV2();
+          SoundFX.upgrade();
+          renderEndingScreen();
+          showV2Screen('v2-screen-ending');
+          return;
+        }
+
+        v2.day += 1;
+        v2.phase = getPhaseForDay(v2.day);
+        v2.dayClock = getDayStartClock(v2.phase);
+        v2.today = {
+          income: 0,
+          cost: 0,
+          sideJobCount: 0,
+          stockVisits: 0,
+          stallRuns: 0,
+          commuteMinutes: v2.phase === 'cbd' ? CBD_COMMUTE_MIN : 0
+        };
+        persistV2();
+        SoundFX.levelClear();
+        const cbdTip = v2.day === 8 ? ' 🚇 进入 CBD 高压期（通勤 +120m，09:00 起步）' : '';
+        showToast(`🏠 Day ${entry.day} 下班打卡 ${entry.offDutyLabel}！${cbdTip}`);
+        renderHub();
+      }
+
+      function resetV2Game() {
+        try { localStorage.removeItem(V2_STORAGE_KEY); } catch (e) {}
+        v2 = createDefaultV2Save();
+        SoundFX.click();
+        showToast('↺ 已清空第二版存档，重新选择开局资金');
+        showV2Screen('v2-screen-startup');
+      }
+
+      function bindV2Events() {
+        document.querySelectorAll('[data-v2-startup]').forEach(btn => {
+          btn.addEventListener('click', () => selectStartup(btn.dataset.v2Startup));
+        });
+
+        document.getElementById('v2-act-market').addEventListener('click', () => {
+          const cost = 60;
+          v2.dayClock += 45;
+          v2.coins -= cost;
+          v2.today.cost += cost;
+          v2.today.stockVisits += 1;
+          v2.npcZhouFavor += 1;
+          persistV2();
+          SoundFX.click();
+          showToast(`🧺 批发市场备货完成 +45分钟（-¥${cost}，老周好感 +1）`);
+          renderHub();
+        });
+
+        document.getElementById('v2-act-stall').addEventListener('click', () => {
+          const rev = calcStallIncome();
+          v2.dayClock += 180;
+          v2.coins += rev;
+          v2.today.income += rev;
+          v2.today.stallRuns += 1;
+          persistV2();
+          SoundFX.serveSuccess(2);
+          showToast(`🥞 出摊营业结算 +180分钟，入账 +¥${rev}`);
+          renderHub();
+        });
+
+        document.getElementById('v2-act-sidejob').addEventListener('click', () => {
+          v2.dayClock += 90;
+          v2.coins += 150;
+          v2.today.income += 150;
+          v2.today.sideJobCount += 1;
+          persistV2();
+          SoundFX.serveSuccess(1);
+          showToast(`🛵 接兼职补血 +90分钟，赚 ¥150（今日第 ${v2.today.sideJobCount} 次）`);
+          renderHub();
+        });
+
+        document.getElementById('v2-act-upgrade').addEventListener('click', () => {
+          renderUpgradeModal();
+          document.getElementById('v2-modal-upgrade').classList.add('open');
+        });
+        document.getElementById('v2-upg-close').addEventListener('click', () => {
+          document.getElementById('v2-modal-upgrade').classList.remove('open');
+        });
+        document.getElementById('v2-upg-list').addEventListener('click', e => {
+          const btn = e.target.closest('[data-v2-upg]');
+          if (!btn || btn.disabled) return;
+          const def = UPGRADE_DEFS.find(d => d.id === btn.dataset.v2Upg);
+          if (!def || def.isOwned(v2.stallUpgrades) || v2.coins < def.cost) return;
+          v2.coins -= def.cost;
+          v2.today.cost += def.cost;
+          def.apply(v2.stallUpgrades);
+          persistV2();
+          SoundFX.upgrade();
+          showToast(`🛠️ 升级成功：${def.title}`);
+          renderUpgradeModal();
+          renderHub();
+        });
+
+        document.getElementById('v2-act-home').addEventListener('click', () => handleGoHome(false));
+        document.getElementById('v2-act-early-day13').addEventListener('click', () => handleGoHome(true));
+
+        document.getElementById('v2-btn-view-logs').addEventListener('click', () => {
+          renderPunchRows(document.getElementById('v2-logs-preview'), v2.dayLogs);
+          document.getElementById('v2-modal-logs').classList.add('open');
+        });
+        document.getElementById('v2-logs-close').addEventListener('click', () => {
+          document.getElementById('v2-modal-logs').classList.remove('open');
+        });
+
+        document.getElementById('v2-btn-reset-top').addEventListener('click', resetV2Game);
+        document.getElementById('v2-btn-restart-all').addEventListener('click', resetV2Game);
+
+        // 校验现有铁板/面糊三态资产挂载（切入原版铁板操作台，左上/左下可一键返回 V2 中枢）
+        document.getElementById('v2-act-try-griddle').addEventListener('click', () => {
+          showV2Screen(null);
+          startDayShift();
+          showToast('🍳 已切入现有铁板校验面糊与配料叠层，左下角可随时返回 V2 中枢');
+        });
+        document.getElementById('v2-btn-return-hub').addEventListener('click', () => {
+          state.phase = 'home';
+          showScreen(null);
+          renderHub();
+          showV2Screen('v2-screen-hub');
+        });
+      }
+
+      let bound = false;
+      function boot() {
+        if (!bound) {
+          bindV2Events();
+          bound = true;
+        }
+        showScreen(null);
+        if (!v2.startupChoice) {
+          showV2Screen('v2-screen-startup');
+        } else if (v2.completed) {
+          renderEndingScreen();
+          showV2Screen('v2-screen-ending');
+        } else {
+          renderHub();
+          showV2Screen('v2-screen-hub');
+        }
+      }
+
+      return {
+        boot,
+        getState: () => v2,
+        formatClock,
+        getPhaseForDay,
+        reset: resetV2Game
+      };
+    })();
+    window.V2_CORE = V2_CORE;
+    /* ===== V2_PHASE1_JS_END ===== */
 
     /* ===== SECRET_WARP_START（临时关卡快捷通道逻辑，后续可整段删除） ===== */
     function initSecretWarpPortal() {
