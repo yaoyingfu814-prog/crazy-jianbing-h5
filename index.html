@@ -4419,6 +4419,108 @@
     }
     #wangcai-boost-pill.show { display: inline-flex; align-items: center; gap: 4px; }
 
+    /* ===== 全沉浸情感幕：妻子晚间回家幕 / 10种熬夜晨起幕 / 写字楼意外幕 ===== */
+    .v2-screen.v2-story-scene {
+      padding: 0;
+      justify-content: space-between;
+      background-color: #140d09;
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .v2-story-top {
+      padding: calc(var(--safe-top) + 12px) 14px 10px;
+      background: linear-gradient(180deg, rgba(14, 9, 6, 0.72) 0%, rgba(14, 9, 6, 0.2) 72%, transparent 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .v2-story-dock {
+      padding: 20px 14px calc(var(--safe-bottom) + 14px);
+      background: linear-gradient(180deg, rgba(14, 9, 6, 0) 0%, rgba(16, 10, 6, 0.84) 24%, rgba(14, 9, 6, 0.96) 100%);
+    }
+    .v2-story-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffe39b;
+      margin-bottom: 5px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+    .v2-story-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #f4e4cd;
+      margin-bottom: 10px;
+    }
+    .v2-story-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #d9be9d;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(255, 245, 228, 0.08);
+      border: 1px solid rgba(255, 214, 152, 0.2);
+      margin-bottom: 10px;
+    }
+    .v2-soup-buff-strip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(236, 158, 42, 0.22);
+      border: 1px solid rgba(255, 214, 128, 0.55);
+      color: #ffebb6;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .v2-soup-buff-strip.show { display: inline-flex; }
+    .v2-soup-buff-strip img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+    .v2-wife-hub-note {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: rgba(34, 20, 12, 0.84);
+      border: 1px solid rgba(255, 214, 148, 0.36);
+      color: #ffefd4;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .v2-wife-hub-note.show { display: flex; }
+    .v2-wife-hub-note img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #ffd884;
+      flex-shrink: 0;
+    }
+    .v2-risk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .v2-risk-pill.safe { background: rgba(76, 195, 128, 0.2); color: #9cf2bf; border: 1px solid rgba(76, 195, 128, 0.45); }
+    .v2-risk-pill.warn { background: rgba(242, 180, 56, 0.22); color: #ffe08a; border: 1px solid rgba(242, 180, 56, 0.55); }
+    .v2-risk-pill.danger { background: rgba(226, 68, 58, 0.28); color: #ffb2aa; border: 1px solid rgba(255, 110, 96, 0.65); }
+
     /* Day 13 终局落日夕阳病房重逢底图 + 底部 13 天打卡总表抽屉 */
     .v2-screen.v2-ending-reunion {
       padding: 0;
@@ -5392,61 +5494,61 @@
       <section class="v2-screen v2-title-screen" id="v2-screen-title" aria-label="疯狂煎饼摊标题页">
         <div class="v2-title-hero">
           <div class="v2-title-logo">疯狂煎饼摊</div>
-          <div class="v2-title-sub">老街七日 · CBD 六日 · 烟火人间</div>
+          <div class="v2-title-sub">一勺面糊 · 十三日烟火人间</div>
         </div>
         <div class="v2-title-bottom">
           <button class="v2-title-start-btn" id="v2-title-btn-start" type="button">🥞 开始摆摊</button>
-          <button class="v2-title-new-btn" id="v2-title-btn-new" type="button" style="display:none;">↺ 重新开档</button>
+          <button class="v2-title-new-btn" id="v2-title-btn-new" type="button" style="display:none;">↺ 重新开始</button>
         </div>
       </section>
 
-      <section class="v2-screen" id="v2-screen-startup" aria-label="开局启动资金选择">
+      <section class="v2-screen" id="v2-screen-startup" aria-label="筹措启动本钱">
         <div class="v2-header-row">
-          <span class="v2-badge">第二版 · 启动资金 3 选 1</span>
-          <span style="font-size:11px;color:#cbb092;">左右滑动或点标签切换</span>
+          <span class="v2-badge">出摊前 · 筹措本钱</span>
+          <span style="font-size:11px;color:#cbb092;">左右滑动选择</span>
         </div>
-        <h2 style="font-size:18px;font-weight:900;color:#ffe196;margin:0 0 6px;">🥞 选择你的开局启动资金</h2>
+        <h2 style="font-size:18px;font-weight:900;color:#ffe196;margin:0 0 6px;">🥞 咱们怎么凑这笔启动本钱？</h2>
 
         <div class="v2-startup-tabs" id="v2-startup-tabs">
-          <button class="v2-startup-tab active" data-v2-tab="0" type="button">🛡️ 稳健 ¥800</button>
-          <button class="v2-startup-tab" data-v2-tab="1" type="button">🤝 人情 ¥1500</button>
-          <button class="v2-startup-tab" data-v2-tab="2" type="button">🔥 搏命 ¥3000</button>
+          <button class="v2-startup-tab active" data-v2-tab="0" type="button">🛡️ 私房钱 ¥800</button>
+          <button class="v2-startup-tab" data-v2-tab="1" type="button">🤝 街坊凑 ¥1500</button>
+          <button class="v2-startup-tab" data-v2-tab="2" type="button">💳 刷卡 ¥3000</button>
         </div>
 
         <div class="v2-startup-carousel" id="v2-startup-carousel">
           <div class="v2-startup-card" data-v2-card="steady">
-            <img class="v2-startup-art" id="v2-art-steady" src="./assets/v2/startup_steady.jpg?v=v32" alt="稳健档私房钱" draggable="false" />
+            <img class="v2-startup-art" id="v2-art-steady" src="./assets/v2/startup_steady.jpg?v=v38" alt="攒下的私房钱" draggable="false" />
             <div class="v2-startup-overlay">
               <div class="v2-startup-top">
-                <span>🛡️ 稳健档 · 私房钱</span>
+                <span>🛡️ 攒下的私房钱</span>
                 <span class="v2-startup-money">¥800</span>
               </div>
-              <div class="v2-startup-desc">零负债、每日无固定扣款，容错率最高，适合稳扎稳打。</div>
-              <button class="v2-startup-choose-btn" data-v2-startup="steady" type="button">选择稳健档开摊</button>
+              <div class="v2-startup-desc">老婆笑道：“零负债最踏实，咱俩小本慢慢滚！”每日无固定还款压力。</div>
+              <button class="v2-startup-choose-btn" data-v2-startup="steady" type="button">就用这笔私房钱开摊</button>
             </div>
           </div>
 
           <div class="v2-startup-card" data-v2-card="social">
-            <img class="v2-startup-art" id="v2-art-social" src="./assets/v2/startup_social.jpg?v=v32" alt="人情档熟客凑钱" draggable="false" />
+            <img class="v2-startup-art" id="v2-art-social" src="./assets/v2/startup_social.jpg?v=v38" alt="街坊凑的周转钱" draggable="false" />
             <div class="v2-startup-overlay">
               <div class="v2-startup-top">
-                <span>🤝 人情档 · 熟客凑钱</span>
+                <span>🤝 街坊凑的周转钱</span>
                 <span class="v2-startup-money">¥1,500</span>
               </div>
-              <div class="v2-startup-desc">自带熟客好感与耐心加成 +15%，每日结算扣减人情成本 ¥50。</div>
-              <button class="v2-startup-choose-btn" data-v2-startup="social" type="button">选择人情档开摊</button>
+              <div class="v2-startup-desc">老婆轻声说：“大家的心意记在心里。”熟客耐心 +15%，每日回礼人情 ¥50。</div>
+              <button class="v2-startup-choose-btn" data-v2-startup="social" type="button">收下街坊心意开摊</button>
             </div>
           </div>
 
           <div class="v2-startup-card" data-v2-card="risk">
-            <img class="v2-startup-art" id="v2-art-risk" src="./assets/v2/startup_risk.jpg?v=v32" alt="搏命档刷卡硬上" draggable="false" />
+            <img class="v2-startup-art" id="v2-art-risk" src="./assets/v2/startup_risk.jpg?v=v38" alt="透支信用卡" draggable="false" />
             <div class="v2-startup-overlay">
               <div class="v2-startup-top">
-                <span>🔥 搏命档 · 刷卡硬上</span>
+                <span>💳 透支信用卡</span>
                 <span class="v2-startup-money">¥3,000</span>
               </div>
-              <div class="v2-startup-desc">启动资金充裕可速升双锅/8槽，每日固定还款压力 ¥180。</div>
-              <button class="v2-startup-choose-btn" data-v2-startup="risk" type="button">选择搏命档开摊</button>
+              <div class="v2-startup-desc">老婆握紧你的手：“本钱足，但每天要还 ¥180 账单，别太拼命熬夜。”</div>
+              <button class="v2-startup-choose-btn" data-v2-startup="risk" type="button">咬牙刷卡起步</button>
             </div>
           </div>
         </div>
@@ -5483,12 +5585,23 @@
               <div style="font-size:10px;color:#d6bc9d;">老周好感 <b id="v2-stat-favor">0</b></div>
             </div>
           </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:4px;">
+            <span class="v2-soup-buff-strip" id="v2-soup-buff-strip">
+              <img id="v2-soup-buff-img" src="./assets/v2/icon_wife_soup_buff.png?v=v38" alt="热汤加持" draggable="false" />
+              <span id="v2-soup-buff-text">妻子热汤加持中</span>
+            </span>
+            <span class="v2-risk-pill safe" id="v2-hub-risk-pill">🟢 作息正常</span>
+          </div>
           <div style="display:none;" id="v2-hub-meta"></div>
         </div>
 
         <div class="v2-hub-bottom-dock">
+          <div class="v2-wife-hub-note" id="v2-wife-hub-note">
+            <img id="v2-wife-hub-avatar" src="./assets/wife_avatar.webp?v=v38" alt="妻子" draggable="false" />
+            <span id="v2-wife-hub-text"></span>
+          </div>
           <button class="v2-early-strip-btn" id="v2-act-early-day13" type="button">
-            💛 Day 13 提前下班 · 18:30 去见她（标记提前收摊）
+            💛 早点收摊，去医院陪她（18:30）
           </button>
 
           <div class="v2-cards-row-top">
@@ -5677,7 +5790,49 @@
         </div>
       </div>
 
-      <section class="v2-screen v2-cbd-alone" id="v2-screen-cbd-settle" aria-label="CBD单人深夜结算">
+      <!-- ===== 妻子晚间回家幕（Day 1~7） ===== -->
+      <section class="v2-screen v2-story-scene" id="v2-screen-evening-story" aria-label="晚间回家">
+        <div class="v2-story-top">
+          <span class="v2-badge" id="v2-ev-day-badge">第 1 天 · 回家</span>
+          <span class="v2-badge" id="v2-ev-clock-badge">20:30</span>
+        </div>
+        <div class="v2-story-dock">
+          <div class="v2-story-title" id="v2-ev-title">她在家门口亮着灯</div>
+          <div class="v2-story-text" id="v2-ev-text"></div>
+          <div class="v2-story-meta" id="v2-ev-meta"></div>
+          <button class="v2-startup-choose-btn" id="v2-ev-btn-next" type="button">晚安，迎接明天</button>
+        </div>
+      </section>
+
+      <!-- ===== 10 种熬夜晨起突发情况幕（前期妻子热汤救援 vs 后期独自惊醒） ===== -->
+      <section class="v2-screen v2-story-scene" id="v2-screen-morning-event" aria-label="清晨突发情况">
+        <div class="v2-story-top">
+          <span class="v2-badge" id="v2-morn-badge">🌅 熬夜后遗症</span>
+          <span class="v2-badge" id="v2-morn-clock">08:30 醒来</span>
+        </div>
+        <div class="v2-story-dock">
+          <div class="v2-story-title" id="v2-morn-title"></div>
+          <div class="v2-story-text" id="v2-morn-text"></div>
+          <div class="v2-story-meta" id="v2-morn-effect"></div>
+          <button class="v2-startup-choose-btn" id="v2-morn-btn-ok" type="button">🥣 喝下她端来的热汤</button>
+        </div>
+      </section>
+
+      <!-- ===== Day 12 写字楼 3 大随机意外幕 → 衔接老街邻里敲门托底 ===== -->
+      <section class="v2-screen v2-story-scene" id="v2-screen-accident" aria-label="突发意外">
+        <div class="v2-story-top">
+          <span class="v2-badge phase-cbd" id="v2-acc-badge">第 12 天 · 突发变故</span>
+          <span class="v2-badge phase-cbd" id="v2-acc-loss">-¥1,500</span>
+        </div>
+        <div class="v2-story-dock">
+          <div class="v2-story-title" id="v2-acc-title"></div>
+          <div class="v2-story-text" id="v2-acc-text"></div>
+          <div class="v2-story-meta" id="v2-acc-meta"></div>
+          <button class="v2-cbd-next-btn" id="v2-acc-btn-next" type="button">🚪 推着车，回到老街门口…</button>
+        </div>
+      </section>
+
+      <section class="v2-screen v2-cbd-alone" id="v2-screen-cbd-settle" aria-label="深夜独归">
         <img class="v2-cbd-dawn-overlay" id="v2-cbd-dawn-overlay" src="./assets/v2/overlay_dawn_window.png?v=v34" alt="" draggable="false" />
         <img class="v2-cbd-noodles-prop" id="v2-cbd-noodles-prop" src="./assets/v2/prop_noodles_cup.png?v=v34" alt="空泡面桶与凉透搪瓷杯" draggable="false" />
         <div class="v2-cbd-top-bar" style="position:relative;z-index:4;">
@@ -5724,7 +5879,7 @@
             <div class="v2-punch-list" id="v2-end-punch-list" style="margin:0;"></div>
           </div>
           <button class="v2-action-btn btn-home-end" id="v2-btn-restart-all" type="button" style="justify-content:center;padding:9px 12px;margin-top:0;">
-            <b>🔄 再开一局（清空存档重测）</b>
+            <b>🔄 再开一局</b>
           </button>
         </div>
       </section>
@@ -5790,7 +5945,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v37';
+    const ASSET_VER = 'v38';
 
     /**
      * =====================================================================
@@ -5946,7 +6101,12 @@
         bubbleSauce: './assets/v2/bubble_sauce.png',
         bubbleScallion: './assets/v2/bubble_scallion.png',
         bubbleBone: './assets/v2/bubble_bone.png',
-        bubbleAngry: './assets/v2/bubble_angry.png'
+        bubbleAngry: './assets/v2/bubble_angry.png',
+        morningWifeSoup: './assets/v2/morning_wife_soup.jpg',
+        morningAloneDizzy: './assets/v2/morning_alone_dizzy.jpg',
+        iconWifeSoupBuff: './assets/v2/icon_wife_soup_buff.png',
+        cbdAccidentEvict: './assets/v2/cbd_accident_evict.jpg',
+        cbdAccidentReport: './assets/v2/cbd_accident_report.jpg'
       },
 
       // 游玩界面夜市竖屏背景图
@@ -7241,6 +7401,11 @@
       SoundFX.upgrade();
       saveData.seenOpening = true;
       persistSave(saveData);
+      if (window.V2_CORE && typeof window.V2_CORE.onOpeningDone === 'function') {
+        showScreen(null);
+        window.V2_CORE.onOpeningDone();
+        return;
+      }
       openHomeScreen();
     }
 
@@ -9229,6 +9394,9 @@
         }, 320);
       } else if (state.endBridgeStep < NEIGHBOR_CURTAIN_LINES.length - 1) {
         renderNeighborCurtainStep(state.endBridgeStep + 1);
+      } else if (state.v2AfterNeighbors && window.V2_CORE) {
+        state.v2AfterNeighbors = false;
+        window.V2_CORE.onNeighborsRescueDone();
       } else {
         // 衔接 Day 18 晚高峰出摊：备齐街坊凑来的热腾腾食材，让玩家在灯火最旺时亲手按下「关掉火，收摊回家陪她」
         saveData.totalDays = 18;
@@ -10217,6 +10385,11 @@
         ASSETS.v2.bubbleScallion,
         ASSETS.v2.bubbleBone,
         ASSETS.v2.bubbleAngry,
+        ASSETS.v2.morningWifeSoup,
+        ASSETS.v2.morningAloneDizzy,
+        ASSETS.v2.iconWifeSoupBuff,
+        ASSETS.v2.cbdAccidentEvict,
+        ASSETS.v2.cbdAccidentReport,
         ASSETS.wifeAvatar,
         ASSETS.dogAvatar
       ].filter(Boolean);
@@ -10430,16 +10603,157 @@
       const CBD_COMMUTE_MIN = 120; // CBD 单程通勤耗时 +120 分钟（09:00 起算）
 
       const STARTUP_OPTIONS = {
-        steady: { key: 'steady', name: '稳健档 · 私房钱', initCoins: 800, dailyCost: 0, patienceBonus: 0, desc: '零负债，容错高' },
-        social: { key: 'social', name: '人情档 · 熟客凑钱', initCoins: 1500, dailyCost: 50, patienceBonus: 0.15, desc: '熟客耐心+15%，每日人情成本 ¥50' },
-        risk:   { key: 'risk',   name: '搏命档 · 刷卡硬上', initCoins: 3000, dailyCost: 180, patienceBonus: 0, desc: '每日固定还款/利息 ¥180' }
+        steady: { key: 'steady', name: '攒下的私房钱', initCoins: 800, dailyCost: 0, patienceBonus: 0, desc: '零负债，踏实起步' },
+        social: { key: 'social', name: '街坊凑的周转钱', initCoins: 1500, dailyCost: 50, patienceBonus: 0.15, desc: '熟客耐心+15%，每日回礼 ¥50' },
+        risk:   { key: 'risk',   name: '透支信用卡', initCoins: 3000, dailyCost: 180, patienceBonus: 0, desc: '每日需还账单 ¥180' }
       };
 
       const PHASE_META = {
-        old_street_main: { label: '老街 · 明线期', short: '老街明线', baseIncome: 220 },
-        old_street_dark: { label: '老街 · 暗线期', short: '老街暗线', baseIncome: 260 },
-        cbd:             { label: 'CBD · 高压挑战', short: 'CBD高压',  baseIncome: 460 }
+        old_street_main: { label: '老街巷口', short: '老街巷口', baseIncome: 220 },
+        old_street_dark: { label: '老街深夜', short: '老街深夜', baseIncome: 260 },
+        cbd:             { label: '写字楼广场', short: '写字楼广场', baseIncome: 460 }
       };
+
+      // Day 1~7 每晚回家妻子绘本幕（Day 1~4 温暖相守 -> Day 5~7 疲惫伏笔与药袋，自然引出 Day 8 闯写字楼广场）
+      const EVENING_WIFE_SCENES = {
+        1: {
+          bgKey: 'settleDay1Wife',
+          title: '围裙系好啦，咱慢慢来',
+          text: '刚推开家门，暖黄的灯光就洒了一地。她接过你手里的铲子，笑着替你理好围裙带：“第一天出摊已经很厉害啦，糊了也没事，明天会更顺手的。”'
+        },
+        2: {
+          bgKey: 'settleDay1',
+          title: '灯下总有一碗热汤',
+          text: '桌上温着热气腾腾的排骨萝卜汤，旺财围着你的裤脚直转圈。她笑着问今天哪个熟客最挑剔，一天的疲惫在烟火气里散了一半。'
+        },
+        3: {
+          bgKey: 'settleDay5Wife',
+          title: '面条快坨了，先吃两口',
+          text: '你还在低头掰着指头算今天的菜钱，她把一碗冒热气的阳春面推到你手边：“别光顾着算账啦，钱是慢慢挣的，身子骨要紧。”'
+        },
+        4: {
+          bgKey: 'settleRentPaid',
+          title: '老街最踏实的一晚',
+          text: '老街巷口的生意渐渐熟络起来，她靠在你肩头数着零钱盒，眼睛亮亮的：“照这样下去，咱们很快就能把小日子过得热气腾腾了。”'
+        },
+        5: {
+          bgKey: 'settleDay6Wife',
+          title: '“我靠一会儿，有点犯困”',
+          text: '收完摊回来，她坐在凳子上轻轻按着额头，脸色比前几天淡了些：“今天挺顺利的……你先收着，我就是有点犯困，靠一会儿就好。”'
+        },
+        6: {
+          bgKey: 'settleIllnessRest',
+          title: '摊位旁不知不觉睡着了',
+          text: '回过头时，她竟然裹着外套在旁边的长椅上睡着了。核完账本，角落里不知什么时候多了一张小小的药店小票（-¥38）。',
+          extraMed: { label: '药店小票', amount: 38 }
+        },
+        7: {
+          bgKey: 'settleIllnessForeshadow',
+          title: '帆布包里的红十字检查单',
+          text: '夜深了，她睡得很沉。你替她合上帆布包时，摸到了那张折得整整齐齐的医院检查单和手术费用清单——老街一单十几块太慢了，明天起，推车去写字楼广场拼一把！',
+          extraMed: { label: '医院复查与检查单', amount: 120 },
+          btnText: '咬紧牙关，明天去写字楼广场'
+        }
+      };
+
+      const WIFE_HUB_QUOTES = {
+        1: '老婆：“刚支起摊别紧张，火候慢慢摸熟就行，晚上回来喝热汤。”',
+        2: '老婆：“早市菜新鲜，旺财在车边守着呢，今天也顺顺利利！”',
+        3: '老婆：“听说老周那儿薄脆挺脆的，别太晚收摊，我给你留面条。”',
+        4: '老婆：“老街回头客越来越多了，咱俩把小日子越过越好！”'
+      };
+
+      // 10 种熬夜突发情况（不同醒来延迟 + 前期妻子端热汤温暖加持 vs 后期独自惊醒硬扛）
+      const OVERNIGHT_INCIDENTS = [
+        {
+          id: 'alarm', title: '闹钟按掉又睡死过去',
+          aloneDelay: 60, alonePenalty: '晚起 +60 分钟，错过了清晨第一波人流',
+          wifeDelay: 15, wifeSoup: '热牛奶', wifeText: '她轻轻拍醒你，递来一杯温热牛奶：“昨夜太晚了，再多眯十分钟也没事，我先帮你把锅擦好了。”',
+          buffLabel: '热牛奶加持 · 顾客耐心 +15%', buffType: 'patience', buffVal: 0.15
+        },
+        {
+          id: 'dizzy', title: '低血糖眼前发黑晕眩',
+          aloneDelay: 75, alonePenalty: '晚起 +75 分钟 · 晕眩乏力，今早手脚发沉',
+          wifeDelay: 20, wifeSoup: '红糖姜汤', wifeText: '看你扶着额头发晕，她赶紧端来滚烫的红糖姜汤：“快趁热喝一口，喝完暖和过来再出门！”',
+          buffLabel: '红糖姜汤 · 面糊防糊 +1.5s', buffType: 'cook', buffVal: 1.5
+        },
+        {
+          id: 'cramp', title: '半夜小腿抽筋疼到天亮',
+          aloneDelay: 90, alonePenalty: '晚起 +90 分钟 · 站着摊饼小腿隐隐发酸',
+          wifeDelay: 30, wifeSoup: '排骨萝卜热汤', wifeText: '半夜她爬起来拿热毛巾帮你揉了半天腿，早上又盛了一碗热汤：“喝完腿就不抽啦，今天别硬撑。”',
+          buffLabel: '暖身热汤 · 出摊小费 +¥1/单', buffType: 'tip', buffVal: 1
+        },
+        {
+          id: 'throat', title: '熬夜上火喉咙冒烟沙哑',
+          aloneDelay: 45, alonePenalty: '晚起 +45 分钟 · 嗓子哑得喊不动客',
+          wifeDelay: 10, wifeSoup: '蜂蜜雪梨汤', wifeText: '她泡了满满一保温杯蜂蜜雪梨润喉汤塞进车兜：“路上抿两口，嗓子舒服了再招呼客人。”',
+          buffLabel: '润喉雪梨汤 · 来客更旺', buffType: 'income', buffVal: 1.15
+        },
+        {
+          id: 'neck', title: '落枕加腰酸直不起腰',
+          aloneDelay: 80, alonePenalty: '晚起 +80 分钟 · 转身拿料慢了半拍',
+          wifeDelay: 25, wifeSoup: '温热小米粥', wifeText: '她细心帮你贴好膏药，端来金黄软糯的小米粥：“先垫垫胃，重活等我中午过来帮你搭把手。”',
+          buffLabel: '养身小米粥 · 营业收益 +12%', buffType: 'income', buffVal: 1.12
+        },
+        {
+          id: 'fever', title: '夜风着凉微烧头重脚轻',
+          aloneDelay: 105, alonePenalty: '晚起 +105 分钟 · 头昏脑胀，铁板更易糊锅',
+          wifeDelay: 35, wifeSoup: '葱白发汗姜汤', wifeText: '她摸了摸你发烫的额头，立刻熬了葱白姜汤看着你喝光发汗：“退了烧再去，别拿身子赌。”',
+          buffLabel: '发汗姜汤 · 营业收益 +15%', buffType: 'income', buffVal: 1.15
+        },
+        {
+          id: 'battery', title: '电瓶车忘充电早上没电推车',
+          aloneDelay: 95, alonePenalty: '晚起 +95 分钟 · 满头大汗推车去找充电桩',
+          wifeDelay: 0, wifeSoup: '葱花蛋花汤', wifeText: '她笑着晃了晃钥匙：“早起倒垃圾看见你忘插电，我早就充上啦！快喝碗蛋花汤准点出门。”',
+          buffLabel: '葱花蛋汤 · 准点精神饱满', buffType: 'patience', buffVal: 0.18
+        },
+        {
+          id: 'nightmare', title: '噩梦惊醒心悸乏力',
+          aloneDelay: 50, alonePenalty: '晚起 +50 分钟 · 心里发慌，状态紧绷',
+          wifeDelay: 10, wifeSoup: '热豆浆油条', wifeText: '她握着你微凉的手轻声拍着背，又递上热乎豆浆：“梦都是反的，有我在呢，安心吃口早饭。”',
+          buffLabel: '安心热豆浆 · 顾客耐心 +20%', buffType: 'patience', buffVal: 0.2
+        },
+        {
+          id: 'stomach', title: '空腹熬夜胃疼反酸',
+          aloneDelay: 110, alonePenalty: '晚起 +110 分钟 · 顺路买胃药 -¥28', aloneCost: 28,
+          wifeDelay: 30, wifeSoup: '养胃山药粥', wifeText: '她早起小火熬了养胃山药粥：“以后不许半夜空腹吃泡面了，把这碗温热的喝完再走。”',
+          buffLabel: '养胃山药粥 · 免药费+稳火候', buffType: 'cook', buffVal: 1.5
+        },
+        {
+          id: 'exhausted', title: '彻底透支昏睡到日上三竿',
+          aloneDelay: 150, alonePenalty: '晚起 +150 分钟 · 直接错过上午黄金档！', minOffDuty: 1590,
+          wifeDelay: 40, wifeSoup: '暖心老母鸡汤', wifeText: '她眼圈红红地坐在床边，已经悄悄帮你把面糊和好了：“太拼了……先把鸡汤喝了，别让我担心。”',
+          buffLabel: '心疼守护鸡汤 · 今日收益 +25%', buffType: 'income', buffVal: 1.25
+        }
+      ];
+
+      // Day 12 写字楼广场 3 大随机意外（必发其一 -> 引出老街熟客上门凑钱托底）
+      const PLAZA_ACCIDENTS = [
+        {
+          id: 'evict',
+          bgKey: 'cbdAccidentEvict',
+          title: '物业清退 · 违约扣款',
+          loss: 1800,
+          text: '刚支好炉子，物业保安队长拿着红色清退通知拦在车前：“广场统一整顿外摆，押金不退，还要补交场地违约金。”手里刚攒下的钱一下子被划走一大块。',
+          meta: '场地违约与包装积压 -¥1,800 · 被迫推车离开写字楼'
+        },
+        {
+          id: 'report',
+          bgKey: 'cbdAccidentReport',
+          title: '同行恶意举报 · 停业核查',
+          loss: 1500,
+          text: '餐车玻璃罩被贴上了白色核查封条。不远处网红轻食店的老板正抱臂冷眼看着你。营业额被临时冻结，满车备好的黄金面糊只能眼睁睁冷掉。',
+          meta: '冻结与原料报废损失 -¥1,500 · 写字楼生意戛然而止'
+        },
+        {
+          id: 'collapse',
+          bgKey: 'endCollapse',
+          title: '连日透支累倒 · 急诊挂水',
+          loss: 680,
+          text: '连着几天凌晨才回家，推车拐进写字楼街角时眼前一黑栽倒在地。醒来时手背插着输液针，旺财乖乖趴在椅子边守着空荡荡的纸盒。',
+          meta: '急诊挂水与医药费 -¥680 · 单靠硬撑终究扛不住无常'
+        }
+      ];
 
       const UPGRADE_DEFS = [
         {
@@ -10586,12 +10900,115 @@
       }
 
       function showV2Screen(id) {
-        ['v2-screen-title', 'v2-screen-startup', 'v2-screen-hub', 'v2-screen-market', 'v2-screen-workshop', 'v2-screen-parttime', 'v2-screen-cbd-settle', 'v2-screen-ending'].forEach(sid => {
+        ['v2-screen-title', 'v2-screen-startup', 'v2-screen-hub', 'v2-screen-market', 'v2-screen-workshop', 'v2-screen-parttime', 'v2-screen-evening-story', 'v2-screen-morning-event', 'v2-screen-accident', 'v2-screen-cbd-settle', 'v2-screen-ending'].forEach(sid => {
           const el = document.getElementById(sid);
           if (el) el.classList.toggle('active', sid === id);
         });
         const retBtn = document.getElementById('v2-btn-return-hub');
         if (retBtn) retBtn.classList.toggle('show', id === null);
+      }
+
+      let pendingMorningEvent = null;
+
+      function maybeRollOvernightIncident(prevOffDutyMins, nextDay) {
+        if (prevOffDutyMins < 1350) return null; // 22:30 前回家：安全，不触发
+        let chance = 0.45;
+        if (prevOffDutyMins >= 1590) chance = 1.0; // >= 次日 02:30 必发
+        else if (prevOffDutyMins >= 1440) chance = 0.85; // 跨夜高危
+        if (Math.random() > chance) return null;
+
+        const pool = OVERNIGHT_INCIDENTS.filter(inc => !inc.minOffDuty || prevOffDutyMins >= inc.minOffDuty);
+        const picked = pool[Math.floor(Math.random() * pool.length)] || OVERNIGHT_INCIDENTS[0];
+        const hasWifeCare = (nextDay >= 2 && nextDay <= 4); // 前期 Day 2~4 清晨妻子还在身边照料
+        return { incident: picked, hasWifeCare, nextDay };
+      }
+
+      function openMorningIncidentScreen(evt) {
+        const { incident, hasWifeCare, nextDay } = evt;
+        const scr = document.getElementById('v2-screen-morning-event');
+        const bgUrl = hasWifeCare ? ASSETS.v2.morningWifeSoup : ASSETS.v2.morningAloneDizzy;
+        if (scr && bgUrl) scr.style.backgroundImage = `url('${resolveAssetUrl(bgUrl)}')`;
+
+        const delayMins = hasWifeCare ? incident.wifeDelay : incident.aloneDelay;
+        v2.dayClock += delayMins;
+        if (!hasWifeCare && incident.aloneCost) {
+          v2.coins -= incident.aloneCost;
+          v2.today.cost += incident.aloneCost;
+        }
+        if (hasWifeCare) {
+          v2.today.soupBuff = { label: incident.buffLabel, type: incident.buffType, val: incident.buffVal };
+        } else {
+          v2.today.fatigueDebuff = true;
+        }
+        persistV2();
+
+        document.getElementById('v2-morn-badge').textContent = hasWifeCare ? `💛 第 ${nextDay} 天清晨 · 她在床边` : `😵 第 ${nextDay} 天清晨 · 熬夜透支`;
+        document.getElementById('v2-morn-clock').textContent = `${formatClock(v2.dayClock)} 醒来`;
+        document.getElementById('v2-morn-title').textContent = incident.title;
+        document.getElementById('v2-morn-text').textContent = hasWifeCare
+          ? incident.wifeText
+          : `昨夜回来得太晚，今早浑身发沉。空荡荡的屋里没人叫醒你，等撑着身子坐起来时已经 ${formatClock(v2.dayClock)} 了。`;
+        document.getElementById('v2-morn-effect').innerHTML = hasWifeCare
+          ? `<span>🥣 喝下「${incident.wifeSoup}」：晚起缩减至 +${delayMins}m</span><b style="color:#9ff0bf;">${incident.buffLabel}</b>`
+          : `<span>⚠️ ${incident.alonePenalty}</span><b style="color:#ff9c90;">今日晚出摊</b>`;
+        document.getElementById('v2-morn-btn-ok').textContent = hasWifeCare
+          ? `🥣 喝下${incident.wifeSoup}，精神出门`
+          : '揉揉太阳穴，硬撑出门';
+        showV2Screen('v2-screen-morning-event');
+      }
+
+      function enterNextDayOrMorningEvent() {
+        if (pendingMorningEvent) {
+          const evt = pendingMorningEvent;
+          pendingMorningEvent = null;
+          openMorningIncidentScreen(evt);
+        } else {
+          renderHub();
+          showV2Screen('v2-screen-hub');
+        }
+      }
+
+      function openWifeEveningScreen(entry) {
+        const cfg = EVENING_WIFE_SCENES[entry.day] || EVENING_WIFE_SCENES[1];
+        const scr = document.getElementById('v2-screen-evening-story');
+        const bgUrl = ASSETS[cfg.bgKey] || ASSETS.settleDay1Wife;
+        if (scr && bgUrl) scr.style.backgroundImage = `url('${resolveAssetUrl(bgUrl)}')`;
+        if (els.toast) els.toast.classList.remove('show');
+
+        if (cfg.extraMed) {
+          v2.coins -= cfg.extraMed.amount;
+          entry.cost += cfg.extraMed.amount;
+          persistV2();
+        }
+        document.getElementById('v2-ev-day-badge').textContent = `第 ${entry.day} 天 · 回家`;
+        document.getElementById('v2-ev-clock-badge').textContent = `下班 ${entry.offDutyLabel}`;
+        document.getElementById('v2-ev-title').textContent = cfg.title;
+        document.getElementById('v2-ev-text').textContent = cfg.text;
+        const medHtml = cfg.extraMed ? ` · <span style="color:#ffb2aa;">${cfg.extraMed.label} -¥${cfg.extraMed.amount}</span>` : '';
+        document.getElementById('v2-ev-meta').innerHTML =
+          `<span>今日流水 +¥${entry.income}${medHtml}</span><b>现金 ¥${v2.coins}</b>`;
+        document.getElementById('v2-ev-btn-next').textContent = cfg.btnText || `晚安，进入第 ${v2.day} 天`;
+        showV2Screen('v2-screen-evening-story');
+      }
+
+      function openDay12AccidentScreen(entry) {
+        const acc = PLAZA_ACCIDENTS[Math.floor(Math.random() * PLAZA_ACCIDENTS.length)];
+        const scr = document.getElementById('v2-screen-accident');
+        const bgUrl = ASSETS.v2[acc.bgKey] || ASSETS[acc.bgKey] || ASSETS.endCollapse;
+        if (scr && bgUrl) scr.style.backgroundImage = `url('${resolveAssetUrl(bgUrl)}')`;
+        if (els.toast) els.toast.classList.remove('show');
+
+        v2.coins = Math.max(0, v2.coins - acc.loss);
+        entry.cost += acc.loss;
+        persistV2();
+
+        document.getElementById('v2-acc-badge').textContent = `第 12 天 · ${entry.offDutyLabel}`;
+        document.getElementById('v2-acc-loss').textContent = `-¥${acc.loss.toLocaleString()}`;
+        document.getElementById('v2-acc-title').textContent = acc.title;
+        document.getElementById('v2-acc-text').textContent = acc.text;
+        document.getElementById('v2-acc-meta').innerHTML = `<span>${acc.meta}</span><b>余 ¥${v2.coins}</b>`;
+        SoundFX.levelFail();
+        showV2Screen('v2-screen-accident');
       }
 
       /* ===== 独立兼职页：夜班兼职 · 城市补血站（3类派单 + 3秒轻交互 + 复古收据） ===== */
@@ -10688,15 +11105,20 @@
         document.getElementById('v2-exec-status').textContent = '进度 0%';
 
         if (job.id === 'delivery') {
+          ptExecState.isRedLight = false;
           titleEl.textContent = '🛵 跑腿闪送中…';
-          hintEl.textContent = '3 秒内连点「抄近道」或「避让红灯」抢准时小费！';
+          hintEl.textContent = '绿灯点「⚡ 加速」，遇红灯立刻点「🛑 避让」，闯红灯扣小费！';
           btnsEl.innerHTML = `
-            <button class="v2-exec-tap-btn" data-pt-act="shortcut" type="button">⚡ 抄近道</button>
-            <button class="v2-exec-tap-btn" data-pt-act="dodge" type="button">🚦 避让红灯</button>
+            <button class="v2-exec-tap-btn" data-pt-act="go" type="button">⚡ 绿灯加速</button>
+            <button class="v2-exec-tap-btn" data-pt-act="brake" type="button">🛑 红灯避让</button>
           `;
         } else if (job.id === 'warehouse') {
+          ptExecState.pkgNames = ['冷链件', '办公件', '同城件'];
+          ptExecState.targetOrder = [0, 1, 2].sort(() => Math.random() - 0.5);
+          ptExecState.stepIdx = 0;
+          ptExecState.mistakes = 0;
           titleEl.textContent = '📦 夜班仓库分拣中…';
-          hintEl.textContent = '依次点完 3 个包裹分类拿 ¥20 效率奖！';
+          hintEl.textContent = `按提示依次分拣 → 先点【${ptExecState.pkgNames[ptExecState.targetOrder[0]]}】`;
           btnsEl.innerHTML = `
             <button class="v2-exec-tap-btn" data-pt-pkg="0" type="button">📦 冷链件</button>
             <button class="v2-exec-tap-btn" data-pt-pkg="1" type="button">📦 办公件</button>
@@ -10715,7 +11137,14 @@
         ptExecTimer = setInterval(() => {
           if (!ptExecState || ptExecState.finished) return;
           const elapsed = Date.now() - startedAt;
-          const timePct = (elapsed / 2800) * 100;
+          if (job.id === 'delivery') {
+            const redNow = (Math.floor(elapsed / 900) % 2) === 1;
+            if (redNow !== ptExecState.isRedLight) {
+              ptExecState.isRedLight = redNow;
+              hintEl.textContent = redNow ? '🔴 前方红灯！快点「🛑 红灯避让」！' : '🟢 绿灯通畅！快点「⚡ 绿灯加速」！';
+            }
+          }
+          const timePct = (elapsed / 3200) * 100;
           ptExecState.progress = Math.min(100, Math.max(ptExecState.progress, timePct));
           document.getElementById('v2-exec-fill').style.width = `${Math.round(ptExecState.progress)}%`;
           document.getElementById('v2-exec-status').textContent = `进度 ${Math.round(ptExecState.progress)}%`;
@@ -10737,18 +11166,25 @@
         let bonusText = '顺利完工';
 
         if (job.id === 'delivery') {
-          const isRush = (v2.dayClock % 1440) >= 1080 && (v2.dayClock % 1440) <= 1320;
-          if (taps >= 2 || isRush) {
-            extraPay = 15;
-            bonusText = '准时送达！+¥15小费';
+          const pen = (ptExecState.mistakes || 0) * 15;
+          if (taps >= 2 && pen === 0) {
+            extraPay = 25;
+            bonusText = '准时安全送达！+¥25小费';
+          } else if (pen > 0) {
+            extraPay = -pen;
+            bonusText = `闯红灯扣款 -¥${pen}`;
           } else {
             extraPay = 10;
-            bonusText = '安全送达！+¥10补贴';
+            bonusText = '平稳送达！+¥10补贴';
           }
         } else if (job.id === 'warehouse') {
-          if (sorted.size >= 3) {
-            extraPay = 20;
-            bonusText = '分拣完成！+¥20效率奖';
+          const pen = (ptExecState.mistakes || 0) * 10;
+          if (sorted.size >= 3 && pen === 0) {
+            extraPay = 30;
+            bonusText = '零失误分拣！+¥30效率奖';
+          } else if (pen > 0) {
+            extraPay = -pen;
+            bonusText = `分拣失误返工 -¥${pen}`;
           } else {
             bonusText = `分拣 ${sorted.size}/3 件完工`;
           }
@@ -11168,7 +11604,16 @@
         if (v2.today.stockQualityBonus > 0) bonus += Math.min(180, v2.today.stockQualityBonus);
         else if (v2.today.stockVisits > 0) bonus += 40;
         if (v2.startupChoice === 'social') bonus += 35;
-        return base + bonus;
+        // 写字楼广场真实商业曲线：Day 8~9 前期爆火冲高，Day 10~11 热度回落
+        if (v2.phase === 'cbd') {
+          if (v2.day <= 9) bonus += 160;
+          else if (v2.day >= 10) bonus -= 110;
+        }
+        let total = Math.max(120, base + bonus);
+        if (v2.today.soupBuff?.type === 'income') {
+          total = Math.round(total * v2.today.soupBuff.val);
+        }
+        return total;
       }
 
       function renderHub() {
@@ -11197,8 +11642,43 @@
         clockEl.classList.toggle('late', v2.dayClock >= 1320);
 
         document.getElementById('v2-clock-note').textContent = v2.phase === 'cbd'
-          ? `🚇 CBD 通勤已扣 +120m`
-          : `${sCfg.name.split('·')[0].trim()} · 07:00 起步`;
+          ? `🚇 写字楼通勤 +120m`
+          : `${sCfg.name} · 07:00 起步`;
+
+        // 实时熬夜风险灯
+        const riskEl = document.getElementById('v2-hub-risk-pill');
+        if (riskEl) {
+          if (v2.dayClock >= 1590) {
+            riskEl.className = 'v2-risk-pill danger';
+            riskEl.textContent = '🔴 极度透支 · 明早必发突发';
+          } else if (v2.dayClock >= 1440) {
+            riskEl.className = 'v2-risk-pill danger';
+            riskEl.textContent = '🔴 跨夜高危 · 85% 晚起晕眩';
+          } else if (v2.dayClock >= 1350) {
+            riskEl.className = 'v2-risk-pill warn';
+            riskEl.textContent = '🟡 熬夜预警 · 45% 睡过头';
+          } else {
+            riskEl.className = 'v2-risk-pill safe';
+            riskEl.textContent = '🟢 作息正常';
+          }
+        }
+
+        // 妻子热汤加持徽标
+        const soupEl = document.getElementById('v2-soup-buff-strip');
+        if (soupEl) {
+          soupEl.classList.toggle('show', Boolean(v2.today.soupBuff));
+          if (v2.today.soupBuff) {
+            document.getElementById('v2-soup-buff-text').textContent = v2.today.soupBuff.label;
+          }
+        }
+
+        // Day 1~4 中枢页妻子温暖气泡短句
+        const wifeNoteEl = document.getElementById('v2-wife-hub-note');
+        if (wifeNoteEl) {
+          const q = WIFE_HUB_QUOTES[v2.day];
+          wifeNoteEl.classList.toggle('show', Boolean(q));
+          if (q) document.getElementById('v2-wife-hub-text').textContent = q;
+        }
 
         document.getElementById('v2-stat-coins').textContent = `¥${v2.coins}`;
         document.getElementById('v2-stat-income').textContent = `+¥${v2.today.income} · 兼职${v2.today.sideJobCount}`;
@@ -11338,7 +11818,16 @@
           return;
         }
 
-        const wasCbdMidDay = (entry.phase === 'cbd' && entry.day >= 8 && entry.day <= 12);
+        const wasDay12 = (entry.day === 12);
+        const wasCbdMidDay = (entry.phase === 'cbd' && entry.day >= 8 && entry.day <= 11);
+        const wasOldStreetDay = (entry.day >= 1 && entry.day <= 7);
+
+        // 写字楼 Day 10~11 热度退潮，额外扣除场地与高价包装耗材费 ¥160
+        if (entry.day === 10 || entry.day === 11) {
+          v2.coins -= 160;
+          entry.cost += 160;
+        }
+
         v2.day += 1;
         v2.phase = getPhaseForDay(v2.day);
         v2.dayClock = getDayStartClock(v2.phase);
@@ -11346,22 +11835,33 @@
           income: 0,
           cost: 0,
           sideJobCount: 0,
+          sideJobMinutes: 0,
           stockVisits: 0,
+          stockQualityBonus: 0,
           stallRuns: 0,
           commuteMinutes: v2.phase === 'cbd' ? CBD_COMMUTE_MIN : 0
         };
+        pendingMorningEvent = maybeRollOvernightIncident(entry.offDutyMinutes, v2.day);
         persistV2();
 
+        if (wasDay12) {
+          // Day 12 必发写字楼 3 大随机意外之一 -> 随后切入老街熟客上门托底 -> Day 13
+          pendingMorningEvent = null;
+          openDay12AccidentScreen(entry);
+          return;
+        }
         if (wasCbdMidDay) {
-          // Day 8~12 CBD 单人深夜结算页（克制无欢快特效）
+          // Day 8~11 写字楼单人深夜结算页
           openCbdAloneSettlement(entry);
           return;
         }
+        if (wasOldStreetDay) {
+          // Day 1~7 每晚妻子绘本回家幕（前期温暖陪伴 -> 5~7 天疲惫与药袋伏笔）
+          openWifeEveningScreen(entry);
+          return;
+        }
 
-        SoundFX.levelClear();
-        const cbdTip = v2.day === 8 ? ' 🚇 进入 CBD 高压期（通勤 +120m，09:00 起步）' : '';
-        showToast(`🏠 Day ${entry.day} 下班打卡 ${entry.offDutyLabel}！${cbdTip}`);
-        renderHub();
+        enterNextDayOrMorningEvent();
       }
 
       function resetV2Game() {
@@ -11511,7 +12011,12 @@
           SoundFX.unlock();
           SoundFX.click();
           if (!v2.startupChoice) {
-            showV2Screen('v2-screen-startup');
+            if (!saveData.seenOpening) {
+              showV2Screen(null);
+              openOpeningStory();
+            } else {
+              showV2Screen('v2-screen-startup');
+            }
           } else if (v2.completed) {
             renderEndingScreen();
             showV2Screen('v2-screen-ending');
@@ -11519,6 +12024,27 @@
             renderHub();
             showV2Screen('v2-screen-hub');
           }
+        });
+        document.getElementById('v2-ev-btn-next').addEventListener('click', () => {
+          SoundFX.click();
+          enterNextDayOrMorningEvent();
+        });
+        document.getElementById('v2-morn-btn-ok').addEventListener('click', () => {
+          SoundFX.upgrade();
+          renderHub();
+          showV2Screen('v2-screen-hub');
+        });
+        document.getElementById('v2-acc-btn-next').addEventListener('click', () => {
+          // 衔接老街熟客上门凑钱托底（复现 4 位老街坊逐句谢幕），结束后回到 Day 13 中枢
+          showV2Screen(null);
+          state.v2AfterNeighbors = true;
+          const el = els.screens.endBridge;
+          el.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.endNeighborsDoor)}')`;
+          v2.coins += 3600;
+          persistV2();
+          renderNeighborCurtainStep(0);
+          SoundFX.upgrade();
+          showScreen('endBridge');
         });
         document.getElementById('v2-title-btn-new').addEventListener('click', resetV2Game);
 
@@ -11566,8 +12092,7 @@
 
         document.getElementById('v2-cbd-btn-next').addEventListener('click', () => {
           SoundFX.click();
-          renderHub();
-          showV2Screen('v2-screen-hub');
+          enterNextDayOrMorningEvent();
         });
 
         document.getElementById('v2-act-market').addEventListener('click', () => {
@@ -11678,11 +12203,37 @@
           if (!btn) return;
           SoundFX.click();
           if (btn.dataset.ptPkg !== undefined) {
-            ptExecState.sorted.add(btn.dataset.ptPkg);
-            btn.classList.add('done');
-            btn.textContent = '✓ 已分拣';
-            ptExecState.progress = Math.max(ptExecState.progress, (ptExecState.sorted.size / 3) * 100);
-            if (ptExecState.sorted.size >= 3) finishParttimeJob();
+            const clickedIdx = Number(btn.dataset.ptPkg);
+            const expectedIdx = ptExecState.targetOrder[ptExecState.stepIdx];
+            if (clickedIdx === expectedIdx) {
+              ptExecState.sorted.add(btn.dataset.ptPkg);
+              btn.classList.add('done');
+              btn.textContent = '✓ 已分拣';
+              ptExecState.stepIdx += 1;
+              ptExecState.progress = Math.max(ptExecState.progress, (ptExecState.sorted.size / 3) * 100);
+              if (ptExecState.sorted.size >= 3) {
+                finishParttimeJob();
+              } else {
+                const nextName = ptExecState.pkgNames[ptExecState.targetOrder[ptExecState.stepIdx]];
+                document.getElementById('v2-exec-hint').textContent = `很好！下一个点【${nextName}】`;
+              }
+            } else {
+              ptExecState.mistakes = (ptExecState.mistakes || 0) + 1;
+              SoundFX.wrong();
+              const wantName = ptExecState.pkgNames[expectedIdx];
+              document.getElementById('v2-exec-hint').textContent = `❌ 分错区扣 ¥10！请先点【${wantName}】`;
+            }
+          } else if (btn.dataset.ptAct === 'go' || btn.dataset.ptAct === 'brake') {
+            const ok = (btn.dataset.ptAct === 'go' && !ptExecState.isRedLight) || (btn.dataset.ptAct === 'brake' && ptExecState.isRedLight);
+            if (ok) {
+              ptExecState.taps += 1;
+              ptExecState.progress = Math.min(100, ptExecState.progress + 36);
+              if (ptExecState.progress >= 100) finishParttimeJob();
+            } else {
+              ptExecState.mistakes = (ptExecState.mistakes || 0) + 1;
+              SoundFX.wrong();
+              document.getElementById('v2-exec-hint').textContent = '⚠️ 看清信号灯！失误扣 ¥15 小费';
+            }
           } else {
             ptExecState.taps += 1;
             ptExecState.progress = Math.min(100, ptExecState.progress + 34);
@@ -11817,6 +12368,17 @@
         openTitleScreen();
       }
 
+      function onOpeningDone() {
+        showV2Screen('v2-screen-startup');
+      }
+
+      function onNeighborsRescueDone() {
+        showScreen(null);
+        renderHub();
+        showV2Screen('v2-screen-hub');
+        showToast('💛 带着老街坊们凑齐的温暖，迎来了第 13 天…');
+      }
+
       return {
         boot,
         getState: () => v2,
@@ -11825,6 +12387,8 @@
         triggerWangcaiNow,
         triggerZhouCameo,
         completeV2StallShift,
+        onOpeningDone,
+        onNeighborsRescueDone,
         reset: resetV2Game
       };
     })();
