@@ -3713,6 +3713,39 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
       color: #fff3de;
     }
+    .v2-ledger-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin: 7px 0;
+    }
+    .v2-ledger-cell {
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 224, 168, 0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #e4ccb0;
+    }
+    .v2-ledger-cell b { color: #ffe39a; font-size: 11.5px; }
+    .v2-ledger-cell b.neg { color: #ff9c90; }
+    .v2-ledger-cell b.pos { color: #9ff0bf; }
+    .v2-ledger-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(255, 214, 128, 0.14);
+      border: 1px solid rgba(255, 214, 128, 0.42);
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #fff2d8;
+    }
+    .v2-ledger-total b { font-size: 15px; color: #ffe184; }
     .v2-hub-tut-banner.show { display: block; }
     .v2-hub-tut-body {
       display: flex;
@@ -5745,9 +5778,9 @@
               <img id="v2-card-img-upgrade" src="./assets/v2/card_upgrade.jpg?v=v40" alt="改车升级" draggable="false" />
               <span class="v2-card-title-bar">改车升级</span>
             </button>
-            <button class="v2-img-card-btn is-home-card" id="v2-act-home" type="button" title="收摊回家">
-              <img id="v2-card-img-home" src="./assets/v2/card_home.jpg?v=v40" alt="收摊回家" draggable="false" />
-              <span class="v2-card-title-bar">收摊回家</span>
+            <button class="v2-img-card-btn is-home-card" id="v2-act-home" type="button" title="回家">
+              <img id="v2-card-img-home" src="./assets/v2/card_home.jpg?v=v43" alt="回家" draggable="false" />
+              <span class="v2-card-title-bar">回家</span>
             </button>
           </div>
         </div>
@@ -5922,15 +5955,33 @@
         </div>
       </div>
 
-      <!-- ===== 妻子晚间回家幕（Day 1~7） ===== -->
-      <section class="v2-screen v2-story-scene" id="v2-screen-evening-story" aria-label="晚间回家">
+      <!-- ===== 出摊营业结束结算页（老街/写字楼专属收摊算账） ===== -->
+      <section class="v2-screen v2-story-scene" id="v2-screen-stall-settle" aria-label="出摊结算">
         <div class="v2-story-top">
-          <span class="v2-badge" id="v2-ev-day-badge">第 1 天 · 回家</span>
-          <span class="v2-badge" id="v2-ev-clock-badge">20:30</span>
+          <span class="v2-badge" id="v2-ss-day-badge">🥞 第 1 天 · 出摊结算</span>
+          <span class="v2-badge" id="v2-ss-time-badge">07:00 → 18:00</span>
+        </div>
+        <div class="v2-story-dock">
+          <div class="v2-story-title" id="v2-ss-title">这一轮收摊啦，数数零钱盒</div>
+          <div class="v2-ledger-grid" id="v2-ss-grid"></div>
+          <div class="v2-ledger-total">
+            <span id="v2-ss-total-label">本轮出摊净赚</span>
+            <b id="v2-ss-total-val">+¥0</b>
+          </div>
+          <button class="v2-startup-choose-btn" id="v2-ss-btn-ok" type="button">收好摊，回街口</button>
+        </div>
+      </section>
+
+      <!-- ===== 妻子晚间回家幕（Day 1~7，分早回家 / 晚回家） ===== -->
+      <section class="v2-screen v2-story-scene" id="v2-screen-evening-story" aria-label="回家总账结算">
+        <div class="v2-story-top">
+          <span class="v2-badge" id="v2-ev-day-badge">第 1 天 · 早早回家</span>
+          <span class="v2-badge" id="v2-ev-clock-badge">18:00</span>
         </div>
         <div class="v2-story-dock">
           <div class="v2-story-title" id="v2-ev-title">她在家门口亮着灯</div>
-          <div class="v2-story-text" id="v2-ev-text"></div>
+          <div class="v2-story-text" id="v2-ev-text" style="margin-bottom:6px;"></div>
+          <div class="v2-ledger-grid" id="v2-ev-ledger"></div>
           <div class="v2-story-meta" id="v2-ev-meta"></div>
           <button class="v2-startup-choose-btn" id="v2-ev-btn-next" type="button">晚安，迎接明天</button>
         </div>
@@ -5975,7 +6026,8 @@
           <span class="v2-badge phase-cbd" id="v2-cbd-net-badge">今日 +¥0</span>
         </div>
         <div class="v2-cbd-bottom-dock" style="position:relative;z-index:4;">
-          <div class="v2-cbd-whisper" id="v2-cbd-whisper">台灯还亮着，围裙上的油渍还没洗。明早还得挤两个小时地铁去 CBD。</div>
+          <div class="v2-cbd-whisper" id="v2-cbd-whisper">台灯还亮着，围裙上的油渍还没洗。明早还得挤两个小时地铁去写字楼。</div>
+          <div class="v2-ledger-grid" id="v2-cbd-ledger" style="margin:6px 0;"></div>
           <div class="v2-cbd-prog-row">
             <button class="v2-cbd-bill-btn" id="v2-cbd-bill-btn" type="button" title="查看缴费单缺口">
               <img id="v2-cbd-bill-img" src="./assets/v2/prop_medical_bill.png?v=v34" alt="缴费单" draggable="false" />
@@ -6081,7 +6133,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v42';
+    const ASSET_VER = 'v43';
 
     /**
      * =====================================================================
@@ -6253,7 +6305,9 @@
         endingCreditcardB: './assets/v2/ending_creditcard_b.jpg',
         tutWifeGuideAvatar: './assets/v2/tut_wife_guide_avatar.png',
         tutPointerHand: './assets/v2/tut_pointer_hand.png',
-        tutFlowBanner: './assets/v2/tut_flow_banner.jpg'
+        tutFlowBanner: './assets/v2/tut_flow_banner.jpg',
+        settleStallOldstreet: './assets/v2/settle_stall_oldstreet.jpg',
+        settleStallPlaza: './assets/v2/settle_stall_plaza.jpg'
       },
 
       // 游玩界面夜市竖屏背景图
@@ -9927,7 +9981,11 @@
           }
           if (state.timeLeft <= 0) {
             state.timeLeft = 0;
-            finishDay(true);
+            if (state.v2ShiftActive && window.V2_CORE && typeof window.V2_CORE.completeV2StallShift === 'function') {
+              window.V2_CORE.completeV2StallShift();
+            } else {
+              finishDay(true);
+            }
           }
         }
 
@@ -10808,8 +10866,8 @@
         },
         {
           targetId: 'v2-act-home',
-          title: '第五步 · 收摊回家',
-          desc: '忙完一天点击这里回家休息并记录真实下班时间。如果一整天都不出摊就空手回家，不仅白扣日常菜钱，还会慢慢丢掉老街坊的信任。'
+          title: '第五步 · 回家',
+          desc: '忙完一天点击这里回家结算当日总账。早点回家（22:00前）睡得香、明天精神足；晚归熬夜则会透支身体。一天都不出摊空手回家，不仅白扣生活费，还会丢掉街坊口碑。'
         }
       ];
 
@@ -11096,6 +11154,8 @@
           npcZhouFavor: 0,
           today: {
             income: 0,
+            stallIncome: 0,
+            parttimeIncome: 0,
             cost: 0,
             sideJobCount: 0,
             sideJobMinutes: 0,
@@ -11142,6 +11202,8 @@
             npcZhouFavor: Math.max(0, Number(p.npcZhouFavor) || 0),
             today: {
               income: Math.max(0, Number(p.today?.income) || 0),
+              stallIncome: Math.max(0, Number(p.today?.stallIncome) || 0),
+              parttimeIncome: Math.max(0, Number(p.today?.parttimeIncome) || 0),
               cost: Math.max(0, Number(p.today?.cost) || 0),
               sideJobCount: Math.max(0, Number(p.today?.sideJobCount) || 0),
               sideJobMinutes: Math.max(0, Number(p.today?.sideJobMinutes) || 0),
@@ -11164,7 +11226,7 @@
       }
 
       function showV2Screen(id) {
-        ['v2-screen-title', 'v2-screen-startup', 'v2-screen-hub', 'v2-screen-market', 'v2-screen-workshop', 'v2-screen-parttime', 'v2-screen-evening-story', 'v2-screen-morning-event', 'v2-screen-accident', 'v2-screen-cbd-settle', 'v2-screen-ending'].forEach(sid => {
+        ['v2-screen-title', 'v2-screen-startup', 'v2-screen-hub', 'v2-screen-market', 'v2-screen-workshop', 'v2-screen-parttime', 'v2-screen-stall-settle', 'v2-screen-evening-story', 'v2-screen-morning-event', 'v2-screen-accident', 'v2-screen-cbd-settle', 'v2-screen-ending'].forEach(sid => {
           const el = document.getElementById(sid);
           if (el) el.classList.toggle('active', sid === id);
         });
@@ -11250,8 +11312,12 @@
 
       function openWifeEveningScreen(entry) {
         const cfg = EVENING_WIFE_SCENES[entry.day] || EVENING_WIFE_SCENES[1];
+        const isLateHome = entry.offDutyMinutes >= 1320; // >= 22:00 算晚回家
         const scr = document.getElementById('v2-screen-evening-story');
-        const bgUrl = ASSETS[cfg.bgKey] || ASSETS.settleDay1Wife;
+        // Day 1~4 早回家展示妻子迎门暖图；晚回家切换为留灯静夜图（次日清晨才会触发妻子床边送热汤）
+        const bgUrl = (isLateHome && entry.day <= 4)
+          ? (ASSETS.settleAbsent || ASSETS[cfg.bgKey])
+          : (ASSETS[cfg.bgKey] || ASSETS.settleDay1Wife);
         if (scr && bgUrl) scr.style.backgroundImage = `url('${resolveAssetUrl(bgUrl)}')`;
         if (els.toast) els.toast.classList.remove('show');
 
@@ -11260,13 +11326,33 @@
           entry.cost += cfg.extraMed.amount;
           persistV2();
         }
-        document.getElementById('v2-ev-day-badge').textContent = `第 ${entry.day} 天 · 回家`;
-        document.getElementById('v2-ev-clock-badge').textContent = `下班 ${entry.offDutyLabel}`;
-        document.getElementById('v2-ev-title').textContent = cfg.title;
-        document.getElementById('v2-ev-text').textContent = cfg.text;
+        const netDay = entry.income - entry.cost;
+        document.getElementById('v2-ev-day-badge').textContent = isLateHome
+          ? `🌙 第 ${entry.day} 天 · 深夜晚归`
+          : `🏠 第 ${entry.day} 天 · 早早回家`;
+        document.getElementById('v2-ev-clock-badge').textContent = `回家 ${entry.offDutyLabel}`;
+        document.getElementById('v2-ev-title').textContent = (isLateHome && entry.day <= 4)
+          ? '回来太晚，门廊留着一盏小灯'
+          : cfg.title;
+        document.getElementById('v2-ev-text').textContent = (isLateHome && entry.day <= 4)
+          ? '跑完晚班兼职推开家门已经深夜，她怕吵到你早早留了盏暖黄小灯先睡下了。多挣了点外快，就是身子发沉，明早怕是要起不来了。'
+          : cfg.text;
+
+        const evLedger = document.getElementById('v2-ev-ledger');
+        if (evLedger) {
+          evLedger.innerHTML = `
+            <div class="v2-ledger-cell"><span>出摊收入</span><b class="pos">+¥${entry.stallIncome || 0}</b></div>
+            <div class="v2-ledger-cell"><span>晚间兼职</span><b class="${(entry.parttimeIncome || 0) > 0 ? 'pos' : ''}">+¥${entry.parttimeIncome || 0}</b></div>
+            <div class="v2-ledger-cell"><span>今日支出</span><b class="neg">-¥${entry.cost || 0}</b></div>
+            <div class="v2-ledger-cell"><span>今日净赚</span><b class="${netDay >= 0 ? 'pos' : 'neg'}">${netDay >= 0 ? '+' : ''}¥${netDay}</b></div>
+          `;
+        }
+        const restHint = !isLateHome
+          ? '<span style="color:#9ff0bf;">✨ 早睡精神足 · 明早耐心 +10%</span>'
+          : '<span style="color:#ffb2aa;">⚠️ 熬夜晚归 · 明早有晚起风险</span>';
         const medHtml = cfg.extraMed ? ` · <span style="color:#ffb2aa;">${cfg.extraMed.label} -¥${cfg.extraMed.amount}</span>` : '';
         document.getElementById('v2-ev-meta').innerHTML =
-          `<span>今日流水 +¥${entry.income}${medHtml}</span><b>现金 ¥${v2.coins}</b>`;
+          `<span>${restHint}${medHtml}</span><b>总存款 ¥${v2.coins}</b>`;
         document.getElementById('v2-ev-btn-next').textContent = cfg.btnText || `晚安，进入第 ${v2.day} 天`;
         showV2Screen('v2-screen-evening-story');
       }
@@ -11507,6 +11593,7 @@
         v2.coins += totalPay;
         v2.dayClock += job.minutes;
         v2.today.income += totalPay;
+        v2.today.parttimeIncome = (v2.today.parttimeIncome || 0) + totalPay;
         v2.today.sideJobCount = (v2.today.sideJobCount || 0) + 1;
         v2.today.sideJobMinutes = (v2.today.sideJobMinutes || 0) + job.minutes;
         persistV2();
@@ -11845,20 +11932,33 @@
         clockEl.textContent = entry.offDutyLabel;
         clockEl.classList.toggle('overnight', Boolean(entry.isOvernight || entry.offDutyMinutes >= 1320));
 
+        const isLateHome = entry.offDutyMinutes >= 1320;
         document.getElementById('v2-cbd-day-sub').textContent =
-          `第 ${entry.day} 天 · 写字楼深夜独归${entry.sideJobCount > 0 ? ` · 兼职 ${entry.sideJobCount} 次` : ''}`;
+          `第 ${entry.day} 天 · ${isLateHome ? '写字楼深夜独归' : '写字楼早早归家'}${entry.sideJobCount > 0 ? ` · 兼职 ${entry.sideJobCount} 次` : ''}`;
 
         const net = entry.income - entry.cost;
         document.getElementById('v2-cbd-net-badge').textContent =
           `今日净 ${net >= 0 ? '+' : ''}¥${net}`;
 
-        let whisper = CBD_WHISPERS[entry.day] || CBD_WHISPERS[8];
+        let whisper = isLateHome
+          ? (CBD_WHISPERS[entry.day] || CBD_WHISPERS[8])
+          : '今天没有硬撑着去熬晚班，早点回来泡了个热水脚。账本摊在台灯下，虽然慢了点，但脑子清醒多了。';
         if (v2.startupChoice === 'risk') {
           whisper += ' 手机屏幕亮了一下：信用卡今日还款提醒 -¥180。';
         } else if (v2.startupChoice === 'social') {
           whisper += ' 抽屉里那张老街坊借条压得平平整整。';
         }
         document.getElementById('v2-cbd-whisper').textContent = whisper;
+
+        const cbdLedger = document.getElementById('v2-cbd-ledger');
+        if (cbdLedger) {
+          cbdLedger.innerHTML = `
+            <div class="v2-ledger-cell"><span>出摊收入</span><b class="pos">+¥${entry.stallIncome || 0}</b></div>
+            <div class="v2-ledger-cell"><span>晚间兼职</span><b class="${(entry.parttimeIncome || 0) > 0 ? 'pos' : ''}">+¥${entry.parttimeIncome || 0}</b></div>
+            <div class="v2-ledger-cell"><span>今日支出</span><b class="neg">-¥${entry.cost || 0}</b></div>
+            <div class="v2-ledger-cell"><span>今日净赚</span><b class="${net >= 0 ? 'pos' : 'neg'}">${net >= 0 ? '+' : ''}¥${net}</b></div>
+          `;
+        }
 
         const targetGoal = 10000;
         const gap = Math.max(0, targetGoal - v2.coins);
@@ -11869,17 +11969,17 @@
           `¥${v2.coins.toLocaleString()} / ¥${targetGoal.toLocaleString()}`;
         document.getElementById('v2-cbd-prog-fill').style.width = `${pct}%`;
 
-        // 递进叠层 1：Day 10~12 在桌面左下叠入空泡面桶与凉透搪瓷杯
+        // 递进叠层 1：Day 10~12 仅在晚归熬夜时桌面左下叠入空泡面桶与凉透搪瓷杯
         const noodlesEl = document.getElementById('v2-cbd-noodles-prop');
         if (noodlesEl) {
           if (ASSETS.v2?.propNoodlesCup) noodlesEl.src = resolveAssetUrl(ASSETS.v2.propNoodlesCup);
-          noodlesEl.classList.toggle('show', entry.day >= 10);
+          noodlesEl.classList.toggle('show', entry.day >= 10 && isLateHome);
         }
-        // 递进叠层 2：回家时间 >= 次日 04:00 (1680分钟) 窗边淡入泛青微亮晨光遮罩
+        // 递进叠层 2：熬到凌晨 03:00 (1620分钟) 停单节点窗边淡入泛青微亮晨光遮罩
         const dawnEl = document.getElementById('v2-cbd-dawn-overlay');
         if (dawnEl) {
           if (ASSETS.v2?.overlayDawnWindow) dawnEl.src = resolveAssetUrl(ASSETS.v2.overlayDawnWindow);
-          dawnEl.classList.toggle('show', entry.offDutyMinutes >= 1680);
+          dawnEl.classList.toggle('show', entry.offDutyMinutes >= DAY_END_CUTOFF_MIN);
         }
 
         document.getElementById('v2-cbd-btn-next').textContent =
@@ -12191,6 +12291,8 @@
           isOvernight,
           isEarlyFinish,
           income: v2.today.income,
+          stallIncome: v2.today.stallIncome || 0,
+          parttimeIncome: v2.today.parttimeIncome || 0,
           cost: v2.today.cost,
           sideJobCount: v2.today.sideJobCount
         };
@@ -12220,13 +12322,16 @@
         v2.dayClock = getDayStartClock(v2.phase);
         v2.today = {
           income: 0,
+          stallIncome: 0,
+          parttimeIncome: 0,
           cost: 0,
           sideJobCount: 0,
           sideJobMinutes: 0,
           stockVisits: 0,
           stockQualityBonus: 0,
           stallRuns: 0,
-          commuteMinutes: v2.phase === 'cbd' ? CBD_COMMUTE_MIN : 0
+          commuteMinutes: v2.phase === 'cbd' ? CBD_COMMUTE_MIN : 0,
+          earlyRestBuff: entry.offDutyMinutes < 1320
         };
         pendingMorningEvent = maybeRollOvernightIncident(entry.offDutyMinutes, v2.day);
         persistV2();
@@ -12396,23 +12501,49 @@
         const bImg = document.getElementById('wangcai-bubble-img');
         if (bImg) bImg.style.display = 'block';
 
-        const earned = Math.max(calcStallIncome(), state.earnedCoins || 0);
+        const startClockLabel = formatClock(v2.dayClock);
+        const grossEarned = Math.max(calcStallIncome(), state.earnedCoins || 0);
+        const tipsEarned = Math.max(0, state.tipsEarned || 0) + (v2.today.soupBuff?.type === 'tip' ? Math.max(4, state.servedCount || 4) : 0);
+        const matCost = Math.max(12, Math.round(grossEarned * 0.14));
+        const netEarned = Math.max(60, grossEarned + tipsEarned - matCost);
+
         // 首轮出摊收摊进入傍晚（至少 18:00，此后才开放晚间兼职）；后续加摆晚市 +180m
         if (v2.today.stallRuns === 0) {
           v2.dayClock = Math.min(DAY_END_CUTOFF_MIN, Math.max(v2.dayClock + 360, NIGHT_PARTTIME_START_MIN));
         } else {
           v2.dayClock = Math.min(DAY_END_CUTOFF_MIN, v2.dayClock + 180);
         }
-        v2.coins += earned;
-        v2.today.income += earned;
+        v2.coins += netEarned;
+        v2.today.income += grossEarned + tipsEarned;
+        v2.today.stallIncome = (v2.today.stallIncome || 0) + grossEarned + tipsEarned;
+        v2.today.cost += matCost;
         v2.today.stallRuns += 1;
         persistV2();
 
         SoundFX.serveSuccess(2);
         showScreen(null);
-        renderHub();
-        showV2Screen('v2-screen-hub');
-        showToast(`🥞 收摊结算：实收 +¥${earned}（卖出 ${state.servedCount} 份 · 当前 ${formatClock(v2.dayClock)}）`);
+
+        // 弹出专属「出摊结算页」（绝不弹旧版结算页），清清楚楚展示本轮收摊账目
+        const ssEl = document.getElementById('v2-screen-stall-settle');
+        const ssBg = v2.phase === 'cbd' ? ASSETS.v2.settleStallPlaza : ASSETS.v2.settleStallOldstreet;
+        if (ssEl && ssBg) ssEl.style.backgroundImage = `url('${resolveAssetUrl(ssBg)}')`;
+        if (els.toast) els.toast.classList.remove('show');
+
+        document.getElementById('v2-ss-day-badge').textContent = `🥞 第 ${v2.day} 天 · 出摊结算`;
+        document.getElementById('v2-ss-time-badge').textContent = `${startClockLabel} → ${formatClock(v2.dayClock)}`;
+        document.getElementById('v2-ss-title').textContent = v2.phase === 'cbd'
+          ? '写字楼收摊了，擦把汗数数零钱盒'
+          : '老街收摊了，数数铁皮零钱盒';
+        const servedCnt = Math.max(state.servedCount || 0, Math.round(grossEarned / 18));
+        document.getElementById('v2-ss-grid').innerHTML = `
+          <div class="v2-ledger-cell"><span>卖出煎饼</span><b>${servedCnt} 份</b></div>
+          <div class="v2-ledger-cell"><span>营业收入</span><b class="pos">+¥${grossEarned}</b></div>
+          <div class="v2-ledger-cell"><span>顾客小费</span><b class="pos">+¥${tipsEarned}</b></div>
+          <div class="v2-ledger-cell"><span>原料消耗</span><b class="neg">-¥${matCost}</b></div>
+        `;
+        document.getElementById('v2-ss-total-label').textContent = `本轮净赚（总存款 ¥${v2.coins}）`;
+        document.getElementById('v2-ss-total-val').textContent = `+¥${netEarned}`;
+        showV2Screen('v2-screen-stall-settle');
       }
 
       function bindV2Events() {
@@ -12436,6 +12567,11 @@
             renderHub();
             showV2Screen('v2-screen-hub');
           }
+        });
+        document.getElementById('v2-ss-btn-ok').addEventListener('click', () => {
+          SoundFX.click();
+          renderHub();
+          showV2Screen('v2-screen-hub');
         });
         document.getElementById('v2-ev-btn-next').addEventListener('click', () => {
           SoundFX.click();
