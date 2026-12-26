@@ -3782,6 +3782,320 @@
     }
     .v2-cbd-bill-btn.is-shaking { animation: v2BillShake 0.42s ease; }
 
+    /* ===== 阶段二独立页 A：老周批发市场（热区选货 + 抹个零） ===== */
+    .v2-screen.v2-market-scene {
+      padding: 0;
+      justify-content: space-between;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .v2-market-top {
+      position: relative;
+      z-index: 6;
+      padding: calc(var(--safe-top) + 8px) 10px 8px;
+      background: linear-gradient(180deg, rgba(16, 10, 6, 0.88) 0%, rgba(16, 10, 6, 0.52) 78%, transparent 100%);
+    }
+    .v2-market-board {
+      margin-top: 5px;
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: rgba(24, 34, 26, 0.88);
+      border: 1px solid rgba(255, 224, 152, 0.36);
+      font-size: 10.5px;
+      color: #f4ead2;
+      line-height: 1.4;
+    }
+    .v2-market-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+    @keyframes v2HotspotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 214, 112, 0.55), inset 0 0 12px rgba(255, 220, 130, 0.2); }
+      50% { box-shadow: 0 0 0 7px rgba(255, 214, 112, 0), inset 0 0 18px rgba(255, 220, 130, 0.38); }
+    }
+    .v2-hotspot {
+      position: absolute;
+      pointer-events: auto;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 224, 132, 0.78);
+      background: rgba(255, 212, 120, 0.12);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4px;
+      animation: v2HotspotPulse 2.2s infinite ease-in-out;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .v2-hotspot:active { transform: scale(0.96); background: rgba(255, 212, 120, 0.28); }
+    .v2-hotspot-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(26, 14, 7, 0.88);
+      border: 1px solid rgba(255, 218, 142, 0.65);
+      color: #ffeaad;
+      font-size: 10px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .v2-market-dock {
+      position: relative;
+      z-index: 6;
+      padding: 16px 10px calc(var(--safe-bottom) + 10px);
+      background: linear-gradient(180deg, rgba(16, 10, 6, 0) 0%, rgba(18, 11, 7, 0.86) 24%, rgba(16, 10, 6, 0.96) 100%);
+    }
+    .v2-zhou-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .v2-zhou-bubble {
+      flex: 1;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #f6e7cf;
+      background: rgba(42, 26, 16, 0.86);
+      border: 1px solid rgba(255, 212, 145, 0.3);
+      border-radius: 10px;
+      padding: 6px 9px;
+    }
+    .v2-market-pay-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 7px;
+    }
+    .v2-market-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 218, 162, 0.14);
+      margin-bottom: 7px;
+    }
+    .v2-qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .v2-qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 214, 145, 0.5);
+      background: rgba(255, 196, 86, 0.2);
+      color: #ffebb6;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .v2-qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* ===== 阶段二独立页 B：改车工坊（三轮车逐件升级 + 0.7s 施工动效 + 长按对比原车） ===== */
+    .v2-screen.v2-workshop-scene {
+      padding: 0;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #1a120d;
+    }
+    .v2-workshop-backdrop {
+      position: absolute;
+      inset: -14px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px) brightness(0.42) saturate(0.92);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .v2-workshop-top {
+      position: relative;
+      z-index: 5;
+      padding: calc(var(--safe-top) + 8px) 10px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(180deg, rgba(14, 9, 6, 0.85) 0%, transparent 100%);
+    }
+    .v2-compare-btn {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 220, 152, 0.65);
+      background: rgba(44, 28, 18, 0.88);
+      color: #ffeaad;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+    }
+    .v2-compare-btn.holding {
+      background: #c96424;
+      color: #fff;
+      border-color: #fff0b8;
+    }
+    .v2-workshop-stage {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px 12px;
+    }
+    .v2-cart-wrap {
+      position: relative;
+      width: 92%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v2-cart-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.65));
+      transition: opacity 0.18s ease, transform 0.2s ease;
+      user-select: none;
+      pointer-events: none;
+    }
+    .v2-cart-compare-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+    .v2-cart-wrap.is-comparing .v2-cart-img { opacity: 0.14; }
+    .v2-cart-wrap.is-comparing .v2-cart-compare-layer { opacity: 0.96; }
+    .v2-compare-pill {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(20, 12, 8, 0.85);
+      border: 1px solid #ffd884;
+      color: #ffe8a8;
+      font-size: 11px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+    .v2-cart-wrap.is-comparing .v2-compare-pill { opacity: 1; }
+    @keyframes v2CartShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-5px, -3px, 0) rotate(-1deg); }
+      45% { transform: translate3d(5px, 2px, 0) rotate(1deg); }
+      70% { transform: translate3d(-3px, 1px, 0); }
+    }
+    .v2-cart-wrap.is-upgrading { animation: v2CartShake 0.45s ease; }
+    .v2-upgrade-fx {
+      position: absolute;
+      width: 185px;
+      height: 185px;
+      transform: translate(-50%, -50%) scale(0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+    @keyframes v2BurstPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(-18deg); }
+      28% { opacity: 1; transform: translate(-50%, -50%) scale(1.12) rotate(8deg); }
+      72% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.0) rotate(16deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25) rotate(28deg); }
+    }
+    .v2-upgrade-fx.play { animation: v2BurstPop 0.72s ease-out forwards; }
+    .v2-upgrade-float {
+      position: absolute;
+      left: 50%;
+      top: 16%;
+      transform: translateX(-50%);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(226, 134, 34, 0.96), rgba(164, 68, 18, 0.96));
+      border: 1.5px solid #fff0b4;
+      color: #fffbeb;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
+    @keyframes v2FloatUp {
+      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.9); }
+      20% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+      80% { opacity: 1; transform: translate(-50%, -14px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -26px) scale(0.98); }
+    }
+    .v2-upgrade-float.play { animation: v2FloatUp 0.95s ease-out forwards; }
+    .v2-workshop-dock {
+      position: relative;
+      z-index: 6;
+      padding: 10px 8px calc(var(--safe-bottom) + 10px);
+      background: linear-gradient(180deg, rgba(22, 14, 9, 0.72) 0%, rgba(18, 11, 7, 0.96) 24%, rgba(14, 9, 6, 0.99) 100%);
+      border-top: 1.5px solid rgba(255, 212, 145, 0.35);
+      border-radius: 16px 16px 0 0;
+    }
+    .v2-parts-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .v2-part-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5px 3px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 216, 152, 0.3);
+      background: rgba(46, 30, 20, 0.88);
+      color: #fff4e0;
+      text-align: center;
+      cursor: pointer;
+    }
+    .v2-part-card:active { transform: scale(0.96); }
+    .v2-part-card.is-max { border-color: #7ee8a8; background: rgba(34, 64, 46, 0.6); }
+    .v2-part-card.is-locked { opacity: 0.6; }
+    .v2-part-card img {
+      width: 44px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 3px;
+    }
+    .v2-part-name { font-size: 9.5px; font-weight: 800; line-height: 1.15; }
+    .v2-part-lv { font-size: 9px; color: #d6bc9d; margin: 2px 0 3px; }
+    .v2-part-price {
+      width: 100%;
+      padding: 3px 2px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #3c9c5c, #277242);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 900;
+    }
+    .v2-part-card.is-max .v2-part-price { background: rgba(126, 232, 168, 0.22); color: #9ff0bf; }
+    .v2-part-card.is-locked .v2-part-price { background: rgba(255, 255, 255, 0.14); color: #d6c2a8; }
+    .v2-part-card.cant-afford .v2-part-price { background: rgba(168, 56, 46, 0.5); color: #ffc8c0; }
+
     /* Day 13 终局落日夕阳病房重逢底图 + 底部 13 天打卡总表抽屉 */
     .v2-screen.v2-ending-reunion {
       padding: 0;
@@ -4870,6 +5184,89 @@
         </div>
       </section>
 
+      <!-- ===== 阶段二独立页 A：老周批发市场 ===== -->
+      <section class="v2-screen v2-market-scene" id="v2-screen-market" aria-label="老周批发市场">
+        <div class="v2-market-top">
+          <div class="v2-header-row" style="margin-bottom:0;">
+            <button class="v2-mini-btn" id="v2-market-back" type="button">⬅ 返回中枢</button>
+            <span class="v2-badge" id="v2-market-day-badge">Day 1 · 老周批发市场</span>
+            <span class="v2-badge" style="color:#ffe28a;" id="v2-market-coins">¥800</span>
+          </div>
+          <div class="v2-market-board" id="v2-market-board">📋 今日行情黑板加载中…</div>
+        </div>
+
+        <div class="v2-market-stage" id="v2-market-hotspots">
+          <button class="v2-hotspot" data-v2-shelf="flour" style="left:15%;top:30%;width:31%;height:12%;" type="button">
+            <span class="v2-hotspot-tag">🌾 面粉区</span>
+          </button>
+          <button class="v2-hotspot" data-v2-shelf="egg" style="left:10%;top:43%;width:25%;height:13%;" type="button">
+            <span class="v2-hotspot-tag">🥚 鸡蛋区</span>
+          </button>
+          <button class="v2-hotspot" data-v2-shelf="veg" style="left:36%;top:44%;width:45%;height:15%;" type="button">
+            <span class="v2-hotspot-tag">🥬 蔬菜区</span>
+          </button>
+          <button class="v2-hotspot" data-v2-shelf="topping" style="left:51%;top:27%;width:45%;height:15%;" type="button">
+            <span class="v2-hotspot-tag">🍘 配料与薄脆</span>
+          </button>
+        </div>
+
+        <div class="v2-market-dock">
+          <div class="v2-zhou-row">
+            <img class="v2-hero-avatar" id="v2-zhou-avatar" src="./assets/v2/npc_zhou_avatar.png?v=v35" alt="老周" draggable="false" />
+            <div class="v2-zhou-bubble">
+              <div style="font-size:10px;color:#ffd782;margin-bottom:2px;">老周（好感 <b id="v2-market-favor">0</b>）</div>
+              <div id="v2-zhou-speech">“点上方货架挑货吧！挑完拿电子秤称重结账。”</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#e6cfa8;margin-bottom:6px;">
+            <span id="v2-market-basket-summary">已选 0 件</span>
+            <span>实付：<b id="v2-market-total" style="color:#ffe28a;">¥0</b> <span id="v2-market-discount-tag" style="color:#8ff0b6;"></span></span>
+          </div>
+          <div class="v2-market-pay-row">
+            <button class="v2-mini-btn" id="v2-btn-haggle" type="button" style="padding:9px 8px;font-size:12px;">🤝 抹个零？</button>
+            <button class="v2-startup-choose-btn" id="v2-btn-market-checkout" type="button" style="padding:9px 10px;">✅ 结账离开（+45m）</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="v2-modal-backdrop" id="v2-market-shelf-modal" aria-hidden="true">
+        <div class="v2-modal-box">
+          <div class="v2-header-row">
+            <b style="font-size:14.5px;color:#ffe29c;" id="v2-shelf-title">货架选购</b>
+            <button class="v2-mini-btn" id="v2-shelf-close" type="button">✕ 完成</button>
+          </div>
+          <div id="v2-shelf-list"></div>
+        </div>
+      </div>
+
+      <!-- ===== 阶段二独立页 B：改车工坊 ===== -->
+      <section class="v2-screen v2-workshop-scene" id="v2-screen-workshop" aria-label="改车工坊">
+        <div class="v2-workshop-backdrop" id="v2-workshop-backdrop"></div>
+        <div class="v2-workshop-top">
+          <button class="v2-mini-btn" id="v2-workshop-back" type="button">⬅ 返回</button>
+          <span class="v2-badge" style="font-size:12px;">🛠️ 改车工坊 · <b id="v2-workshop-coins">¥800</b></span>
+          <button class="v2-compare-btn" id="v2-btn-compare-orig" type="button">👁️ 长按对比原车</button>
+        </div>
+
+        <div class="v2-workshop-stage">
+          <div class="v2-cart-wrap" id="v2-cart-wrap">
+            <img class="v2-cart-img" id="v2-cart-current-img" src="./assets/v2/cart_tricycle_base.png?v=v35" alt="当前三轮餐车" draggable="false" />
+            <img class="v2-cart-compare-layer" id="v2-cart-orig-img" src="./assets/v2/cart_tricycle_base.png?v=v35" alt="原车状态" draggable="false" />
+            <div class="v2-compare-pill">Day 1 破旧原车状态</div>
+            <img class="v2-upgrade-fx" id="v2-upgrade-fx-img" src="./assets/v2/fx_upgrade_burst.png?v=v35" alt="" draggable="false" />
+            <div class="v2-upgrade-float" id="v2-upgrade-float-text"></div>
+          </div>
+        </div>
+
+        <div class="v2-workshop-dock">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#e3cba9;margin-bottom:7px;">
+            <b>逐个配件升级（点击立即施工）</b>
+            <span id="v2-workshop-tier-label">当前阶段：Lv.1 破旧木斗三轮</span>
+          </div>
+          <div class="v2-parts-grid" id="v2-parts-grid"></div>
+        </div>
+      </section>
+
       <div class="v2-modal-backdrop" id="v2-modal-upgrade" aria-hidden="true">
         <div class="v2-modal-box">
           <div class="v2-header-row">
@@ -5004,7 +5401,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v34';
+    const ASSET_VER = 'v35';
 
     /**
      * =====================================================================
@@ -5133,7 +5530,19 @@
         propMedicalBill: './assets/v2/prop_medical_bill.png',
         overlayDawnWindow: './assets/v2/overlay_dawn_window.png',
         cbdSettlementAlone: './assets/v2/settlement_alone_cbd.jpg',
-        endingReunion: './assets/v2/ending_reunion.jpg'
+        endingReunion: './assets/v2/ending_reunion.jpg',
+        marketShopBg: './assets/v2/market_shop_bg.jpg',
+        npcZhouAvatar: './assets/v2/npc_zhou_avatar.png',
+        upgradeWorkshopBg: './assets/v2/upgrade_workshop_bg.jpg',
+        cartBase: './assets/v2/cart_tricycle_base.png',
+        cartMid: './assets/v2/cart_tricycle_mid.png',
+        cartMax: './assets/v2/cart_tricycle_max.png',
+        fxUpgradeBurst: './assets/v2/fx_upgrade_burst.png',
+        partStove: './assets/v2/part_stove.jpg',
+        partSlots: './assets/v2/part_slots.jpg',
+        partCanopy: './assets/v2/part_canopy.jpg',
+        partChassis: './assets/v2/part_chassis.jpg',
+        partCounter: './assets/v2/part_counter.jpg'
       },
 
       // 游玩界面夜市竖屏背景图
@@ -9305,6 +9714,13 @@
         ASSETS.v2.overlayDawnWindow,
         ASSETS.v2.cbdSettlementAlone,
         ASSETS.v2.endingReunion,
+        ASSETS.v2.marketShopBg,
+        ASSETS.v2.npcZhouAvatar,
+        ASSETS.v2.upgradeWorkshopBg,
+        ASSETS.v2.cartBase,
+        ASSETS.v2.cartMid,
+        ASSETS.v2.cartMax,
+        ASSETS.v2.fxUpgradeBurst,
         ASSETS.wifeAvatar,
         ASSETS.dogAvatar
       ].filter(Boolean);
@@ -9605,6 +10021,8 @@
             slotCount: 4,
             hasRainCover: false,
             hasWarmer: false,
+            chassisLevel: 1,
+            hasStainlessCounter: false,
             batterTier: 'basic'
           },
           npcZhouFavor: 0,
@@ -9613,6 +10031,7 @@
             cost: 0,
             sideJobCount: 0,
             stockVisits: 0,
+            stockQualityBonus: 0,
             stallRuns: 0,
             commuteMinutes: 0
           },
@@ -9638,9 +10057,11 @@
             dayLogs: Array.isArray(p.dayLogs) ? p.dayLogs : [],
             stallUpgrades: {
               stoveCount: Number(p.stallUpgrades?.stoveCount) >= 2 ? 2 : 1,
-              slotCount: Number(p.stallUpgrades?.slotCount) >= 8 ? 8 : 4,
+              slotCount: Number(p.stallUpgrades?.slotCount) >= 8 ? 8 : (Number(p.stallUpgrades?.slotCount) >= 6 ? 6 : 4),
               hasRainCover: Boolean(p.stallUpgrades?.hasRainCover),
               hasWarmer: Boolean(p.stallUpgrades?.hasWarmer),
+              chassisLevel: Number(p.stallUpgrades?.chassisLevel) >= 2 ? 2 : 1,
+              hasStainlessCounter: Boolean(p.stallUpgrades?.hasStainlessCounter),
               batterTier: p.stallUpgrades?.batterTier === 'golden' ? 'golden' : 'basic'
             },
             npcZhouFavor: Math.max(0, Number(p.npcZhouFavor) || 0),
@@ -9649,6 +10070,7 @@
               cost: Math.max(0, Number(p.today?.cost) || 0),
               sideJobCount: Math.max(0, Number(p.today?.sideJobCount) || 0),
               stockVisits: Math.max(0, Number(p.today?.stockVisits) || 0),
+              stockQualityBonus: Math.max(0, Number(p.today?.stockQualityBonus) || 0),
               stallRuns: Math.max(0, Number(p.today?.stallRuns) || 0),
               commuteMinutes: phase === 'cbd' ? CBD_COMMUTE_MIN : 0
             },
@@ -9666,12 +10088,296 @@
       }
 
       function showV2Screen(id) {
-        ['v2-screen-title', 'v2-screen-startup', 'v2-screen-hub', 'v2-screen-cbd-settle', 'v2-screen-ending'].forEach(sid => {
+        ['v2-screen-title', 'v2-screen-startup', 'v2-screen-hub', 'v2-screen-market', 'v2-screen-workshop', 'v2-screen-cbd-settle', 'v2-screen-ending'].forEach(sid => {
           const el = document.getElementById(sid);
           if (el) el.classList.toggle('active', sid === id);
         });
         const retBtn = document.getElementById('v2-btn-return-hub');
         if (retBtn) retBtn.classList.toggle('show', id === null);
+      }
+
+      /* ===== 阶段二独立页 A：老周批发市场数据与交互 ===== */
+      const MARKET_SHELVES = {
+        flour: {
+          title: '🌾 面粉区 · 挑面糊底料',
+          items: [
+            { id: 'flour_std', name: '普通面粉', basePrice: 15, bonus: 15, desc: '老街经典白面，稳妥够用', unlockDay: 1 },
+            { id: 'flour_gold', name: 'CBD 黄金杂粮粉', basePrice: 32, bonus: 42, desc: 'Day 7 后解锁 · 谷物香气，高客单溢价', unlockDay: 7 }
+          ]
+        },
+        egg: {
+          title: '🥚 鸡蛋区 · 品相与成本权衡',
+          items: [
+            { id: 'egg_std', name: '普通散蛋', basePrice: 12, bonus: 14, desc: '常规红壳鸡蛋，性价比均衡', unlockDay: 1 },
+            { id: 'egg_farm', name: '农家土蛋', basePrice: 22, bonus: 30, desc: '蛋黄橙红浓香，熟客好评加分', unlockDay: 1 },
+            { id: 'egg_cracked', name: '破壳特价蛋', basePrice: 6, bonus: 8, desc: '⚠️ 品相偏次：15% 概率损 1 份，但极省钱', unlockDay: 1, risky: true }
+          ]
+        },
+        veg: {
+          title: '🥬 蔬菜区 · 现采生鲜',
+          items: [
+            { id: 'veg_std', name: '常规葱菜', basePrice: 10, bonus: 12, desc: '新鲜小葱与家常叶菜', unlockDay: 1 },
+            { id: 'veg_premium', name: '精品生菜', basePrice: 18, bonus: 26, desc: '清脆无损精品生菜，口碑加成', unlockDay: 1 }
+          ]
+        },
+        topping: {
+          title: '🍘 配料与薄脆区 · 灵魂脆香与包装',
+          items: [
+            { id: 'crispy_std', name: '常规薄脆', basePrice: 12, bonus: 16, desc: '现炸酥脆油条薄脆', unlockDay: 1 },
+            { id: 'box_blackgold', name: '黑金写字楼包装盒', basePrice: 28, bonus: 45, desc: 'Day 7 后解锁 · CBD 白领专属体面包装', unlockDay: 7 }
+          ]
+        }
+      };
+
+      const MARKET_FLUCTUATIONS = [
+        { itemId: 'egg_farm', mult: 1.2, text: '📈 农家土蛋 +20%' },
+        { itemId: 'crispy_std', mult: 0.7, text: '📉 常规薄脆清仓 -30%' },
+        { itemId: 'veg_premium', mult: 0.8, text: '📉 精品生菜直降 -20%' },
+        { itemId: 'flour_std', mult: 1.15, text: '📈 普通面粉小涨 +15%' },
+        { itemId: 'flour_gold', mult: 0.85, text: '📉 黄金杂粮粉特惠 -15%' },
+        { itemId: 'egg_std', mult: 0.85, text: '📉 普通散蛋让利 -15%' }
+      ];
+
+      let marketSession = { mods: {}, alerts: [], basket: {}, discount: 0, haggled: false, activeShelf: 'flour' };
+
+      function getMarketItemPrice(item) {
+        const mult = marketSession.mods[item.id] || 1;
+        return Math.max(3, Math.round(item.basePrice * mult));
+      }
+
+      function getMarketBasketStats() {
+        let qty = 0;
+        let rawTotal = 0;
+        let bonusTotal = 0;
+        Object.values(MARKET_SHELVES).forEach(shelf => {
+          shelf.items.forEach(item => {
+            const c = marketSession.basket[item.id] || 0;
+            if (c > 0) {
+              qty += c;
+              rawTotal += getMarketItemPrice(item) * c;
+              bonusTotal += item.bonus * c;
+            }
+          });
+        });
+        const finalTotal = Math.max(0, rawTotal - marketSession.discount);
+        return { qty, rawTotal, finalTotal, bonusTotal };
+      }
+
+      function openMarketScene() {
+        const scr = document.getElementById('v2-screen-market');
+        if (scr && ASSETS.v2?.marketShopBg) {
+          scr.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.v2.marketShopBg)}')`;
+        }
+        const shuffled = [...MARKET_FLUCTUATIONS].sort(() => Math.random() - 0.5).slice(0, 2);
+        const mods = {};
+        shuffled.forEach(a => { mods[a.itemId] = a.mult; });
+        marketSession = { mods, alerts: shuffled, basket: {}, discount: 0, haggled: false, activeShelf: 'flour' };
+
+        document.getElementById('v2-market-day-badge').textContent = `Day ${v2.day} · 老周批发市场`;
+        document.getElementById('v2-market-board').innerHTML =
+          `📋 今日黑板行情：<b>${shuffled.map(a => a.text).join('  ·  ')}</b>`;
+        document.getElementById('v2-zhou-speech').textContent =
+          '“老弟来啦！点上面四个货架挑货，挑完咱们上电子秤算账，熟客还能抹个零！”';
+        renderMarketDock();
+        showV2Screen('v2-screen-market');
+      }
+
+      function renderMarketDock() {
+        const stats = getMarketBasketStats();
+        document.getElementById('v2-market-coins').textContent = `¥${v2.coins}`;
+        document.getElementById('v2-market-favor').textContent = String(v2.npcZhouFavor);
+        document.getElementById('v2-market-basket-summary').textContent = `已选 ${stats.qty} 件`;
+        document.getElementById('v2-market-total').textContent = `¥${stats.finalTotal}`;
+        document.getElementById('v2-market-discount-tag').textContent =
+          marketSession.discount > 0 ? `(已抹零 -¥${marketSession.discount})` : '';
+        const hBtn = document.getElementById('v2-btn-haggle');
+        hBtn.disabled = marketSession.haggled || stats.rawTotal < 15;
+        hBtn.textContent = marketSession.haggled ? '已议价' : '🤝 抹个零？';
+      }
+
+      function openMarketShelfModal(shelfKey) {
+        const shelf = MARKET_SHELVES[shelfKey];
+        if (!shelf) return;
+        marketSession.activeShelf = shelfKey;
+        document.getElementById('v2-shelf-title').textContent = shelf.title;
+        renderMarketShelfList();
+        document.getElementById('v2-market-shelf-modal').classList.add('open');
+      }
+
+      function renderMarketShelfList() {
+        const shelf = MARKET_SHELVES[marketSession.activeShelf];
+        if (!shelf) return;
+        const listEl = document.getElementById('v2-shelf-list');
+        listEl.innerHTML = shelf.items.map(item => {
+          const locked = v2.day < item.unlockDay;
+          const price = getMarketItemPrice(item);
+          const mult = marketSession.mods[item.id] || 1;
+          const trendHtml = mult > 1.01
+            ? `<span style="color:#ff9085;font-size:10px;margin-left:4px;">↑涨价</span>`
+            : mult < 0.99
+              ? `<span style="color:#8cf0b4;font-size:10px;margin-left:4px;">↓特价</span>`
+              : '';
+          const cnt = marketSession.basket[item.id] || 0;
+          return `
+            <div class="v2-market-item-row" style="${locked ? 'opacity:0.55;' : ''}">
+              <div style="flex:1;min-width:0;">
+                <b style="font-size:12.5px;">${item.name}${trendHtml}</b>
+                <div style="font-size:10px;color:#d6bc9d;margin-top:2px;">${item.desc}</div>
+                <div style="font-size:11px;color:#ffe28a;font-weight:800;margin-top:2px;">
+                  ${locked ? `🔒 Day ${item.unlockDay} 后解锁` : `¥${price} / 份`}
+                </div>
+              </div>
+              <div class="v2-qty-ctrl">
+                <button class="v2-qty-btn" data-v2-buy="${item.id}" data-delta="-1" ${locked || cnt <= 0 ? 'disabled' : ''}>-</button>
+                <b style="min-width:18px;text-align:center;font-size:13px;">${cnt}</b>
+                <button class="v2-qty-btn" data-v2-buy="${item.id}" data-delta="1" ${locked ? 'disabled' : ''}>+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* ===== 阶段二独立页 B：改车工坊（5 大配件 + 0.7s 施工动效 + 长按对比原车） ===== */
+      const WORKSHOP_PARTS = [
+        {
+          id: 'stove',
+          name: '灶具铁锅',
+          imgKey: 'partStove',
+          fxPos: { x: '58%', y: '54%' },
+          getLv: u => u.stoveCount >= 2 ? 2 : 1,
+          maxLv: 2,
+          getCost: u => 300,
+          isLocked: () => false,
+          apply: u => { u.stoveCount = 2; },
+          floatText: '✨ 灶台 +1 · 出餐效率 +40%'
+        },
+        {
+          id: 'slots',
+          name: '配料槽位',
+          imgKey: 'partSlots',
+          fxPos: { x: '46%', y: '50%' },
+          getLv: u => u.slotCount >= 8 ? 3 : (u.slotCount >= 6 ? 2 : 1),
+          maxLv: 3,
+          getCost: u => u.slotCount >= 6 ? 350 : 220,
+          isLocked: () => false,
+          apply: u => { u.slotCount = u.slotCount >= 6 ? 8 : 6; },
+          floatText: u => u.slotCount >= 8 ? '✨ 8 槽满配 · 客单上限拉满' : '✨ 6 格不锈钢料盒已装好！'
+        },
+        {
+          id: 'canopy',
+          name: '防雨挂灯',
+          imgKey: 'partCanopy',
+          fxPos: { x: '56%', y: '26%' },
+          getLv: u => u.hasRainCover ? 2 : 1,
+          maxLv: 2,
+          getCost: () => 200,
+          isLocked: () => false,
+          apply: u => { u.hasRainCover = true; },
+          floatText: '✨ 防雨棚 + 暖黄灯串点亮！'
+        },
+        {
+          id: 'chassis',
+          name: '三轮车架',
+          imgKey: 'partChassis',
+          fxPos: { x: '26%', y: '68%' },
+          getLv: u => u.chassisLevel >= 2 ? 2 : 1,
+          maxLv: 2,
+          getCost: () => 400,
+          isLocked: () => false,
+          apply: u => { u.chassisLevel = 2; },
+          floatText: '✨ 加固电动减震车架改装完成！'
+        },
+        {
+          id: 'counter',
+          name: '不锈钢台面',
+          imgKey: 'partCounter',
+          fxPos: { x: '66%', y: '64%' },
+          getLv: u => (u.hasStainlessCounter || u.hasWarmer) ? 2 : 1,
+          maxLv: 2,
+          getCost: () => 480,
+          isLocked: () => v2.day < 8,
+          apply: u => { u.hasStainlessCounter = true; u.hasWarmer = true; u.batterTier = 'golden'; },
+          floatText: '✨ CBD 不锈钢台面 · 保温卫生满格！'
+        }
+      ];
+
+      function getCartVisualTier() {
+        const u = v2.stallUpgrades;
+        let pts = 0;
+        if (u.stoveCount >= 2) pts += 1;
+        if (u.slotCount >= 6) pts += 1;
+        if (u.slotCount >= 8) pts += 1;
+        if (u.hasRainCover) pts += 1;
+        if (u.chassisLevel >= 2) pts += 1;
+        if (u.hasStainlessCounter || u.hasWarmer) pts += 2;
+        if (pts >= 4 || u.hasStainlessCounter) return { img: ASSETS.v2.cartMax, label: 'Lv.3 CBD 重载不锈钢旗舰餐车' };
+        if (pts >= 2) return { img: ASSETS.v2.cartMid, label: 'Lv.2 暖灯双锅电动三轮车' };
+        return { img: ASSETS.v2.cartBase, label: 'Lv.1 破旧木斗脚踏三轮车' };
+      }
+
+      function openWorkshopScene() {
+        const bg = document.getElementById('v2-workshop-backdrop');
+        if (bg && ASSETS.v2?.upgradeWorkshopBg) {
+          bg.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.v2.upgradeWorkshopBg)}')`;
+        }
+        const origImg = document.getElementById('v2-cart-orig-img');
+        if (origImg && ASSETS.v2?.cartBase) origImg.src = resolveAssetUrl(ASSETS.v2.cartBase);
+        const fxImg = document.getElementById('v2-upgrade-fx-img');
+        if (fxImg && ASSETS.v2?.fxUpgradeBurst) fxImg.src = resolveAssetUrl(ASSETS.v2.fxUpgradeBurst);
+        renderWorkshop();
+        showV2Screen('v2-screen-workshop');
+      }
+
+      function renderWorkshop() {
+        const u = v2.stallUpgrades;
+        const tier = getCartVisualTier();
+        document.getElementById('v2-workshop-coins').textContent = `¥${v2.coins}`;
+        document.getElementById('v2-workshop-tier-label').textContent = tier.label;
+        const curImg = document.getElementById('v2-cart-current-img');
+        if (curImg && tier.img) curImg.src = resolveAssetUrl(tier.img);
+
+        const grid = document.getElementById('v2-parts-grid');
+        grid.innerHTML = WORKSHOP_PARTS.map(p => {
+          const lv = p.getLv(u);
+          const isMax = lv >= p.maxLv;
+          const locked = !isMax && p.isLocked();
+          const cost = p.getCost(u);
+          const cantAfford = !isMax && !locked && v2.coins < cost;
+          const cls = isMax ? 'is-max' : (locked ? 'is-locked' : (cantAfford ? 'cant-afford' : ''));
+          const priceLabel = isMax ? '已满级' : (locked ? '🔒CBD' : `¥${cost}`);
+          return `
+            <button class="v2-part-card ${cls}" data-v2-part="${p.id}" type="button">
+              <img src="${resolveAssetUrl(ASSETS.v2[p.imgKey])}" alt="${p.name}" draggable="false" />
+              <div class="v2-part-name">${p.name}</div>
+              <div class="v2-part-lv">Lv.${lv}/${p.maxLv}</div>
+              <div class="v2-part-price">${priceLabel}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function triggerWorkshopUpgradeFx(part) {
+        const wrap = document.getElementById('v2-cart-wrap');
+        const fx = document.getElementById('v2-upgrade-fx-img');
+        const fl = document.getElementById('v2-upgrade-float-text');
+        if (wrap) {
+          wrap.classList.remove('is-upgrading');
+          void wrap.offsetWidth;
+          wrap.classList.add('is-upgrading');
+        }
+        if (fx) {
+          fx.style.left = part.fxPos.x;
+          fx.style.top = part.fxPos.y;
+          fx.classList.remove('play');
+          void fx.offsetWidth;
+          fx.classList.add('play');
+        }
+        if (fl) {
+          fl.textContent = typeof part.floatText === 'function' ? part.floatText(v2.stallUpgrades) : part.floatText;
+          fl.classList.remove('play');
+          void fl.offsetWidth;
+          fl.classList.add('play');
+        }
       }
 
       function openTitleScreen() {
@@ -9771,11 +10477,14 @@
         const base = PHASE_META[v2.phase]?.baseIncome || 220;
         let bonus = 0;
         if (u.stoveCount >= 2) bonus += 90;
-        if (u.slotCount >= 8) bonus += 80;
+        if (u.slotCount >= 6) bonus += 40;
+        if (u.slotCount >= 8) bonus += 50;
         if (u.hasRainCover) bonus += 45;
-        if (u.hasWarmer) bonus += 50;
-        if (u.batterTier === 'golden') bonus += 110;
-        if (v2.today.stockVisits > 0) bonus += 40;
+        if (u.chassisLevel >= 2) bonus += 55;
+        if (u.hasStainlessCounter || u.hasWarmer) bonus += 90;
+        if (u.batterTier === 'golden') bonus += 60;
+        if (v2.today.stockQualityBonus > 0) bonus += Math.min(180, v2.today.stockQualityBonus);
+        else if (v2.today.stockVisits > 0) bonus += 40;
         if (v2.startupChoice === 'social') bonus += 35;
         return base + bonus;
       }
@@ -10046,16 +10755,80 @@
         });
 
         document.getElementById('v2-act-market').addEventListener('click', () => {
-          const cost = 60;
-          v2.dayClock += 45;
-          v2.coins -= cost;
-          v2.today.cost += cost;
-          v2.today.stockVisits += 1;
-          v2.npcZhouFavor += 1;
-          persistV2();
           SoundFX.click();
-          showToast(`🧺 批发市场备货完成 +45分钟（-¥${cost}，老周好感 +1）`);
+          openMarketScene();
+        });
+
+        document.getElementById('v2-market-back').addEventListener('click', () => {
+          SoundFX.click();
           renderHub();
+          showV2Screen('v2-screen-hub');
+        });
+        document.getElementById('v2-market-hotspots').addEventListener('click', e => {
+          const hs = e.target.closest('[data-v2-shelf]');
+          if (!hs) return;
+          SoundFX.click();
+          openMarketShelfModal(hs.dataset.v2Shelf);
+        });
+        document.getElementById('v2-shelf-close').addEventListener('click', () => {
+          document.getElementById('v2-market-shelf-modal').classList.remove('open');
+        });
+        document.getElementById('v2-shelf-list').addEventListener('click', e => {
+          const btn = e.target.closest('[data-v2-buy]');
+          if (!btn || btn.disabled) return;
+          const id = btn.dataset.v2Buy;
+          const delta = Number(btn.dataset.delta);
+          const next = Math.max(0, (marketSession.basket[id] || 0) + delta);
+          marketSession.basket[id] = next;
+          SoundFX.click();
+          renderMarketShelfList();
+          renderMarketDock();
+        });
+        document.getElementById('v2-btn-haggle').addEventListener('click', () => {
+          const stats = getMarketBasketStats();
+          if (marketSession.haggled || stats.rawTotal < 15) return;
+          marketSession.haggled = true;
+          const chance = Math.min(0.9, 0.45 + v2.npcZhouFavor * 0.04);
+          if (Math.random() < chance) {
+            const cut = Math.min(stats.rawTotal - 5, 5 + Math.floor(Math.random() * 16));
+            marketSession.discount = Math.max(5, cut);
+            v2.npcZhouFavor += 1;
+            persistV2();
+            SoundFX.upgrade();
+            document.getElementById('v2-zhou-speech').textContent =
+              `“行行行，老熟客给你抹个零！立省 ¥${marketSession.discount}，拿好慢走！”`;
+          } else {
+            SoundFX.wrong();
+            document.getElementById('v2-zhou-speech').textContent =
+              '“哎哟今天菜价进得高，实在抹不动啦，下次多照应你！”';
+          }
+          renderMarketDock();
+        });
+        document.getElementById('v2-btn-market-checkout').addEventListener('click', () => {
+          const stats = getMarketBasketStats();
+          if (stats.qty === 0) {
+            showToast('请先点击上方货架挑选至少 1 件食材！');
+            return;
+          }
+          if (v2.coins < stats.finalTotal) {
+            SoundFX.wrong();
+            showToast(`现金不足（还差 ¥${stats.finalTotal - v2.coins}），请减几件或试着抹个零！`);
+            return;
+          }
+          v2.coins -= stats.finalTotal;
+          v2.dayClock += 45;
+          v2.today.cost += stats.finalTotal;
+          v2.today.stockVisits += 1;
+          v2.today.stockQualityBonus = (v2.today.stockQualityBonus || 0) + stats.bonusTotal;
+          v2.npcZhouFavor += 1;
+          // 破壳特价蛋 15% 损耗提示
+          const crackedCnt = marketSession.basket.egg_cracked || 0;
+          const crackedLost = (crackedCnt > 0 && Math.random() < 0.15);
+          persistV2();
+          SoundFX.serveSuccess(2);
+          showToast(`🧺 老周市场采购完成（-¥${stats.finalTotal}，+45m，好感+1）${crackedLost ? ' · 破壳蛋磕损1份' : ''}`);
+          renderHub();
+          showV2Screen('v2-screen-hub');
         });
 
         document.getElementById('v2-act-stall').addEventListener('click', () => {
@@ -10082,9 +10855,46 @@
         });
 
         document.getElementById('v2-act-upgrade').addEventListener('click', () => {
-          renderUpgradeModal();
-          document.getElementById('v2-modal-upgrade').classList.add('open');
+          SoundFX.click();
+          openWorkshopScene();
         });
+        document.getElementById('v2-workshop-back').addEventListener('click', () => {
+          SoundFX.click();
+          renderHub();
+          showV2Screen('v2-screen-hub');
+        });
+        document.getElementById('v2-parts-grid').addEventListener('click', e => {
+          const btn = e.target.closest('[data-v2-part]');
+          if (!btn) return;
+          const part = WORKSHOP_PARTS.find(p => p.id === btn.dataset.v2Part);
+          if (!part) return;
+          const lv = part.getLv(v2.stallUpgrades);
+          if (lv >= part.maxLv) { showToast(`${part.name}已满级！`); return; }
+          if (part.isLocked()) { SoundFX.wrong(); showToast('🔒 需进入 CBD 阶段（Day 8）后解锁！'); return; }
+          const cost = part.getCost(v2.stallUpgrades);
+          if (v2.coins < cost) { SoundFX.wrong(); showToast(`现金不足（需 ¥${cost}）`); return; }
+
+          v2.coins -= cost;
+          v2.today.cost += cost;
+          part.apply(v2.stallUpgrades);
+          persistV2();
+          SoundFX.upgrade();
+          renderWorkshop();
+          triggerWorkshopUpgradeFx(part);
+        });
+
+        // 长按对比 Day 1 原车
+        const cmpBtn = document.getElementById('v2-btn-compare-orig');
+        const cartWrap = document.getElementById('v2-cart-wrap');
+        const setCompare = on => {
+          if (cmpBtn) cmpBtn.classList.toggle('holding', on);
+          if (cartWrap) cartWrap.classList.toggle('is-comparing', on);
+        };
+        if (cmpBtn) {
+          cmpBtn.addEventListener('pointerdown', e => { e.preventDefault(); setCompare(true); });
+          ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => cmpBtn.addEventListener(ev, () => setCompare(false)));
+        }
+
         document.getElementById('v2-upg-close').addEventListener('click', () => {
           document.getElementById('v2-modal-upgrade').classList.remove('open');
         });
@@ -10148,7 +10958,8 @@
             ['v2-end-hero-avatar', ASSETS.v2?.avatarHero],
             ['v2-cbd-bill-img', ASSETS.v2?.propMedicalBill],
             ['v2-cbd-noodles-prop', ASSETS.v2?.propNoodlesCup],
-            ['v2-cbd-dawn-overlay', ASSETS.v2?.overlayDawnWindow]
+            ['v2-cbd-dawn-overlay', ASSETS.v2?.overlayDawnWindow],
+            ['v2-zhou-avatar', ASSETS.v2?.npcZhouAvatar]
           ];
           mapImgs.forEach(([id, url]) => {
             const el = document.getElementById(id);
