@@ -6038,7 +6038,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v40';
+    const ASSET_VER = 'v41';
 
     /**
      * =====================================================================
@@ -6199,7 +6199,11 @@
         morningAloneDizzy: './assets/v2/morning_alone_dizzy.jpg',
         iconWifeSoupBuff: './assets/v2/icon_wife_soup_buff.png',
         cbdAccidentEvict: './assets/v2/cbd_accident_evict.jpg',
-        cbdAccidentReport: './assets/v2/cbd_accident_report.jpg'
+        cbdAccidentReport: './assets/v2/cbd_accident_report.jpg',
+        day7MidnightDecision: './assets/v2/day7_midnight_decision.jpg',
+        endingPiggybank: './assets/v2/ending_piggybank.jpg',
+        endingNeighbors: './assets/v2/ending_neighbors.jpg',
+        endingCreditcard: './assets/v2/ending_creditcard.jpg'
       },
 
       // 游玩界面夜市竖屏背景图
@@ -10731,7 +10735,7 @@
 
       const STARTUP_OPTIONS = {
         steady: {
-          key: 'steady', routeId: 'route_piggybank', name: '砸开家里的存钱罐',
+          key: 'steady', routeId: 'route_piggybank', endingBgKey: 'endingPiggybank', name: '砸开家里的存钱罐',
           initCoins: 800, dailyCost: 0, patienceBonus: 0,
           desc: '零外债，慢但踏实',
           endingBadge: '🏺 结局一 · 罐子空了，心没空',
@@ -10740,7 +10744,7 @@
           endingEpilogue: '一勺面糊一勺面糊熬过来的干净日子，慢一点，但睡得踏实。'
         },
         social: {
-          key: 'social', routeId: 'route_neighbors', name: '厚着脸皮，找街坊凑',
+          key: 'social', routeId: 'route_neighbors', endingBgKey: 'endingNeighbors', name: '厚着脸皮，找街坊凑',
           initCoins: 1500, dailyCost: 50, patienceBonus: 0.15,
           desc: '熟客耐心+15%，每日回礼 ¥50',
           endingBadge: '🤝 结局二 · 整条老街，都是后盾',
@@ -10749,7 +10753,7 @@
           endingEpilogue: '你平时给别人留的那点热乎气，到最难那天，全都回到你身上了。'
         },
         risk: {
-          key: 'risk', routeId: 'route_creditcard', name: '刷爆手里的信用卡',
+          key: 'risk', routeId: 'route_creditcard', endingBgKey: 'endingCreditcard', name: '刷爆手里的信用卡',
           initCoins: 3000, dailyCost: 180, patienceBonus: 0,
           desc: '每日需还账单 ¥180',
           endingBadge: '💳 结局三 · 账慢慢还，人先回来',
@@ -11139,7 +11143,13 @@
 
       function enterNextDayOrMorningEvent() {
         if (v2.day >= 8 && !v2.startupChoice) {
-          // Day 7 确诊住院深夜 -> 弹出辗转难眠后的筹钱三选一
+          // Day 7 确诊住院深夜 -> 挂载医院走廊深夜抉择底图并弹出筹钱三选一
+          const decEl = document.getElementById('v2-screen-startup');
+          if (decEl && ASSETS.v2?.day7MidnightDecision) {
+            decEl.style.backgroundImage = `linear-gradient(180deg, rgba(16,12,10,0.72) 0%, rgba(16,12,10,0.42) 38%, rgba(12,8,6,0.88) 100%), url('${resolveAssetUrl(ASSETS.v2.day7MidnightDecision)}')`;
+            decEl.style.backgroundSize = 'cover';
+            decEl.style.backgroundPosition = 'center top';
+          }
           showV2Screen('v2-screen-startup');
           return;
         }
@@ -12013,11 +12023,12 @@
 
       function renderEndingScreen() {
         if (els.toast) els.toast.classList.remove('show');
-        const endEl = document.getElementById('v2-screen-ending');
-        if (endEl && ASSETS.v2?.endingReunion) {
-          endEl.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.v2.endingReunion)}')`;
-        }
         const sCfg = STARTUP_OPTIONS[v2.startupChoice] || STARTUP_OPTIONS.steady;
+        const endEl = document.getElementById('v2-screen-ending');
+        const endBg = ASSETS.v2?.[sCfg.endingBgKey] || ASSETS.v2?.endingReunion;
+        if (endEl && endBg) {
+          endEl.style.backgroundImage = `url('${resolveAssetUrl(endBg)}')`;
+        }
         v2.endingRoute = sCfg.routeId;
         const unlocked = recordUnlockedEnding(sCfg.routeId);
         persistV2();
@@ -12321,6 +12332,12 @@
             renderEndingScreen();
             showV2Screen('v2-screen-ending');
           } else if (v2.day >= 8 && !v2.startupChoice) {
+            const decEl = document.getElementById('v2-screen-startup');
+            if (decEl && ASSETS.v2?.day7MidnightDecision) {
+              decEl.style.backgroundImage = `linear-gradient(180deg, rgba(16,12,10,0.72) 0%, rgba(16,12,10,0.42) 38%, rgba(12,8,6,0.88) 100%), url('${resolveAssetUrl(ASSETS.v2.day7MidnightDecision)}')`;
+              decEl.style.backgroundSize = 'cover';
+              decEl.style.backgroundPosition = 'center top';
+            }
             showV2Screen('v2-screen-startup');
           } else {
             renderHub();
