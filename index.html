@@ -686,9 +686,32 @@
       cursor: pointer;
       pointer-events: auto;
     }
+    /* 1 铁板（老街默认 stoveCount === 1）精准扣合左侧铸铁锅，升级双锅后激活右侧锅位 */
+    .griddles-row.count-1 .griddle-slot { left: 28.5%; top: 52%; width: 35%; }
     /* 2 铁板精准对齐新底图左右铸铁锅中心 (28.5%, 71.5%)，画布垂直中心 55% */
     .griddles-row.count-2 .griddle-slot[data-griddle="0"] { left: 28.5%; }
     .griddles-row.count-2 .griddle-slot[data-griddle="1"] { left: 71.5%; }
+    .griddle-cook-bar {
+      width: 78%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(20, 12, 7, 0.72);
+      border: 1px solid rgba(255, 224, 152, 0.35);
+      overflow: hidden;
+      margin-top: 2px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .griddle-cook-bar.active { opacity: 1; }
+    .griddle-cook-fill {
+      height: 100%;
+      width: 0%;
+      background: #f5d061;
+      transition: width 0.08s linear, background-color 0.18s ease;
+    }
+    .griddle-cook-fill.is-golden { background: #4cd97b; }
+    .griddle-cook-fill.is-warn { background: #ff7b29; }
+    .griddle-cook-fill.is-burnt { background: #d62828; }
 
     /* 3 铁板升级态均分不锈钢炉台 */
     .griddles-row.count-3 .griddle-slot { width: 28%; top: 52%; }
@@ -4262,6 +4285,140 @@
       margin: 8px 0 12px;
     }
 
+    /* ===== 阶段三情绪视觉层：旺财讨食/招客高峰 & 老街/CBD 氛围层 ===== */
+    #v2-atmosphere-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      overflow: hidden;
+    }
+    #v2-atmosphere-layer.atmo-dusk {
+      opacity: 1;
+      background: linear-gradient(180deg, rgba(24, 28, 48, 0.34) 0%, rgba(255, 174, 72, 0.1) 42%, transparent 72%);
+    }
+    #v2-atmosphere-layer.atmo-cbd {
+      opacity: 1;
+      background: linear-gradient(180deg, rgba(16, 30, 52, 0.44) 0%, rgba(36, 58, 86, 0.24) 44%, transparent 74%);
+    }
+    .v2-commuter-stream {
+      position: absolute;
+      top: 19%;
+      left: -30%;
+      width: 160%;
+      height: 16%;
+      display: none;
+      align-items: flex-end;
+      gap: 34px;
+      opacity: 0.36;
+    }
+    #v2-atmosphere-layer.atmo-cbd .v2-commuter-stream {
+      display: flex;
+      animation: cbdCommuterPass 6.5s linear infinite;
+    }
+    .v2-commuter-sil {
+      width: 24px;
+      height: 52px;
+      border-radius: 12px 12px 2px 2px;
+      background: linear-gradient(180deg, #1b2d44 0%, #0e1826 100%);
+      flex-shrink: 0;
+    }
+    @keyframes cbdCommuterPass {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-35%); }
+    }
+    #v2-zhou-cameo {
+      position: absolute;
+      left: 6%;
+      top: 23%;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+    }
+    #v2-zhou-cameo.show {
+      opacity: 0.88;
+      transform: translateX(0);
+    }
+    #v2-zhou-cameo img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 224, 152, 0.55);
+      filter: brightness(0.76) saturate(0.75);
+    }
+    #v2-zhou-cameo span {
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: rgba(14, 18, 28, 0.82);
+      color: #dce6f2;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    #wangcai-stall-widget {
+      position: absolute;
+      left: 2%;
+      top: 29%;
+      z-index: 26;
+      width: 82px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.35s ease;
+    }
+    #wangcai-stall-widget.show { display: flex; }
+    #wangcai-stall-widget:active { transform: scale(0.94); }
+    .wangcai-bubble-img {
+      width: 52px;
+      height: 48px;
+      object-fit: contain;
+      margin-bottom: -6px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+      animation: wangcaiBob 1.5s ease-in-out infinite;
+    }
+    .wangcai-dog-img {
+      width: 86px;
+      height: 86px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+    }
+    @keyframes wangcaiBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes wangcaiBoostPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(255, 212, 92, 0.85)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 22px rgba(255, 232, 130, 1)); }
+    }
+    #wangcai-stall-widget.is-boost .wangcai-dog-img {
+      animation: wangcaiBoostPulse 1.1s ease-in-out infinite;
+    }
+    #wangcai-boost-pill {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--safe-top) + 46px);
+      transform: translateX(-50%);
+      z-index: 35;
+      display: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(242, 168, 38, 0.94), rgba(196, 98, 22, 0.94));
+      border: 1.5px solid #fff0b4;
+      color: #fffef5;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+    #wangcai-boost-pill.show { display: inline-flex; align-items: center; gap: 4px; }
+
     /* Day 13 终局落日夕阳病房重逢底图 + 底部 13 天打卡总表抽屉 */
     .v2-screen.v2-ending-reunion {
       padding: 0;
@@ -4688,6 +4845,23 @@
   <div id="app-viewport">
     <div id="game-shell">
       <div id="bg-custom-layer"></div>
+      <div id="v2-atmosphere-layer" aria-hidden="true">
+        <div class="v2-commuter-stream">
+          <div class="v2-commuter-sil"></div><div class="v2-commuter-sil" style="height:46px;"></div>
+          <div class="v2-commuter-sil" style="height:56px;"></div><div class="v2-commuter-sil" style="height:48px;"></div>
+          <div class="v2-commuter-sil" style="height:54px;"></div><div class="v2-commuter-sil" style="height:44px;"></div>
+          <div class="v2-commuter-sil" style="height:52px;"></div><div class="v2-commuter-sil" style="height:47px;"></div>
+        </div>
+      </div>
+      <div id="v2-zhou-cameo" aria-hidden="true">
+        <img id="v2-zhou-cameo-img" src="./assets/v2/npc_zhou_avatar.png?v=v37" alt="老周剪影" draggable="false" />
+        <span id="v2-zhou-cameo-text">老周远远点了点头</span>
+      </div>
+      <div id="wangcai-boost-pill">🐶 旺财招客高峰 <span id="wangcai-boost-sec">35</span>s</div>
+      <div id="wangcai-stall-widget" role="button" tabindex="0" title="喂旺财吃原味煎饼皮">
+        <img class="wangcai-bubble-img" id="wangcai-bubble-img" src="./assets/v2/bubble_bone.png?v=v37" alt="原味无盐" draggable="false" />
+        <img class="wangcai-dog-img" id="wangcai-dog-img" src="./assets/v2/wangcai_begging.png?v=v37" alt="旺财" draggable="false" />
+      </div>
       <div id="counter-baffle-layer"></div>
       <div class="lantern-bar"></div>
       <canvas id="fx-canvas"></canvas>
@@ -5616,7 +5790,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v36';
+    const ASSET_VER = 'v37';
 
     /**
      * =====================================================================
@@ -5761,7 +5935,18 @@
         parttimeHubBg: './assets/v2/parttime_hub_bg.jpg',
         cardDelivery: './assets/v2/card_delivery.jpg',
         cardWarehouse: './assets/v2/card_warehouse.jpg',
-        cardHelper: './assets/v2/card_helper.jpg'
+        cardHelper: './assets/v2/card_helper.jpg',
+        batterGoldenRaw: './assets/v2/batter_golden_raw.png',
+        batterGoldenPerfect: './assets/v2/batter_golden_perfect.png',
+        batterGoldenBurnt: './assets/v2/batter_golden_burnt.png',
+        wangcaiBegging: './assets/v2/wangcai_begging.png',
+        wangcaiHappyBoost: './assets/v2/wangcai_happy_boost.png',
+        bubbleEgg: './assets/v2/bubble_egg.png',
+        bubbleCrispy: './assets/v2/bubble_crispy.png',
+        bubbleSauce: './assets/v2/bubble_sauce.png',
+        bubbleScallion: './assets/v2/bubble_scallion.png',
+        bubbleBone: './assets/v2/bubble_bone.png',
+        bubbleAngry: './assets/v2/bubble_angry.png'
       },
 
       // 游玩界面夜市竖屏背景图
@@ -6831,7 +7016,25 @@
      * =====================================================================
      */
     function getCartTier() { return UPGRADE_CONFIG[0].getValue(saveData.upgrades.cart); }
-    function getGriddleCount() { return UPGRADE_CONFIG[1].getValue(saveData.upgrades.griddles); }
+    function getGriddleCount() {
+      if (state.v2ShiftActive && window.V2_CORE) {
+        return window.V2_CORE.getState().stallUpgrades?.stoveCount >= 2 ? 2 : 1;
+      }
+      return UPGRADE_CONFIG[1].getValue(saveData.upgrades.griddles);
+    }
+    function isGoldenBatterActive() {
+      if (!state.v2ShiftActive || !window.V2_CORE) return false;
+      const v2s = window.V2_CORE.getState();
+      return Boolean(v2s.stallUpgrades?.batterTier === 'golden' || v2s.today?.hasGoldenFlour);
+    }
+    function getBatterUrlForState(cookState) {
+      if (isGoldenBatterActive()) {
+        if (cookState === 'raw') return ASSETS.v2.batterGoldenRaw;
+        if (cookState === 'burnt') return ASSETS.v2.batterGoldenBurnt;
+        return ASSETS.v2.batterGoldenPerfect;
+      }
+      return ASSETS.batterStates?.[cookState] || ASSETS.ingredients.batter.layerImg;
+    }
     function getPatienceMultiplier() {
       return UPGRADE_CONFIG[2].getValue(saveData.upgrades.patience) * (state.marketStrategy?.patienceMult || 1);
     }
@@ -6917,6 +7120,10 @@
     }
 
     function getCookThresholds() {
+      if (isGoldenBatterActive()) {
+        // 黄金杂粮面糊：更窄的高风险熟化窗口 + 完美高溢价
+        return { golden: 2.2, warn: 4.6, burnt: 5.6 };
+      }
       const upgraded = (saveData.upgrades?.griddles || 1) >= 2;
       return upgraded
         ? { golden: 2.0, warn: 8.8, burnt: 10.5 }
@@ -7408,7 +7615,7 @@
 
     function renderPancakeLayerHtml(ingId, cookState = 'golden') {
       if (ingId === 'batter') {
-        const stateUrl = ASSETS.batterStates?.[cookState] || ASSETS.ingredients.batter.layerImg;
+        const stateUrl = getBatterUrlForState(cookState);
         if (stateUrl) {
           return `<div class="p-layer is-batter"><img data-batter-img="1" src="${resolveAssetUrl(stateUrl)}" alt="batter-${cookState}" draggable="false" /></div>`;
         }
@@ -7465,6 +7672,9 @@
               <div class="pancake-stack">${layersHtml}</div>
               ${g.items.length === 0 ? '<div class="griddle-empty-hint">点下方食材<br/>开始摊饼</div>' : ''}
             </div>
+            <div class="griddle-cook-bar ${g.items.length > 0 ? 'active' : ''}">
+              <div class="griddle-cook-fill ${cState === 'burnt' ? 'is-burnt' : (heatCls === 'heat-warn' ? 'is-warn' : (cState === 'golden' ? 'is-golden' : ''))}" data-cook-fill="${idx}" style="width:${g.items.length > 0 ? Math.min(100, Math.round((g.cookTime / getCookThresholds().burnt) * 100)) : 0}%;"></div>
+            </div>
             <div class="griddle-label">${labelText}</div>
           </div>
         `;
@@ -7490,11 +7700,21 @@
         if (g.cookState === 'golden') steamEl.classList.add('is-golden');
         else if (g.cookState === 'burnt') steamEl.classList.add('is-burnt');
       }
-      if (batterImg && ASSETS.batterStates?.[g.cookState]) {
-        const wantSrc = resolveAssetUrl(ASSETS.batterStates[g.cookState]);
+      if (batterImg) {
+        const wantSrc = resolveAssetUrl(getBatterUrlForState(g.cookState));
         if (!batterImg.src.endsWith(wantSrc.replace('./', ''))) {
           batterImg.src = wantSrc;
         }
+      }
+      const cookBar = slotEl.querySelector('.griddle-cook-bar');
+      const cookFill = slotEl.querySelector(`[data-cook-fill="${idx}"]`);
+      if (cookBar && cookFill) {
+        const hasItems = g.items.length > 0;
+        cookBar.classList.toggle('active', hasItems);
+        const th = getCookThresholds();
+        const pct = hasItems ? Math.min(100, Math.round((g.cookTime / th.burnt) * 100)) : 0;
+        cookFill.style.width = `${pct}%`;
+        cookFill.className = `griddle-cook-fill ${g.cookState === 'burnt' ? 'is-burnt' : (g.cookTime >= th.warn ? 'is-warn' : (g.cookState === 'golden' ? 'is-golden' : ''))}`;
       }
     }
 
@@ -7530,10 +7750,17 @@
               ? (c.enterDir === 'left' ? 'enter-left' : 'enter-right')
               : '';
 
+        const v2BubbleMap = {
+          egg: ASSETS.v2?.bubbleEgg,
+          crispy: ASSETS.v2?.bubbleCrispy,
+          sauce: ASSETS.v2?.bubbleSauce,
+          lettuce: ASSETS.v2?.bubbleScallion
+        };
         const chipsHtml = c.order.map(id => {
           const ing = INGREDIENT_MAP[id];
           const matched = currentSet.has(id);
-          const iconHtml = renderAssetOrEmoji(ASSETS.ingredients[id].buttonIcon, ing.emoji, ing.name);
+          const chipUrl = (state.v2ShiftActive && v2BubbleMap[id]) ? v2BubbleMap[id] : ASSETS.ingredients[id].buttonIcon;
+          const iconHtml = renderAssetOrEmoji(chipUrl, ing.emoji, ing.name);
           return `
             <span class="order-chip ${matched ? 'matched' : ''}" title="${ing.name}">
               <span class="order-chip-icon">${iconHtml}</span>
@@ -7783,7 +8010,8 @@
       state.comboTimer = state.comboDuration;
       state.servedCount += 1;
 
-      const orderRev = customer.price;
+      const goldenPremium = isGoldenBatterActive() ? 6 : 0;
+      const orderRev = customer.price + goldenPremium;
       const speedTip = (customer.patience / customer.maxPatience) > 0.65 ? 1 : 0;
       const comboTip = state.combo >= 6 ? 2 : state.combo >= 3 ? 1 : 0;
       const overtimeTip = saveData.rentPending ? 1 : 0;
@@ -8338,6 +8566,10 @@
     }
 
     function finishDay(cleared) {
+      if (state.v2ShiftActive && window.V2_CORE) {
+        window.V2_CORE.completeV2StallShift();
+        return;
+      }
       state.phase = 'result';
       const turnoffBtn = document.getElementById('btn-day18-turnoff');
       if (turnoffBtn) turnoffBtn.classList.remove('show');
@@ -9418,9 +9650,37 @@
               needVisualSync = true;
               SoundFX.heatBeep(true);
             }
-            if (needVisualSync) {
+            if (needVisualSync || state.v2ShiftActive) {
               updateGriddleVisualInPlace(i);
               if (state.tutorialLive) updateLiveTutorialPointer();
+            }
+          }
+        }
+
+        // 2.8 阶段三：旺财招客高峰倒计时 & 老周远景剪影定时触发
+        if (state.phase === 'playing' && state.v2ShiftActive) {
+          if (state.wangcaiBoostLeft > 0) {
+            state.wangcaiBoostLeft = Math.max(0, state.wangcaiBoostLeft - dt);
+            const boostSecEl = document.getElementById('wangcai-boost-sec');
+            if (boostSecEl) boostSecEl.textContent = String(Math.ceil(state.wangcaiBoostLeft));
+            if (state.wangcaiBoostLeft <= 0) {
+              document.getElementById('wangcai-boost-pill')?.classList.remove('show');
+              const wEl = document.getElementById('wangcai-stall-widget');
+              if (wEl) { wEl.classList.remove('show', 'is-boost'); }
+            }
+          }
+          if (state.wangcaiTriggerCountdown > 0) {
+            state.wangcaiTriggerCountdown -= dt;
+            if (state.wangcaiTriggerCountdown <= 0) {
+              state.wangcaiTriggerCountdown = -1;
+              if (window.V2_CORE) window.V2_CORE.triggerWangcaiNow();
+            }
+          }
+          if (state.zhouCameoTimer > 0) {
+            state.zhouCameoTimer -= dt;
+            if (state.zhouCameoTimer <= 0) {
+              state.zhouCameoTimer = 14;
+              if (window.V2_CORE) window.V2_CORE.triggerZhouCameo();
             }
           }
         }
@@ -9440,10 +9700,11 @@
         // 4. 顾客耐心倒计时（教学首单暂停扣耐心与刷客，专心做完第 1 单）
         if (state.phase === 'playing' && !state.tutorialLive) {
           let anyTimedOut = false;
+          const patienceRate = (state.v2ShiftActive && state.wangcaiBoostLeft > 0) ? 0.55 : 1;
           for (let i = 0; i < state.customers.length; i++) {
             const c = state.customers[i];
             if (!c || c.leaving) continue;
-            c.patience -= dt;
+            c.patience -= dt * patienceRate;
             if (c.patience <= 0) {
               handleCustomerTimeout(i);
               anyTimedOut = true;
@@ -9470,7 +9731,8 @@
                 const chosen = emptySlots[Math.floor(Math.random() * emptySlots.length)];
                 spawnCustomerInSlot(chosen);
                 const cfg = getLevelConfig(saveData.totalDays);
-                state.spawnCooldown = cfg.spawnMin + Math.random() * (cfg.spawnMax - cfg.spawnMin);
+                const boostFactor = (state.v2ShiftActive && state.wangcaiBoostLeft > 0) ? 0.55 : 1;
+                state.spawnCooldown = (cfg.spawnMin + Math.random() * (cfg.spawnMax - cfg.spawnMin)) * boostFactor;
               }
             }
           }
@@ -9944,6 +10206,17 @@
         ASSETS.v2.cardDelivery,
         ASSETS.v2.cardWarehouse,
         ASSETS.v2.cardHelper,
+        ASSETS.v2.batterGoldenRaw,
+        ASSETS.v2.batterGoldenPerfect,
+        ASSETS.v2.batterGoldenBurnt,
+        ASSETS.v2.wangcaiBegging,
+        ASSETS.v2.wangcaiHappyBoost,
+        ASSETS.v2.bubbleEgg,
+        ASSETS.v2.bubbleCrispy,
+        ASSETS.v2.bubbleSauce,
+        ASSETS.v2.bubbleScallion,
+        ASSETS.v2.bubbleBone,
+        ASSETS.v2.bubbleAngry,
         ASSETS.wifeAvatar,
         ASSETS.dogAvatar
       ].filter(Boolean);
@@ -11099,6 +11372,140 @@
         showV2Screen('v2-screen-startup');
       }
 
+      function openV2PlayableShift() {
+        state.v2ShiftActive = true;
+        state.wangcaiState = 'hidden'; // 'hidden' | 'begging' | 'boost'
+        state.wangcaiBoostLeft = 0;
+        state.wangcaiTriggerCountdown = (v2.day >= 1 && v2.day <= 4 && !v2.today.wangcaiFed) ? 6.5 : -1;
+        state.zhouCameoTimer = (v2.day >= 5 && v2.day <= 12) ? 7 : -1;
+
+        // 确保食材库存充足供实机出摊体验
+        INGREDIENTS.forEach(ing => {
+          saveData.stock[ing.id] = Math.max(saveData.stock[ing.id] || 0, 20);
+        });
+        saveData.seenTutorial = true;
+        saveData.unlockedHeatTimer = true;
+
+        // 应用老街暗线 / CBD 情绪氛围层
+        const atmo = document.getElementById('v2-atmosphere-layer');
+        if (atmo) {
+          atmo.className = v2.phase === 'old_street_dark' ? 'atmo-dusk' : (v2.phase === 'cbd' ? 'atmo-cbd' : '');
+        }
+        document.getElementById('wangcai-stall-widget')?.classList.remove('show', 'is-boost');
+        document.getElementById('wangcai-boost-pill')?.classList.remove('show');
+        document.getElementById('v2-zhou-cameo')?.classList.remove('show');
+
+        showV2Screen(null);
+        const retBtn = document.getElementById('v2-btn-return-hub');
+        if (retBtn) retBtn.textContent = '⬅ 收摊结算 (+180m)';
+        startDayShift();
+        els.hudLevel.textContent = `Day ${v2.day} · ${PHASE_META[v2.phase].short}`;
+        showToast(isGoldenBatterActive()
+          ? '✨ 黄金杂粮面糊已启用（熟化 2.2~5.6s，单份 +¥6 溢价）！'
+          : `🥞 Day ${v2.day} 出摊开始（${getGriddleCount()} 口铁板）`);
+      }
+
+      function triggerWangcaiNow() {
+        if (!state.v2ShiftActive || state.wangcaiState !== 'hidden') return;
+        state.wangcaiState = 'begging';
+        const wEl = document.getElementById('wangcai-stall-widget');
+        const bImg = document.getElementById('wangcai-bubble-img');
+        const dImg = document.getElementById('wangcai-dog-img');
+        if (bImg && ASSETS.v2?.bubbleBone) {
+          bImg.style.display = 'block';
+          bImg.src = resolveAssetUrl(ASSETS.v2.bubbleBone);
+        }
+        if (dImg && ASSETS.v2?.wangcaiBegging) dImg.src = resolveAssetUrl(ASSETS.v2.wangcaiBegging);
+        if (wEl) {
+          wEl.classList.remove('is-boost');
+          wEl.classList.add('show');
+        }
+        SoundFX.click();
+        showToast('🐶 旺财扒在车边讨食啦！摊一张原味无酱面皮/蛋饼点它喂食！');
+      }
+
+      function handleFeedWangcai() {
+        if (!state.v2ShiftActive || state.wangcaiState !== 'begging') return;
+        const griddle = state.griddles[state.selectedGriddle];
+        if (!griddle || griddle.items.length === 0) {
+          showToast('请先摊一张原味无酱面皮/蛋饼再点旺财喂食！');
+          return;
+        }
+        const hasSeasoning = griddle.items.some(id => id === 'sauce' || id === 'ham' || id === 'crispy' || id === 'lettuce');
+        const bImg = document.getElementById('wangcai-bubble-img');
+        const dImg = document.getElementById('wangcai-dog-img');
+        const wEl = document.getElementById('wangcai-stall-widget');
+        if (hasSeasoning || griddle.cookState === 'burnt') {
+          SoundFX.wrong();
+          if (bImg && ASSETS.v2?.bubbleAngry) bImg.src = resolveAssetUrl(ASSETS.v2.bubbleAngry);
+          showToast('🐶 旺财摇头拒吃：太咸太辣啦，要原味无盐无酱面皮/蛋饼！');
+          setTimeout(() => {
+            if (state.wangcaiState === 'begging' && bImg && ASSETS.v2?.bubbleBone) {
+              bImg.src = resolveAssetUrl(ASSETS.v2.bubbleBone);
+            }
+          }, 1200);
+          return;
+        }
+
+        // 喂食成功 -> 切换 wangcai_happy_boost.png 并触发 35 秒招客高峰 Buff！
+        griddle.items = [];
+        griddle.cookTime = 0;
+        griddle.cookState = 'empty';
+        renderGriddles();
+
+        state.wangcaiState = 'boost';
+        state.wangcaiBoostLeft = 35;
+        v2.today.wangcaiFed = true;
+        persistV2();
+
+        if (dImg && ASSETS.v2?.wangcaiHappyBoost) dImg.src = resolveAssetUrl(ASSETS.v2.wangcaiHappyBoost);
+        if (bImg) bImg.style.display = 'none';
+        if (wEl) wEl.classList.add('is-boost');
+        const pill = document.getElementById('wangcai-boost-pill');
+        if (pill) {
+          document.getElementById('wangcai-boost-sec').textContent = '35';
+          pill.classList.add('show');
+        }
+        SoundFX.upgrade();
+        showToast('🐶 旺财吃饱开心招客！35 秒招客高峰：来客加快 + 顾客耐心消耗减缓 45%！');
+      }
+
+      function triggerZhouCameo() {
+        if (!state.v2ShiftActive) return;
+        const cameo = document.getElementById('v2-zhou-cameo');
+        const txt = document.getElementById('v2-zhou-cameo-text');
+        if (!cameo) return;
+        const isCbd = v2.phase === 'cbd';
+        if (txt) txt.textContent = isCbd ? '远处好像是老周…默默看了一眼又走了' : '老周远远点头致意';
+        cameo.classList.add('show');
+        setTimeout(() => cameo.classList.remove('show'), isCbd ? 550 : 2200);
+      }
+
+      function completeV2StallShift() {
+        if (!state.v2ShiftActive) return;
+        state.v2ShiftActive = false;
+        state.phase = 'home';
+        document.getElementById('v2-atmosphere-layer').className = '';
+        document.getElementById('wangcai-stall-widget')?.classList.remove('show', 'is-boost');
+        document.getElementById('wangcai-boost-pill')?.classList.remove('show');
+        document.getElementById('v2-zhou-cameo')?.classList.remove('show');
+        const bImg = document.getElementById('wangcai-bubble-img');
+        if (bImg) bImg.style.display = 'block';
+
+        const earned = Math.max(calcStallIncome(), state.earnedCoins || 0);
+        v2.dayClock += 180;
+        v2.coins += earned;
+        v2.today.income += earned;
+        v2.today.stallRuns += 1;
+        persistV2();
+
+        SoundFX.serveSuccess(2);
+        showScreen(null);
+        renderHub();
+        showV2Screen('v2-screen-hub');
+        showToast(`🥞 出摊结算（+180m）：实收 +¥${earned}（卖出 ${state.servedCount} 份）`);
+      }
+
       function bindV2Events() {
         document.getElementById('v2-title-btn-start').addEventListener('click', () => {
           SoundFX.unlock();
@@ -11233,6 +11640,10 @@
           // 破壳特价蛋 15% 损耗提示
           const crackedCnt = marketSession.basket.egg_cracked || 0;
           const crackedLost = (crackedCnt > 0 && Math.random() < 0.15);
+          if ((marketSession.basket.flour_gold || 0) > 0) {
+            v2.today.hasGoldenFlour = true;
+            v2.stallUpgrades.batterTier = 'golden';
+          }
           persistV2();
           SoundFX.serveSuccess(2);
           showToast(`🧺 老周市场采购完成（-¥${stats.finalTotal}，+45m，好感+1）${crackedLost ? ' · 破壳蛋磕损1份' : ''}`);
@@ -11241,16 +11652,10 @@
         });
 
         document.getElementById('v2-act-stall').addEventListener('click', () => {
-          const rev = calcStallIncome();
-          v2.dayClock += 180;
-          v2.coins += rev;
-          v2.today.income += rev;
-          v2.today.stallRuns += 1;
-          persistV2();
-          SoundFX.serveSuccess(2);
-          showToast(`🥞 出摊营业结算 +180分钟，入账 +¥${rev}`);
-          renderHub();
+          SoundFX.click();
+          openV2PlayableShift();
         });
+        document.getElementById('wangcai-stall-widget').addEventListener('click', handleFeedWangcai);
 
         document.getElementById('v2-act-sidejob').addEventListener('click', () => {
           SoundFX.click();
@@ -11371,6 +11776,10 @@
           showToast('🍳 已切入现有铁板校验面糊与配料叠层，左下角可随时返回 V2 中枢');
         });
         document.getElementById('v2-btn-return-hub').addEventListener('click', () => {
+          if (state.v2ShiftActive) {
+            completeV2StallShift();
+            return;
+          }
           state.phase = 'home';
           showScreen(null);
           renderHub();
@@ -11413,6 +11822,9 @@
         getState: () => v2,
         formatClock,
         getPhaseForDay,
+        triggerWangcaiNow,
+        triggerZhouCameo,
+        completeV2StallShift,
         reset: resetV2Game
       };
     })();
