@@ -3508,7 +3508,7 @@
     }
     /* ===== SECRET_WARP_END ===== */
 
-    /* ===== V2_PHASE1_CSS_START（第二版阶段一：13关状态机 & 白模中枢页） ===== */
+    /* ===== V2_PHASE1_CSS_START（第二版阶段一：13关状态机 & 全套美术资产挂载） ===== */
     .v2-screen {
       position: absolute;
       inset: 0;
@@ -3522,6 +3522,210 @@
       -webkit-overflow-scrolling: touch;
     }
     .v2-screen.active { display: flex; }
+
+    /* 标题界面（清晨老街薄雾 + 小木车 + 旺财） */
+    .v2-screen.v2-title-screen {
+      padding: calc(var(--safe-top) + 18px) 18px calc(var(--safe-bottom) + 22px);
+      justify-content: space-between;
+      align-items: center;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .v2-title-hero {
+      text-align: center;
+      margin-top: 4px;
+      filter: drop-shadow(0 6px 14px rgba(32, 14, 4, 0.55));
+    }
+    .v2-title-logo {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #ffe89e;
+      -webkit-text-stroke: 2px #4a1e07;
+      text-shadow: 0 4px 12px rgba(38, 15, 4, 0.85);
+      line-height: 1.15;
+    }
+    .v2-title-sub {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(34, 18, 10, 0.68);
+      border: 1px solid rgba(255, 220, 152, 0.45);
+      color: #ffebd0;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .v2-title-bottom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .v2-title-start-btn {
+      width: 82%;
+      max-width: 270px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 2px solid #ffe08c;
+      background: linear-gradient(135deg, #d86b24 0%, #9b3811 100%);
+      color: #fff9ec;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      box-shadow: 0 10px 24px rgba(24, 9, 3, 0.65);
+      cursor: pointer;
+    }
+    .v2-title-start-btn:active { transform: scale(0.97); }
+    .v2-title-new-btn {
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 172, 0.4);
+      background: rgba(24, 14, 9, 0.68);
+      color: #ebd3b2;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 日内自由中枢（三阶段全屏底图 + 上方极简状态栏 + 底部 5 张手绘行动卡） */
+    .v2-screen.v2-hub-illustrated {
+      padding: 0;
+      justify-content: space-between;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .v2-hub-top-hud {
+      padding: calc(var(--safe-top) + 8px) 10px 10px;
+      background: linear-gradient(180deg, rgba(16, 10, 7, 0.84) 0%, rgba(16, 10, 7, 0.56) 76%, transparent 100%);
+    }
+    .v2-hub-compact-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(24, 14, 10, 0.72);
+      border: 1px solid rgba(255, 214, 148, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+      backdrop-filter: blur(4px);
+    }
+    .v2-hub-bottom-dock {
+      padding: 18px 8px calc(var(--safe-bottom) + 8px);
+      background: linear-gradient(180deg, rgba(14, 9, 6, 0) 0%, rgba(14, 9, 6, 0.72) 24%, rgba(12, 7, 5, 0.94) 100%);
+    }
+    .v2-cards-row-top {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .v2-cards-row-bot {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .v2-img-card-btn {
+      position: relative;
+      padding: 0;
+      border: 1.5px solid rgba(255, 222, 162, 0.45);
+      border-radius: 11px;
+      overflow: hidden;
+      background: #2b1a10;
+      cursor: pointer;
+      aspect-ratio: 386 / 342;
+      max-height: 102px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .v2-cards-row-bot .v2-img-card-btn {
+      aspect-ratio: 16 / 9;
+      max-height: 86px;
+    }
+    .v2-img-card-btn:active { transform: scale(0.96); border-color: #ffe28a; }
+    .v2-img-card-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+      pointer-events: none;
+    }
+    .v2-img-card-btn.is-home-card {
+      border-color: #ffd37d;
+      box-shadow: 0 4px 14px rgba(216, 114, 42, 0.45);
+    }
+    .v2-card-pill {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(18, 10, 6, 0.84);
+      border: 1px solid rgba(255, 214, 140, 0.55);
+      color: #ffe39b;
+      font-size: 9.5px;
+      font-weight: 900;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+    .v2-card-pill.home-pill {
+      background: rgba(182, 58, 22, 0.9);
+      color: #fff6e0;
+    }
+    .v2-early-strip-btn {
+      width: 100%;
+      margin-bottom: 6px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #9ff0bf;
+      background: linear-gradient(135deg, rgba(43, 138, 87, 0.94), rgba(28, 97, 60, 0.94));
+      color: #f2fff6;
+      font-size: 12px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(22, 92, 54, 0.55);
+    }
+
+    /* Day 13 终局落日夕阳病房重逢底图 + 底部 13 天打卡总表抽屉 */
+    .v2-screen.v2-ending-reunion {
+      padding: 0;
+      justify-content: space-between;
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .v2-ending-top {
+      padding: calc(var(--safe-top) + 10px) 12px 8px;
+      background: linear-gradient(180deg, rgba(24, 12, 6, 0.72) 0%, rgba(24, 12, 6, 0.2) 76%, transparent 100%);
+    }
+    .v2-ending-drawer {
+      max-height: 46%;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 12px calc(var(--safe-bottom) + 10px);
+      background: linear-gradient(180deg, rgba(22, 12, 7, 0.82) 0%, rgba(18, 10, 6, 0.95) 22%, rgba(16, 9, 5, 0.98) 100%);
+      border-top: 1.5px solid rgba(255, 214, 148, 0.4);
+      border-radius: 18px 18px 0 0;
+    }
+    .v2-ending-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      margin: 6px 0 8px;
+    }
     .v2-card {
       background: rgba(42, 27, 19, 0.92);
       border: 1.5px solid rgba(255, 206, 134, 0.28);
@@ -4444,8 +4648,19 @@
         </div>
       </div>
 
-      <!-- ===== V2_PHASE1_HTML_START（第二版阶段一：开局选资金 / 13关白模中枢 / 改车弹窗 / 终局打卡单） ===== -->
+      <!-- ===== V2_PHASE1_HTML_START（第二版阶段一：标题页 / 开局3选1 / 三阶段图文行动中枢 / CBD深夜独归 / 落日重逢打卡总表） ===== -->
       <button class="v2-return-hub-btn" id="v2-btn-return-hub" type="button">⬅ 返回 V2 中枢</button>
+
+      <section class="v2-screen v2-title-screen" id="v2-screen-title" aria-label="疯狂煎饼摊标题页">
+        <div class="v2-title-hero">
+          <div class="v2-title-logo">疯狂煎饼摊</div>
+          <div class="v2-title-sub">老街七日 · CBD 六日 · 烟火人间</div>
+        </div>
+        <div class="v2-title-bottom">
+          <button class="v2-title-start-btn" id="v2-title-btn-start" type="button">🥞 开始摆摊</button>
+          <button class="v2-title-new-btn" id="v2-title-btn-new" type="button" style="display:none;">↺ 重新开档</button>
+        </div>
+      </section>
 
       <section class="v2-screen" id="v2-screen-startup" aria-label="开局启动资金选择">
         <div class="v2-header-row">
@@ -4499,94 +4714,66 @@
         </div>
       </section>
 
-      <section class="v2-screen" id="v2-screen-hub" aria-label="第二版每日自由行动中枢">
-        <div class="v2-header-row">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="v2-badge" id="v2-hub-day">Day 1 / 13</span>
-            <span class="v2-badge" id="v2-hub-phase">老街 · 明线期</span>
+      <section class="v2-screen v2-hub-illustrated" id="v2-screen-hub" aria-label="第二版每日自由行动中枢">
+        <div class="v2-hub-top-hud">
+          <div class="v2-header-row" style="margin-bottom:6px;">
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <span class="v2-badge" id="v2-hub-day">Day 1 / 13</span>
+              <span class="v2-badge" id="v2-hub-phase">老街 · 明线期</span>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button class="v2-mini-btn" id="v2-act-try-griddle" type="button">🍳 铁板</button>
+              <button class="v2-mini-btn" id="v2-btn-view-logs" type="button">📒 打卡</button>
+              <button class="v2-mini-btn" id="v2-btn-reset-top" type="button">↺</button>
+            </div>
           </div>
-          <div style="display:flex;gap:5px;">
-            <button class="v2-mini-btn" id="v2-btn-view-logs" type="button">📒 打卡记录</button>
-            <button class="v2-mini-btn" id="v2-btn-reset-top" type="button">↺ 重开</button>
+
+          <div class="v2-hub-compact-bar">
+            <div>
+              <div class="v2-clock-time" id="v2-clock-val" style="font-size:22px;line-height:1.1;">07:00</div>
+              <div style="font-size:10px;color:#d6bc9d;" id="v2-clock-note">老街 07:00 起步</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:15px;font-weight:900;color:#ffe08c;" id="v2-stat-coins">¥800</div>
+              <div style="font-size:10px;color:#9cf2bf;" id="v2-stat-income">+¥0 · 兼职0</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;font-weight:800;color:#fff0d4;" id="v2-hub-stall-tag">1锅 · 4槽</div>
+              <div style="font-size:10px;color:#d6bc9d;">老周好感 <b id="v2-stat-favor">0</b></div>
+            </div>
           </div>
+          <div style="display:none;" id="v2-hub-meta"></div>
         </div>
 
-        <div class="v2-clock-box">
-          <div>
-            <div style="font-size:10px;color:#cbb194;">当前真实时刻（支持跨夜累加）</div>
-            <div class="v2-clock-time" id="v2-clock-val">07:00</div>
+        <div class="v2-hub-bottom-dock">
+          <button class="v2-early-strip-btn" id="v2-act-early-day13" type="button">
+            💛 Day 13 提前下班 · 18:30 去见她（标记提前收摊）
+          </button>
+
+          <div class="v2-cards-row-top">
+            <button class="v2-img-card-btn" id="v2-act-market" type="button" title="去批发市场备货">
+              <img id="v2-card-img-market" src="./assets/v2/card_market.jpg?v=v33" alt="去批发市场备货" draggable="false" />
+              <span class="v2-card-pill">+45m</span>
+            </button>
+            <button class="v2-img-card-btn" id="v2-act-stall" type="button" title="出摊营业">
+              <img id="v2-card-img-stall" src="./assets/v2/card_stall.jpg?v=v33" alt="出摊营业" draggable="false" />
+              <span class="v2-card-pill" id="v2-pill-stall">+180m</span>
+            </button>
+            <button class="v2-img-card-btn" id="v2-act-sidejob" type="button" title="接兼职补血">
+              <img id="v2-card-img-sidejob" src="./assets/v2/card_sidejob.jpg?v=v33" alt="接兼职补血" draggable="false" />
+              <span class="v2-card-pill">+90m ¥150</span>
+            </button>
           </div>
-          <div class="v2-clock-note" id="v2-clock-note">老街起步 07:00<br/>系统绝不自动跳天</div>
-        </div>
 
-        <div class="v2-stats-grid">
-          <div class="v2-stat-cell">
-            <div class="v2-stat-k">当前现金</div>
-            <div class="v2-stat-v" id="v2-stat-coins">¥800</div>
-          </div>
-          <div class="v2-stat-cell">
-            <div class="v2-stat-k">今日流水 / 兼职</div>
-            <div class="v2-stat-v pos" id="v2-stat-income">+¥0 · 0次</div>
-          </div>
-          <div class="v2-stat-cell">
-            <div class="v2-stat-k">老周好感</div>
-            <div class="v2-stat-v" id="v2-stat-favor">0</div>
-          </div>
-        </div>
-
-        <div class="v2-meta-strip" id="v2-hub-meta"></div>
-
-        <div class="v2-actions-list">
-          <button class="v2-action-btn" id="v2-act-market" type="button">
-            <div>
-              <b>🧺 去批发市场备货</b>
-              <small>占位备料 -¥60 · 老周好感 +1（可多次补货）</small>
-            </div>
-            <span class="v2-action-tag">+45 分钟</span>
-          </button>
-
-          <button class="v2-action-btn" id="v2-act-stall" type="button">
-            <div>
-              <b>🥞 出摊营业（快速结算）</b>
-              <small id="v2-act-stall-sub">按当前摊位配置与阶段产生流水</small>
-            </div>
-            <span class="v2-action-tag">+180 分钟</span>
-          </button>
-
-          <button class="v2-action-btn" id="v2-act-sidejob" type="button">
-            <div>
-              <b>🛵 接兼职补血</b>
-              <small>固定赚 +¥150 · 可多次点击累计兼职与跨夜时刻</small>
-            </div>
-            <span class="v2-action-tag">+90 分钟</span>
-          </button>
-
-          <button class="v2-action-btn" id="v2-act-upgrade" type="button">
-            <div>
-              <b>🛠️ 改车 / 升级摊位</b>
-              <small id="v2-act-upgrade-sub">1 锅 · 4 槽 · 基础面糊</small>
-            </div>
-            <span class="v2-action-tag">打开弹窗</span>
-          </button>
-
-          <button class="v2-action-btn btn-early-finish" id="v2-act-early-day13" type="button" style="display:none;">
-            <div>
-              <b>💛 Day 13 提前下班 · 去见她</b>
-              <small>达成提前下班条件（标记 isEarlyFinish: true，打卡 18:30）</small>
-            </div>
-            <span class="v2-action-tag">18:30 回家</span>
-          </button>
-
-          <button class="v2-action-btn btn-home-end" id="v2-act-home" type="button">
-            <div>
-              <b id="v2-act-home-title">🏠 回家（唯一结束当天按键）</b>
-              <small id="v2-act-home-sub">记录当前真实下班时刻并进入明天</small>
-            </div>
-            <span class="v2-action-tag" id="v2-act-home-tag">打卡下班</span>
-          </button>
-
-          <div style="display:flex;justify-content:flex-end;margin-top:2px;">
-            <button class="v2-mini-btn" id="v2-act-try-griddle" type="button">🍳 校验现有铁板/叠层资产</button>
+          <div class="v2-cards-row-bot">
+            <button class="v2-img-card-btn" id="v2-act-upgrade" type="button" title="改车升级">
+              <img id="v2-card-img-upgrade" src="./assets/v2/card_upgrade.jpg?v=v33" alt="改车升级" draggable="false" />
+              <span class="v2-card-pill" id="v2-act-upgrade-sub">1锅/4槽</span>
+            </button>
+            <button class="v2-img-card-btn is-home-card" id="v2-act-home" type="button" title="收摊回家">
+              <img id="v2-card-img-home" src="./assets/v2/card_home.jpg?v=v33" alt="收摊回家" draggable="false" />
+              <span class="v2-card-pill home-pill" id="v2-act-home-tag">唯一结束</span>
+            </button>
           </div>
         </div>
       </section>
@@ -4633,17 +4820,25 @@
         </div>
       </section>
 
-      <section class="v2-screen" id="v2-screen-ending" aria-label="13天真实回家时间打卡单">
-        <div class="v2-header-row">
-          <span class="v2-badge">🏁 Day 13 终局结算（白模）</span>
-          <span class="v2-badge" id="v2-end-startup-tag">稳健档</span>
+      <section class="v2-screen v2-ending-reunion" id="v2-screen-ending" aria-label="13天真实回家时间打卡单">
+        <div class="v2-ending-top">
+          <div class="v2-header-row" style="margin-bottom:0;">
+            <span class="v2-badge" style="background:rgba(46,152,92,0.36);border-color:#9ff0bf;color:#effff4;">🌅 Day 13 · 病房重逢</span>
+            <span class="v2-badge" id="v2-end-startup-tag">稳健档</span>
+          </div>
         </div>
-        <h2 style="font-size:19px;font-weight:900;color:#ffe398;margin:2px 0 4px;">🕒 13 天真实回家时间打卡单</h2>
-        <div class="v2-meta-strip" id="v2-end-summary"></div>
-        <div class="v2-punch-list" id="v2-end-punch-list"></div>
-        <button class="v2-action-btn btn-home-end" id="v2-btn-restart-all" type="button" style="justify-content:center;">
-          <b>🔄 再开一局（清空存档重测）</b>
-        </button>
+        <div class="v2-ending-drawer">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <h2 style="font-size:15.5px;font-weight:900;color:#ffe398;margin:0;">🕒 13 天真实下班时间打卡总表</h2>
+          </div>
+          <div class="v2-meta-strip" id="v2-end-summary" style="margin:5px 0 2px;font-size:10.5px;"></div>
+          <div class="v2-ending-scroll">
+            <div class="v2-punch-list" id="v2-end-punch-list" style="margin:0;"></div>
+          </div>
+          <button class="v2-action-btn btn-home-end" id="v2-btn-restart-all" type="button" style="justify-content:center;padding:9px 12px;margin-top:0;">
+            <b>🔄 再开一局（清空存档重测）</b>
+          </button>
+        </div>
       </section>
       <!-- ===== V2_PHASE1_HTML_END ===== -->
 
@@ -4707,7 +4902,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v32';
+    const ASSET_VER = 'v33';
 
     /**
      * =====================================================================
@@ -4817,12 +5012,22 @@
       dogAvatar: './assets/dog_avatar.webp',
       helperAvatar: './assets/helper_avatar.webp',
 
-      // 第二版核心锚点图（assets/v2/）
+      // 第二版全套 10 张核心美术资产（assets/v2/）
       v2: {
+        titleBg: './assets/v2/title_screen_bg.jpg',
         startupSteady: './assets/v2/startup_steady.jpg',
         startupSocial: './assets/v2/startup_social.jpg',
         startupRisk: './assets/v2/startup_risk.jpg',
-        cbdSettlementAlone: './assets/v2/cbd_settlement_alone.jpg'
+        hubBgEarly: './assets/v2/hub_bg_early.jpg',
+        hubBgDusk: './assets/v2/hub_bg_dusk.jpg',
+        hubBgCbd: './assets/v2/hub_bg_cbd.jpg',
+        cardMarket: './assets/v2/card_market.jpg',
+        cardStall: './assets/v2/card_stall.jpg',
+        cardSidejob: './assets/v2/card_sidejob.jpg',
+        cardUpgrade: './assets/v2/card_upgrade.jpg',
+        cardHome: './assets/v2/card_home.jpg',
+        cbdSettlementAlone: './assets/v2/settlement_alone_cbd.jpg',
+        endingReunion: './assets/v2/ending_reunion.jpg'
       },
 
       // 游玩界面夜市竖屏背景图
@@ -8976,10 +9181,20 @@
         ASSETS.homeBg,
         ASSETS.openingComic,
         ASSETS.bg || ASSETS.background,
+        ASSETS.v2.titleBg,
         ASSETS.v2.startupSteady,
         ASSETS.v2.startupSocial,
         ASSETS.v2.startupRisk,
+        ASSETS.v2.hubBgEarly,
+        ASSETS.v2.hubBgDusk,
+        ASSETS.v2.hubBgCbd,
+        ASSETS.v2.cardMarket,
+        ASSETS.v2.cardStall,
+        ASSETS.v2.cardSidejob,
+        ASSETS.v2.cardUpgrade,
+        ASSETS.v2.cardHome,
         ASSETS.v2.cbdSettlementAlone,
+        ASSETS.v2.endingReunion,
         ASSETS.wifeAvatar,
         ASSETS.dogAvatar
       ].filter(Boolean);
@@ -9341,12 +9556,32 @@
       }
 
       function showV2Screen(id) {
-        ['v2-screen-startup', 'v2-screen-hub', 'v2-screen-cbd-settle', 'v2-screen-ending'].forEach(sid => {
+        ['v2-screen-title', 'v2-screen-startup', 'v2-screen-hub', 'v2-screen-cbd-settle', 'v2-screen-ending'].forEach(sid => {
           const el = document.getElementById(sid);
           if (el) el.classList.toggle('active', sid === id);
         });
         const retBtn = document.getElementById('v2-btn-return-hub');
         if (retBtn) retBtn.classList.toggle('show', id === null);
+      }
+
+      function openTitleScreen() {
+        const scr = document.getElementById('v2-screen-title');
+        if (scr && ASSETS.v2?.titleBg) {
+          scr.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.v2.titleBg)}')`;
+        }
+        const startBtn = document.getElementById('v2-title-btn-start');
+        const newBtn = document.getElementById('v2-title-btn-new');
+        if (v2.startupChoice && !v2.completed) {
+          startBtn.textContent = `🥞 继续摆摊（Day ${v2.day}）`;
+          newBtn.style.display = 'inline-block';
+        } else if (v2.completed) {
+          startBtn.textContent = '🕒 查看 13 天打卡总表';
+          newBtn.style.display = 'inline-block';
+        } else {
+          startBtn.textContent = '🥞 开始摆摊';
+          newBtn.style.display = 'none';
+        }
+        showV2Screen('v2-screen-title');
       }
 
       const CBD_WHISPERS = {
@@ -9427,6 +9662,17 @@
         const sCfg = STARTUP_OPTIONS[v2.startupChoice] || STARTUP_OPTIONS.steady;
         const u = v2.stallUpgrades;
 
+        // 按阶段挂载三套日内中枢底图（Day 1~4 晴朗老街 / Day 5~7 黄昏暗线 / Day 8~13 CBD 霓虹）
+        const hubEl = document.getElementById('v2-screen-hub');
+        const hubBgUrl = v2.phase === 'old_street_main'
+          ? ASSETS.v2.hubBgEarly
+          : v2.phase === 'old_street_dark'
+            ? ASSETS.v2.hubBgDusk
+            : ASSETS.v2.hubBgCbd;
+        if (hubEl && hubBgUrl) {
+          hubEl.style.backgroundImage = `url('${resolveAssetUrl(hubBgUrl)}')`;
+        }
+
         document.getElementById('v2-hub-day').textContent = `Day ${v2.day} / ${TOTAL_DAYS}`;
         const phaseEl = document.getElementById('v2-hub-phase');
         phaseEl.textContent = pMeta.label;
@@ -9436,43 +9682,34 @@
         clockEl.textContent = formatClock(v2.dayClock);
         clockEl.classList.toggle('late', v2.dayClock >= 1320);
 
-        document.getElementById('v2-clock-note').innerHTML = v2.phase === 'cbd'
-          ? `🚇 CBD 通勤已扣 +120 分钟<br/>09:00 起步 · 仅【回家】结束当天`
-          : `老街 07:00 起步<br/>系统绝不自动跳天`;
+        document.getElementById('v2-clock-note').textContent = v2.phase === 'cbd'
+          ? `🚇 CBD 通勤已扣 +120m`
+          : `${sCfg.name.split('·')[0].trim()} · 07:00 起步`;
 
         document.getElementById('v2-stat-coins').textContent = `¥${v2.coins}`;
-        document.getElementById('v2-stat-income').textContent = `+¥${v2.today.income} · ${v2.today.sideJobCount}次`;
+        document.getElementById('v2-stat-income').textContent = `+¥${v2.today.income} · 兼职${v2.today.sideJobCount}`;
         document.getElementById('v2-stat-favor').textContent = String(v2.npcZhouFavor);
 
-        const dailyCostNote = sCfg.dailyCost > 0 ? ` · 每日固定扣款 ¥${sCfg.dailyCost}` : ' · 零每日固定负债';
-        document.getElementById('v2-hub-meta').innerHTML =
-          `档位：<b>${sCfg.name}</b>${dailyCostNote}<br/>` +
-          `摊位：<b>${u.stoveCount}锅 / ${u.slotCount}槽</b> · 面糊：<b>${u.batterTier === 'golden' ? '黄金' : '基础'}</b>` +
-          `${u.hasRainCover ? ' · 防雨棚' : ''}${u.hasWarmer ? ' · 保温箱' : ''}`;
+        const stallTagEl = document.getElementById('v2-hub-stall-tag');
+        if (stallTagEl) {
+          stallTagEl.textContent = `${u.stoveCount}锅 · ${u.slotCount}槽 · ${u.batterTier === 'golden' ? '黄金糊' : '基础糊'}`;
+        }
 
         const estIncome = calcStallIncome();
-        document.getElementById('v2-act-stall-sub').textContent =
-          `当前配置预计流水 +¥${estIncome}（今日已出摊 ${v2.today.stallRuns} 次）`;
-        document.getElementById('v2-act-upgrade-sub').textContent =
-          `${u.stoveCount}锅 · ${u.slotCount}槽 · ${u.batterTier === 'golden' ? '黄金面糊' : '基础面糊'}`;
+        const stallPill = document.getElementById('v2-pill-stall');
+        if (stallPill) stallPill.textContent = `+180m +¥${estIncome}`;
+        const upgSub = document.getElementById('v2-act-upgrade-sub');
+        if (upgSub) upgSub.textContent = `${u.stoveCount}锅/${u.slotCount}槽`;
 
         // Day 13 专属提前下班测试/达成按钮
         const earlyBtn = document.getElementById('v2-act-early-day13');
         if (earlyBtn) earlyBtn.style.display = v2.day === TOTAL_DAYS ? 'flex' : 'none';
 
-        const homeTitle = document.getElementById('v2-act-home-title');
-        const homeSub = document.getElementById('v2-act-home-sub');
         const homeTag = document.getElementById('v2-act-home-tag');
-        if (v2.day === TOTAL_DAYS) {
-          homeTitle.textContent = '🏠 回家（结算 13 天终局打卡单）';
-          homeSub.textContent = v2.dayClock <= 1140
-            ? `当前 ${formatClock(v2.dayClock)}（≤19:00），点击将达成「提前下班 · 去见她」`
-            : `按当前时刻 ${formatClock(v2.dayClock)} 如实记录并进入终局打卡单`;
-          homeTag.textContent = '终局打卡';
-        } else {
-          homeTitle.textContent = '🏠 回家（唯一结束当天按键）';
-          homeSub.textContent = `按 ${formatClock(v2.dayClock)} 写入 dayLogs${sCfg.dailyCost > 0 ? `，扣固定支出 ¥${sCfg.dailyCost}` : ''}，进入 Day ${v2.day + 1}`;
-          homeTag.textContent = `→ Day ${v2.day + 1}`;
+        if (homeTag) {
+          homeTag.textContent = v2.day === TOTAL_DAYS
+            ? '终局打卡'
+            : `${formatClock(v2.dayClock)} → Day ${v2.day + 1}`;
         }
       }
 
@@ -9531,6 +9768,11 @@
       }
 
       function renderEndingScreen() {
+        if (els.toast) els.toast.classList.remove('show');
+        const endEl = document.getElementById('v2-screen-ending');
+        if (endEl && ASSETS.v2?.endingReunion) {
+          endEl.style.backgroundImage = `url('${resolveAssetUrl(ASSETS.v2.endingReunion)}')`;
+        }
         const sCfg = STARTUP_OPTIONS[v2.startupChoice] || STARTUP_OPTIONS.steady;
         document.getElementById('v2-end-startup-tag').textContent = sCfg.name;
         const lateDays = v2.dayLogs.filter(l => l.isOvernight || l.offDutyMinutes >= 1320).length;
@@ -9617,6 +9859,21 @@
       }
 
       function bindV2Events() {
+        document.getElementById('v2-title-btn-start').addEventListener('click', () => {
+          SoundFX.unlock();
+          SoundFX.click();
+          if (!v2.startupChoice) {
+            showV2Screen('v2-screen-startup');
+          } else if (v2.completed) {
+            renderEndingScreen();
+            showV2Screen('v2-screen-ending');
+          } else {
+            renderHub();
+            showV2Screen('v2-screen-hub');
+          }
+        });
+        document.getElementById('v2-title-btn-new').addEventListener('click', resetV2Game);
+
         document.querySelectorAll('[data-v2-startup]').forEach(btn => {
           btn.addEventListener('click', () => selectStartup(btn.dataset.v2Startup));
         });
@@ -9743,24 +10000,24 @@
       function boot() {
         if (!bound) {
           bindV2Events();
-          const aSteady = document.getElementById('v2-art-steady');
-          const aSocial = document.getElementById('v2-art-social');
-          const aRisk = document.getElementById('v2-art-risk');
-          if (aSteady && ASSETS.v2?.startupSteady) aSteady.src = resolveAssetUrl(ASSETS.v2.startupSteady);
-          if (aSocial && ASSETS.v2?.startupSocial) aSocial.src = resolveAssetUrl(ASSETS.v2.startupSocial);
-          if (aRisk && ASSETS.v2?.startupRisk) aRisk.src = resolveAssetUrl(ASSETS.v2.startupRisk);
+          const mapImgs = [
+            ['v2-art-steady', ASSETS.v2?.startupSteady],
+            ['v2-art-social', ASSETS.v2?.startupSocial],
+            ['v2-art-risk', ASSETS.v2?.startupRisk],
+            ['v2-card-img-market', ASSETS.v2?.cardMarket],
+            ['v2-card-img-stall', ASSETS.v2?.cardStall],
+            ['v2-card-img-sidejob', ASSETS.v2?.cardSidejob],
+            ['v2-card-img-upgrade', ASSETS.v2?.cardUpgrade],
+            ['v2-card-img-home', ASSETS.v2?.cardHome]
+          ];
+          mapImgs.forEach(([id, url]) => {
+            const el = document.getElementById(id);
+            if (el && url) el.src = resolveAssetUrl(url);
+          });
           bound = true;
         }
         showScreen(null);
-        if (!v2.startupChoice) {
-          showV2Screen('v2-screen-startup');
-        } else if (v2.completed) {
-          renderEndingScreen();
-          showV2Screen('v2-screen-ending');
-        } else {
-          renderHub();
-          showV2Screen('v2-screen-hub');
-        }
+        openTitleScreen();
       }
 
       return {
