@@ -1112,23 +1112,24 @@
     #btn-day18-turnoff {
       position: absolute;
       left: 50%;
-      bottom: calc(var(--safe-bottom) + 12px);
+      bottom: calc(var(--safe-bottom) + 10px);
       transform: translateX(-50%) translateY(18px);
       z-index: 46;
-      width: 78%;
-      max-width: 295px;
-      height: 40px;
+      width: 82%;
+      max-width: 312px;
+      height: 52px;
+      padding: 0 18px 0 46px;
       background-color: transparent;
-      background-image: url('./assets/ui_btn_secondary.webp?v=v27');
+      background-image: url('./assets/ui_btn_turnoff_flame.webp?v=v31');
       background-position: center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
       border: none;
       color: #fff3d6;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 900;
-      letter-spacing: 0.6px;
-      text-shadow: 0 1px 3px rgba(14, 22, 26, 0.9);
+      letter-spacing: 0.8px;
+      text-shadow: 0 1px 4px rgba(10, 16, 22, 0.92);
       filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.65));
       cursor: pointer;
       display: none;
@@ -3561,7 +3562,7 @@
       </div>
 
       <!-- Day 18 晚高峰温柔浮现的真结局触发按钮 -->
-      <button id="btn-day18-turnoff" type="button">🌙 关掉火，收摊回家陪她</button>
+      <button id="btn-day18-turnoff" type="button">关掉火，收摊回家陪她</button>
 
       <!-- Day 1 首单实时指引层 + 跳过教学按钮 -->
       <div id="tut-live-layer" aria-hidden="true">
@@ -4096,7 +4097,7 @@
      * ASSETS 美术素材配置表（全量 WebP 极限瘦身 + ?v=3 破除微信缓存）
      * =====================================================================
      */
-    const ASSET_VER = 'v30';
+    const ASSET_VER = 'v31';
 
     /**
      * =====================================================================
@@ -4165,8 +4166,8 @@
         './assets/npc_neighbor_2.webp',
         './assets/npc_neighbor_3.webp'
       ],
-      // Day 18 晚高峰收尾专属可选槽位（留空则自动沿用夜市主底图，生图后直接填入 ./assets/bg_day18_rush.webp）
-      day18RushBg: '',
+      // Day 18 晚高峰收尾专属夜景底图
+      day18RushBg: './assets/bg_day18_rush.webp',
       endingWard: './assets/bg_ending_ward.webp',
       // 4 个「有意义的陪伴」轻互动专属 9:16 绘本背景图 + 透明动效叠图层
       companionHair: './assets/bg_companion_hair.webp',
@@ -4182,6 +4183,7 @@
         settlePanel: './assets/ui_settle_panel.webp',
         btnPrimary: './assets/ui_btn_primary.webp',
         btnSecondary: './assets/ui_btn_secondary.webp',
+        btnTurnoffFlame: './assets/ui_btn_turnoff_flame.webp',
         bannerReward: './assets/ui_banner_reward.webp',
         progressTrack: './assets/ui_progress_track.webp',
         buzzerIcon: './assets/icon_buzzer_v1.webp',
@@ -6523,9 +6525,13 @@
       if (nightTint) nightTint.classList.toggle('active', Boolean(saveData.rentPending));
       if (nightBagProp) nightBagProp.classList.toggle('active', Boolean(saveData.rentPending));
 
-      // Day 18 晚高峰可选专属夜景底图（有图则切换，未生图则沿用主底图）
+      // Day 18 晚高峰专属夜景底图（同步更新柜台横梁挡板层保持严丝合缝）
       const activeStageBg = (saveData.totalDays >= 18 && ASSETS.day18RushBg) ? ASSETS.day18RushBg : ASSETS.background;
       applyBgWithFallback(els.bgLayer, activeStageBg, els.shell, 'has-bg-art');
+      const baffleEl = document.getElementById('counter-baffle-layer');
+      if (baffleEl && activeStageBg) {
+        baffleEl.style.backgroundImage = `url('${resolveAssetUrl(activeStageBg)}')`;
+      }
 
       renderHud();
       renderCombo();
@@ -8382,6 +8388,7 @@
         ASSETS.endCollapse,
         ASSETS.endNeighborsDoor,
         ...ASSETS.neighbors,
+        ASSETS.day18RushBg,
         ASSETS.endingWard,
         ASSETS.companionHair,
         ASSETS.companionWalk,
@@ -8394,6 +8401,7 @@
         ASSETS.ui.settlePanel,
         ASSETS.ui.btnPrimary,
         ASSETS.ui.btnSecondary,
+        ASSETS.ui.btnTurnoffFlame,
         ASSETS.ui.bannerReward,
         ASSETS.ui.progressTrack,
         ASSETS.ui.buzzerIcon,
